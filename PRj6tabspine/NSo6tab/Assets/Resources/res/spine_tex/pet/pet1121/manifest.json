@@ -1,0 +1,28 @@
+{
+  "name": "ichou",
+  "pathId": 18291,
+  "scale": 0.009999999776482582,
+  "skeleton": "ichou.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "ichou.atlas",
+      "pages": [
+        {
+          "name": "ichou",
+          "resPath": "res/spine_tex/pet/pet1121/ichou",
+          "file": "ichou.png",
+          "expectedSize": [
+            284,
+            219
+          ],
+          "pathId": 10036,
+          "size": [
+            2048,
+            1024
+          ]
+        }
+      ]
+    }
+  ]
+}

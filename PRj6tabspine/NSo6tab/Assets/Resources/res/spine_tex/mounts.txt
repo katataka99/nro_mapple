@@ -1,0 +1,7 @@
+# itemId | spine resource folder | notes
+1096 | res/spine_tex/pet/pet1036 | Buffalow
+
+1097 | res/spine_tex/pet/pet1037 | Racoon
+
+1133 | res/spine_tex/pet/pet689 | Fox
+1134 | res/spine_tex/pet/pet1121 | Ichou

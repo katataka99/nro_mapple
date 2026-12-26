@@ -1,0 +1,21 @@
+382: private string[] getStoreTitles()
+387: return getStoreTitles();
+9207: paintSimpleTabs(g, getStoreTitles(), indexMenu, popupX, popupW, popupY + 6, 76, 18, 3);
+10219: if (indexMenu == 0) paintItemList(g, getStoreTitles(), arrItemGrocery);
+10220: else if (indexMenu == 1) paintItemList(g, getStoreTitles(), arrItemGroceryLock);
+10221: else if (indexMenu == 2) paintItemList(g, getStoreTitles(), arrItemStack);
+10222: else if (indexMenu == 3) paintItemList(g, getStoreTitles(), arrItemStackLock);
+10224: if (indexMenu == 0) paintItemList(g, getStoreTitles(), arrItemWeapon);
+10225: else if (indexMenu == 1) paintItemList(g, getStoreTitles(), Char.getMyChar().cgender == 1 ? arrItemNonNam : arrItemNonNu);
+10226: else if (indexMenu == 2) paintItemList(g, getStoreTitles(), Char.getMyChar().cgender == 1 ? arrItemAoNam : arrItemAoNu);
+10227: else if (indexMenu == 3) paintItemList(g, getStoreTitles(), Char.getMyChar().cgender == 1 ? arrItemGangTayNam : arrItemGangTayNu);
+10228: else if (indexMenu == 4) paintItemList(g, getStoreTitles(), Char.getMyChar().cgender == 1 ? arrItemQuanNam : arrItemQuanNu);
+10229: else if (indexMenu == 5) paintItemList(g, getStoreTitles(), Char.getMyChar().cgender == 1 ? arrItemGiayNam : arrItemGiayNu);
+10231: if (indexMenu == 0) paintItemList(g, getStoreTitles(), arrItemLien);
+10232: else if (indexMenu == 1) paintItemList(g, getStoreTitles(), arrItemNhan);
+10233: else if (indexMenu == 2) paintItemList(g, getStoreTitles(), arrItemNgocBoi);
+10234: else if (indexMenu == 3) paintItemList(g, getStoreTitles(), arrItemPhu);
+10236: if (indexMenu == 0) paintItemList(g, getStoreTitles(), arrItemStore);
+10237: else if (indexMenu == 1) paintItemList(g, getStoreTitles(), arrItemBook);
+10238: else if (indexMenu == 2) paintItemList(g, getStoreTitles(), arrItemFashion);
+10239: else if (indexMenu == 3) paintItemList(g, getStoreTitles(), arrItemClanShop);

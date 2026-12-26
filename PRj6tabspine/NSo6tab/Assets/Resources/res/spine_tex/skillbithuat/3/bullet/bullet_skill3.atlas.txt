@@ -1,0 +1,251 @@
+
+bullet_skill3.png
+size: 1402,1402
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+broken-earth3
+  rotate: false
+  xy: 806, 1191
+  size: 439, 209
+  orig: 476, 218
+  offset: 3, 3
+  index: -1
+choe
+  rotate: false
+  xy: 1353, 1355
+  size: 45, 45
+  orig: 47, 47
+  offset: 1, 1
+  index: -1
+dat2
+  rotate: false
+  xy: 806, 1035
+  size: 426, 154
+  orig: 435, 159
+  offset: 0, 3
+  index: -1
+dat_lua1
+  rotate: false
+  xy: 2, 36
+  size: 281, 139
+  orig: 287, 141
+  offset: 4, 0
+  index: -1
+eff_stone
+  rotate: true
+  xy: 594, 10
+  size: 123, 168
+  orig: 123, 168
+  offset: 0, 0
+  index: -1
+eff_stone1
+  rotate: true
+  xy: 1279, 865
+  size: 177, 80
+  orig: 177, 80
+  offset: 0, 0
+  index: -1
+fx_luot_dam (1)
+  rotate: true
+  xy: 1234, 1044
+  size: 130, 111
+  orig: 300, 300
+  offset: 0, 99
+  index: -1
+fx_luot_dam (2)
+  rotate: true
+  xy: 1247, 1176
+  size: 224, 104
+  orig: 300, 300
+  offset: 61, 106
+  index: -1
+fx_luot_dam (3)
+  rotate: true
+  xy: 1173, 817
+  size: 216, 104
+  orig: 300, 300
+  offset: 72, 106
+  index: -1
+fx_luot_dam (4)
+  rotate: true
+  xy: 1224, 86
+  size: 202, 99
+  orig: 300, 300
+  offset: 88, 108
+  index: -1
+fx_luot_dam (5)
+  rotate: false
+  xy: 783, 165
+  size: 195, 94
+  orig: 300, 300
+  offset: 96, 110
+  index: -1
+fx_luot_dam (6)
+  rotate: false
+  xy: 1279, 820
+  size: 43, 43
+  orig: 300, 300
+  offset: 0, 257
+  index: -1
+fx_luot_dam (7)
+  rotate: false
+  xy: 1279, 820
+  size: 43, 43
+  orig: 300, 300
+  offset: 0, 257
+  index: -1
+luot_tay1
+  rotate: true
+  xy: 761, 261
+  size: 61, 239
+  orig: 61, 241
+  offset: 0, 0
+  index: -1
+luot_tay2
+  rotate: true
+  xy: 556, 241
+  size: 52, 202
+  orig: 52, 204
+  offset: 0, 0
+  index: -1
+no3_skill4
+  rotate: false
+  xy: 2, 681
+  size: 368, 451
+  orig: 389, 464
+  offset: 11, 10
+  index: -1
+no_dost
+  rotate: false
+  xy: 761, 324
+  size: 263, 273
+  orig: 300, 300
+  offset: 10, 26
+  index: -1
+rock_00003
+  rotate: false
+  xy: 1224, 17
+  size: 69, 67
+  orig: 500, 500
+  offset: 219, 12
+  index: -1
+rock_00004
+  rotate: false
+  xy: 764, 53
+  size: 119, 110
+  orig: 500, 500
+  offset: 200, 12
+  index: -1
+rock_00006
+  rotate: false
+  xy: 1142, 614
+  size: 240, 201
+  orig: 500, 500
+  offset: 140, 11
+  index: -1
+rock_00007
+  rotate: true
+  xy: 1026, 316
+  size: 281, 216
+  orig: 500, 500
+  offset: 119, 13
+  index: -1
+rock_00008
+  rotate: true
+  xy: 1002, 14
+  size: 300, 220
+  orig: 500, 500
+  offset: 109, 14
+  index: -1
+rock_00010
+  rotate: false
+  xy: 770, 599
+  size: 370, 221
+  orig: 500, 500
+  offset: 71, 15
+  index: -1
+rock_00011
+  rotate: false
+  xy: 770, 822
+  size: 401, 211
+  orig: 500, 500
+  offset: 53, 15
+  index: -1
+rock_00012
+  rotate: true
+  xy: 556, 295
+  size: 417, 203
+  orig: 500, 500
+  offset: 44, 15
+  index: -1
+rock_00014
+  rotate: true
+  xy: 397, 248
+  size: 464, 157
+  orig: 500, 500
+  offset: 12, 15
+  index: -1
+rock_00016
+  rotate: true
+  xy: 287, 203
+  size: 476, 108
+  orig: 500, 500
+  offset: 0, 15
+  index: -1
+rock_00018
+  rotate: true
+  xy: 1344, 228
+  size: 384, 56
+  orig: 500, 500
+  offset: 92, 15
+  index: -1
+rock_00020
+  rotate: false
+  xy: 397, 188
+  size: 384, 51
+  orig: 500, 500
+  offset: 92, 15
+  index: -1
+rock_00022
+  rotate: false
+  xy: 287, 135
+  size: 384, 51
+  orig: 500, 500
+  offset: 92, 15
+  index: -1
+tay_dam1
+  rotate: false
+  xy: 1244, 290
+  size: 98, 322
+  orig: 103, 343
+  offset: 0, 0
+  index: -1
+tay_dam2
+  rotate: true
+  xy: 285, 38
+  size: 95, 307
+  orig: 95, 307
+  offset: 0, 0
+  index: -1
+toa1
+  rotate: false
+  xy: 372, 714
+  size: 396, 418
+  orig: 400, 421
+  offset: 2, 1
+  index: -1
+toa2
+  rotate: true
+  xy: 2, 177
+  size: 502, 283
+  orig: 554, 297
+  offset: 15, 8
+  index: -1
+vong phep
+  rotate: false
+  xy: 2, 1134
+  size: 802, 266
+  orig: 820, 353
+  offset: 5, 76
+  index: -1

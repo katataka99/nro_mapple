@@ -1,0 +1,2137 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Generated file, do not modify, your changes will be overwritten (use AssetPostprocessor.OnGeneratedCSProject) -->
+  <PropertyGroup>
+    <LangVersion>9.0</LangVersion>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>10.0.20506</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <RootNamespace></RootNamespace>
+    <ProjectGuid>{4B2A74E9-DA2B-C59C-CCE8-9F795D9266CB}</ProjectGuid>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <AssemblyName>Assembly-CSharp</AssemblyName>
+    <TargetFrameworkVersion>v4.7.1</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <BaseDirectory>.</BaseDirectory>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>Temp\bin\Debug\</OutputPath>
+    <DefineConstants>UNITY_2022_3_62;UNITY_2022_3;UNITY_2022;UNITY_5_3_OR_NEWER;UNITY_5_4_OR_NEWER;UNITY_5_5_OR_NEWER;UNITY_5_6_OR_NEWER;UNITY_2017_1_OR_NEWER;UNITY_2017_2_OR_NEWER;UNITY_2017_3_OR_NEWER;UNITY_2017_4_OR_NEWER;UNITY_2018_1_OR_NEWER;UNITY_2018_2_OR_NEWER;UNITY_2018_3_OR_NEWER;UNITY_2018_4_OR_NEWER;UNITY_2019_1_OR_NEWER;UNITY_2019_2_OR_NEWER;UNITY_2019_3_OR_NEWER;UNITY_2019_4_OR_NEWER;UNITY_2020_1_OR_NEWER;UNITY_2020_2_OR_NEWER;UNITY_2020_3_OR_NEWER;UNITY_2021_1_OR_NEWER;UNITY_2021_2_OR_NEWER;UNITY_2021_3_OR_NEWER;UNITY_2022_1_OR_NEWER;UNITY_2022_2_OR_NEWER;UNITY_2022_3_OR_NEWER;UNITY_INCLUDE_TESTS;ENABLE_AR;ENABLE_AUDIO;ENABLE_CACHING;ENABLE_CLOTH;ENABLE_EVENT_QUEUE;ENABLE_MICROPHONE;ENABLE_MULTIPLE_DISPLAYS;ENABLE_PHYSICS;ENABLE_TEXTURE_STREAMING;ENABLE_LZMA;ENABLE_UNITYEVENTS;ENABLE_VR;ENABLE_WEBCAM;ENABLE_UNITYWEBREQUEST;ENABLE_WWW;ENABLE_CLOUD_SERVICES;ENABLE_CLOUD_SERVICES_ADS;ENABLE_CLOUD_SERVICES_USE_WEBREQUEST;ENABLE_CLOUD_SERVICES_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_NATIVE_CRASH_REPORTING;ENABLE_CLOUD_SERVICES_PURCHASING;ENABLE_CLOUD_SERVICES_ANALYTICS;ENABLE_CLOUD_SERVICES_BUILD;ENABLE_EDITOR_GAME_SERVICES;ENABLE_UNITY_GAME_SERVICES_ANALYTICS_SUPPORT;ENABLE_CLOUD_LICENSE;ENABLE_EDITOR_HUB_LICENSE;ENABLE_WEBSOCKET_CLIENT;ENABLE_GENERATE_NATIVE_PLUGINS_FOR_ASSEMBLIES_API;ENABLE_DIRECTOR_AUDIO;ENABLE_DIRECTOR_TEXTURE;ENABLE_MANAGED_JOBS;ENABLE_MANAGED_TRANSFORM_JOBS;ENABLE_MANAGED_ANIMATION_JOBS;ENABLE_MANAGED_AUDIO_JOBS;ENABLE_RUNTIME_PERMISSIONS;ENABLE_ENGINE_CODE_STRIPPING;ENABLE_ONSCREEN_KEYBOARD;ENABLE_MANAGED_UNITYTLS;INCLUDE_DYNAMIC_GI;ENABLE_SCRIPTING_GC_WBARRIERS;PLATFORM_SUPPORTS_MONO;ENABLE_VIDEO;ENABLE_ACCELERATOR_CLIENT_DEBUGGING;ENABLE_NAVIGATION_PACKAGE_DEBUG_VISUALIZATION;ENABLE_NAVIGATION_HEIGHTMESH_RUNTIME_SUPPORT;ENABLE_NAVIGATION_UI_REQUIRES_PACKAGE;PLATFORM_ANDROID;TEXTCORE_1_0_OR_NEWER;UNITY_ANDROID;UNITY_ANDROID_API;ENABLE_EGL;ENABLE_NETWORK;ENABLE_RUNTIME_GI;ENABLE_CRUNCH_TEXTURE_COMPRESSION;UNITY_CAN_SHOW_SPLASH_SCREEN;UNITY_HAS_GOOGLEVR;UNITY_HAS_TANGO;ENABLE_SPATIALTRACKING;ENABLE_ETC_COMPRESSION;PLATFORM_EXTENDS_VULKAN_DEVICE;PLATFORM_HAS_MULTIPLE_SWAPCHAINS;UNITY_ANDROID_SUPPORTS_SHADOWFILES;PLATFORM_UPDATES_TIME_OUTSIDE_OF_PLAYER_LOOP;ENABLE_UNITYADS_RUNTIME;UNITY_UNITYADS_API;ENABLE_MONO;NET_4_6;NET_UNITY_4_8;ENABLE_PROFILER;DEBUG;TRACE;UNITY_ASSERTIONS;UNITY_EDITOR;UNITY_EDITOR_64;UNITY_EDITOR_WIN;ENABLE_UNITY_COLLECTIONS_CHECKS;ENABLE_BURST_AOT;UNITY_TEAM_LICENSE;ENABLE_CUSTOM_RENDER_TEXTURE;ENABLE_DIRECTOR;ENABLE_LOCALIZATION;ENABLE_SPRITES;ENABLE_TERRAIN;ENABLE_TILEMAP;ENABLE_TIMELINE;ENABLE_LEGACY_INPUT_MANAGER;TEXTCORE_FONT_ENGINE_1_5_OR_NEWER;CSHARP_7_OR_LATER;CSHARP_7_3_OR_NEWER</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>0169;USG0001</NoWarn>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>Temp\bin\Release\</OutputPath>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <NoWarn>0169;USG0001</NoWarn>
+    <AllowUnsafeBlocks>False</AllowUnsafeBlocks>
+  </PropertyGroup>
+  <PropertyGroup>
+    <NoConfig>true</NoConfig>
+    <NoStdLib>true</NoStdLib>
+    <AddAdditionalExplicitAssemblyReferences>false</AddAdditionalExplicitAssemblyReferences>
+    <ImplicitlyExpandNETStandardFacades>false</ImplicitlyExpandNETStandardFacades>
+    <ImplicitlyExpandDesignTimeFacades>false</ImplicitlyExpandDesignTimeFacades>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ProjectTypeGuids>{E097FAD1-6243-4DAD-9C02-E9B9EFC3FFC1};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
+    <UnityProjectGenerator>Package</UnityProjectGenerator>
+    <UnityProjectGeneratorVersion>2.0.22</UnityProjectGeneratorVersion>
+    <UnityProjectGeneratorStyle>Legacy</UnityProjectGeneratorStyle>
+    <UnityProjectType>Game:1</UnityProjectType>
+    <UnityBuildTarget>Android:13</UnityBuildTarget>
+    <UnityVersion>2022.3.62f1</UnityVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
+    <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
+    <Analyzer Include="C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\AutoNVHN.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\InfoMe.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Controller.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffectCharPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\FrameEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\StaticObj.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\LoginScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffectPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\mScreen.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\mFont.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Dialog.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\GamePad.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\AutoCommand.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\InfoMe.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MyImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ModelDSkill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SkillInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Paint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\BossTracker.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TinNhanMail.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemSprin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Net.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ScrollResult.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\mResources.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Clan_ThanThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\IMessageHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SkillPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MobMove.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Scroll.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ServerEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemTree.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SkillPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Mob.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Input2Dlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\FrameImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\Handle.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\CharSpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SelectServerScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\Auto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ActionUpdate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Command.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Service.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SkillTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MsgDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Member.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\MyVector.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\VoiceChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Skill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Ranked.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffectPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MobSoul.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MapScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Frame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Frame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ClanList.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Friend.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MobSoul.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TinNhanMail.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\CharPartInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Cmd.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Paint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Sprite.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Cmd.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EggMonters.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\LoginScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\CommandFuncs.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EggMonters.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\AutoCommand.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Net.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Party.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\StaticObj.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\PartFrame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Clan_ThanThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ISession.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ChatTextField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Lightning.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SkillTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EggMonters.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\mFont.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Effect2.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\AutoLatHinh.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Char.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SelectServerScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\GamePad.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Res.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\FrameImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Lightning.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\PartFrame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\TanSat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\DunItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Sprite.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\CharPartInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\AutoTask.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Layer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SkillOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\VoiceChatData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\InfoMe.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SmallImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\InfoItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\VoiceChatData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\BossTracker.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\QuaTang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\PartImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Ranked.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\StaticObj.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Skills.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Timer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Item.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\TanSat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Friend.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MapScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MyImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ActionUpdate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Controller.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\QuaTang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\TouchScreenKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ActionUpdate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MainObject.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ScrollResult.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SkillInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MovePoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Properties\AssemblyInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\LoginScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SelectServerScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\Auto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\GPS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SkillInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\CommandFuncs.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\InfoMe.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Command.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ChatPopup.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Domsang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\BossTracker.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Item.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Clan_ThanThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MsgDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\mResources.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\StaticObj.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ClanList.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\GameScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Skills.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ImageInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TinNhan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\GPS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\PhucLoi.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MonsterDart.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ChatPopup.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\RMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\InfoItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SkillTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MainObject.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MainObject.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MyImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ServerEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\IKbAction.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Input2Dlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\NarutoHitSpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Item.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EggMonters.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\KeyConstant.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\MainFuctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\IKbAction.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Menu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MobAttack.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ClanList.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SmallImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\Auto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\PartFrame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffectData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TinNhanMail.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemSprin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\PartImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\NpcTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffectInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Info.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Mob.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Lightning.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\Buff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Math.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\DanhHieu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\ListCharFunctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Controller.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Session_ME.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\VoiceChatData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ModelDSkill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Lightning.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Waypoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ActionPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Effect2.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\FrameEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\PartImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MobSoul.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\BossTracker.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemSprin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MotherCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Clan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ChatTextField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ipKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ActionPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Effect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Ranking.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Arrowpaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemStands.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Task.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TinNhanMail.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\SearchTool.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Dialog.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Mob.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\VoiceChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\DataSkillEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\GameScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\NarutoOrbProjectileRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MobTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TinNhan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\Buff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TinNhanMail.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\InputStream.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Session_ME.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\BiThuatSpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Controller.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SelectCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Dialog.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TimecountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ISession.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ImageIcon.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\mFont.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Timer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffectTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffectTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Item.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MonsterDart.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\MyRandom.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Npc.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Menu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MsgDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\AutoCommand.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\IPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Res.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Position.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemStands.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Lanterns.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemTree.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Skills.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SplashScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\QuaTang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\BuNhin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\HoatDong.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\DauGia.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\mResources.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\InfoDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Clan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\BuNhin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemTree.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\GameScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\RMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\GameData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\DunItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ActionChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Math.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MobSoul.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\Handle.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Message.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Clan_ThanThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffectCharPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\mResources.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MobMove.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Npc.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ChatTextField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\AnimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Effect2.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Layer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\IChatable.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MobAttack.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SkillTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\FrameEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\mScreen.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Controller.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\FrameImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\mResources.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Effect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Layer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Char.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TaskTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\FrameImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\DanhHieu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Info.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ScrollResult.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SplashScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Readmsg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Effect2.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Arrowpaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\GameScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Command.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\GameMidlet.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\Clock.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SmallImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\IKbAction.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\PartFrame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MovePoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SplashScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\BuNhin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\FrameEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ISession.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\NClass.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Item.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\CharCountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Clan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Scroll.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Frame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SkillOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffectAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TimecountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\UpSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\DataSkillEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Position.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Skills.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SmallImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TileMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\GoAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SelectCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Domsang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Friend.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\GoAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Set.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ImageIcon.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\PhucLoi.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\CreateCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MovePoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ChatManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SelectServerScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\HoatDong.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Cmd.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ScrollResult.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ImageIcon.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\NinjaUtil.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\AutoTaThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Lightning.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ChatPopup.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\GPS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\InputDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Client\Utils\NameValidator.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Ranked.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\IActionListener.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\NClass.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MobTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\Clock.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MainObject.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Menu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\GameCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\IKbAction.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\NpcTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\mGraphics.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Res.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\VoiceChatData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TaskOrder.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Part.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\RegisterScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MainObject.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Waypoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TaskTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Clan_ThanThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\HoatDong.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\UpSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemTree.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\BuNhin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\IMessageHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Task.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Item.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Ranking.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Text.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\DunItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Message.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ChatManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\BuffalowSpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Dialog.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\AutoTaThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\CommandFuncs.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\VoiceChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MobAttack.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TinNhan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\IChatable.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SelectServerScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\ITabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Friend.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\IChatable.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\InfoDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ChatTab.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ChatTab.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ChatTextField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TileMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Ranking.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\mFont.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Effect2.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffAtutoTemp.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ModelDSkill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffectPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Position.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\AutoLatHinh.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SkillOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ImageInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\mFont.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TinNhan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\GameCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MobAttack.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Sprite.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Net.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\BiThuat3HitSpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Npc.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffectAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Set.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\IMessageHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\myWriter.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\DCTK.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\PhucLoi.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Input2Dlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\InfoItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\GamePad.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SmallImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Command.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\GPS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ipKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Char1SpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SkillPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\IActionListener.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\NpcTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Lanterns.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Scroll.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Char.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\DanhHieu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffectCharPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Readmsg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\CharCountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Clan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Member.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\AutoTask.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\HTTPHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Part.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\AnimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\AnimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\LoginScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\NClass.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ImageIcon.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Effect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Mob.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\IMessageHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Party.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Sprite.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\NinjaUtil.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Npc.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemStands.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Layer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\DCTK.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Member.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\IPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ChatTab.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Char.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemTemplates.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\BossTracker.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MyImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\IKbAction.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\IActionListener.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffectTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SmallImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Map.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ClanList.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Service.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MotherCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SkillOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TileMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\MainFuctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\mFont.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\NinjaUtil.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\BuNhin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Dialog.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Domsang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Client\Utils\UnicodeUtils.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\AnimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\DauGia.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ActionPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Friend.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\DauGia.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Ranking.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SplashScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemTemplates.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffectInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\InputDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MovePoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffAtutoTemp.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\RMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\DanhHieu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Task.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Arrowpaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SelectServerScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MobTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemStands.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Npc.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\Handle.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Text.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SelectCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\GameCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Key.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Sprite.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ImageInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Command.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Effect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SkillOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\PartFrame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MsgDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SkillOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\CreateCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\AutoNVHN.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\StaticObj.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\InfoMe.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MsgDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\AutoTask.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\LoginScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemSprin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\MainFuctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\DataSkillEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\HTTPHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Waypoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\MainFuctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SkillInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Service.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Task.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\UpSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\AutoTask.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffectCharPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Ranked.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MapScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TimecountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Part.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ModelDSkill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ActionUpdate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SelectCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Net.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\GameData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Task.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Session_ME.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\iPhoneSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MobSoul.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\StaticObj.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Frame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\GameMidlet.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Sound.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ipKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\GoAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ActionUpdate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffectCharPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\CommandFuncs.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemSprin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\DCTK.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\MainFuctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Frame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Text.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MonsterDart.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Map.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\ListCharFunctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SplashScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\PhucLoi.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Skill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\GameCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Paint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\AutoNVHN.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Domsang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\BiThuat2SpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\AutoNVHN.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MonsterDart.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Member.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\NpcTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemStands.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Readmsg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Waypoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MobMove.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Arrowpaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\mSystem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\NarutoSpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\PartImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Arrow.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Skills.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\GameData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\NClass.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\AnimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\IPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\GoAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ISession.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\GameMidlet.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Arrowpaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\CharCountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Waypoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TaskOrder.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Timer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SkillTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Part.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffectAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\AutoLatHinh.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Res.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ISession.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\GameData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffectAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SplashScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MobMove.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\DunItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\InputDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MotherCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\BuNhin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Readmsg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\AutoTask.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\HoatDong.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Sprite.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Image.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Friend.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Message.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ChatManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\TouchScreenKeyboardType.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Ranking.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\NClass.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffectInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\RMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\MyAudioClip.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\InfoMe.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\Buff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\IMessageHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TimecountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Cmd.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\DataSkillEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Scroll.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\AutoNVHN.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Menu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TaskTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Session_ME.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Menu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ServerEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Math.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Effect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ChatTab.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ImageIcon.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TinNhan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ActionChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\RMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\PartFrame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\BiThuat3SpineRenderer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\mResources.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemTemplates.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Set.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\InfoItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\DCTK.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SkillOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\IActionListener.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Service.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffectCharPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Text.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SelectCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TaskOrder.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Mob.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TileMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Timer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ModelDSkill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\InputDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffectInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemTemplates.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ipKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MobMove.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TaskOrder.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffectPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\iOSPlugins.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\TanSat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MsgDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\Auto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\GoAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\CharCountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\VoiceChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\DauGia.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\TanSat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Layer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ClanList.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ServerEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SkillOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ModelDSkill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\GameMidlet.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Ranked.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffectInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\DauGia.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Set.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\QuaTang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffectData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SkillInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ImageInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\NinjaUtil.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Map.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\VoiceChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Input2Dlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Position.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\InfoItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Readmsg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\TanSat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\DataOutputStream.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Input2Dlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MotherCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffAtutoTemp.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Controller.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Domsang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ChatPopup.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\GamePad.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ItemMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\DunItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MobAttack.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\DataInputStream.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\myReader.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\CreateCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TinNhanMail.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Part.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\ListCharFunctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\IKbAction.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\GPS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SkillOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Message.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\EPosition.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\GameScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ActionPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\GameMidlet.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\FrameEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Frame.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Char.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\Buff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\IPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ActionChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffAtutoTemp.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Input2Dlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\Clock.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\Clock.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Math.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemSprin.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\UpSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Info.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\InfoDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffectPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\PhucLoi.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\TanSat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Scroll.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\DanhHieu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\HTTPHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\VoiceChatData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Dialog.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ChatTextField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\FrameImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Paint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\ListCharFunctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\VoiceChatData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MobTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MainObject.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\HTTPHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\InfoDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ItemTree.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ChatManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\AutoTaThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\HTTPHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Main.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Party.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\NClass.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Clan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MobSoul.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TaskOrder.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\IMessageHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EggMonters.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\FrameImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Math.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Lanterns.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SelectCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Map.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\Handle.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\RegisterScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Skill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\mScreen.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\IActionListener.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Lanterns.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\RMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TileMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ChatTab.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ImageInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ipKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\DCTK.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemTemplates.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Party.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\Clock.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Session_ME.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\SMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\AutoLatHinh.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ipKeyboard.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ScrollResult.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\DataSkillEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Skill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Net.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Service.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MobMove.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ChatPopup.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Text.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffectTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\ScaleGUI.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Lanterns.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ActionChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Domsang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ServerEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Effect2.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MyImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\QuaTang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\SkillPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\mScreen.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Member.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffAtutoTemp.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\Handle.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\PartImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\mHashtable.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\Clock.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\SkillOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Set.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Message.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\IChatable.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffectAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Set.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\QuaTang.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MobAttack.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\InputDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\EffectData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Constants.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\NpcTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffectPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\CreateCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ClanList.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\DanhHieu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\HTTPHandler.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\GameMidlet.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\Handle.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\DataSkillEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffectAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Waypoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\GPS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ItemMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemOption.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\IPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Map.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ActionUpdate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\CharCountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EggMonters.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MapScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\IActionListener.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\CreateCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\GameCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ScrollResult.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Clan_ThanThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ActionPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\TabInstance.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Part.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\AutoLatHinh.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Map.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Party.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\GoAuto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ActionChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Ranking.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\MultiBoxManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\MapScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Paint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MotherCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TaskTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\AutoCommand.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Message.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Position.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\HoatDong.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MobTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MovePoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Npc.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\NinjaUtil.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\RegisterScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\UpSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\CommandFuncs.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\IChatable.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\RegisterScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\NpcTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ISession.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Skill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\CharPartInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\RegisterScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Service.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Lanterns.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffAtutoTemp.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Member.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\AutoNVHN.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Party.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\CharPartInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\PhucLoi.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TaskTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ChatManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Cmd.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\EffectData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\ArrayCast.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\GameData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Paint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\EffectData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\AutoTaThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\MyKeyMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\GameCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Lightning.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SkillPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Info.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ChatManager.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\Auto\AutoTaThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ChatTab.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\DCTK.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SkillTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Command.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ItemTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Text.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Layer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MyImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\BossTracker.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\InfoDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Effect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Scroll.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\GameData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ChatTextField.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Math.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\InfoDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemStands.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\AutoCommand.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\TileMap.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TaskTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\RegisterScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Clan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\Auto\UpSettings.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffectInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Arrowpaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\GamePad.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\CreateCharScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\Auto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\ListCharFunctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\MonsterDart.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\PartImage.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\NinjaUtil.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ImageInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Readmsg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\CommandFuncs.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Cmd.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\ActionPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\VoiceChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\CharCountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\TinNhan.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\ItemTemplates.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Mob.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\EffectData.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\mScreen.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Res.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\TimecountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\AnimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\EffectTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\ChatPopup.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\InputDlg.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Net.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\FrameEff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ImageIcon.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Char.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\EffectTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MonsterDart.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\MobTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\iPhoneGeneration.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\GamePad.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Session_ME.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\MotherCanvas.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\AutoCommand.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\InfoItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SkillOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\AutoTask.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Functions\ListCharFunctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Res.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Out.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\Functions\MainFuctions.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\MapScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\HoatDong.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Skills.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\ItemTree.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\DauGia.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\AutoTaThu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\GameScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Ranked.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\Client\Utils\TextNormalizer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\Functions\Auto\Auto.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Timer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Timer.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Info.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\CharPartInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\Functions\Auto\Buff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\TimecountDown.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Menu.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\ActionChat.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\CharPartInfo.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SMS.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Position.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Task.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\ServerEffect.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\Functions\Auto\Buff.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Info.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W2\MovePoint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W5\TaskOrder.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\Functions\Auto\AutoLatHinh.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\SkillPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\LoginScr.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\mScreen.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W6\SkillInfoPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\SkillOptionTemplate.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\Skill.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W1\IPaint.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W4\DunItem.cs" />
+    <Compile Include="Assets\Scripts\Assembly-CSharp\W3\IChatable.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Assets\Resources\res\spine_tex\pet\pet1036\Buffalow.atlas.txt" />
+    <None Include="Assets\Resources\res\spine_tex\skillbithuat\10\skill_bithuat10.atlas.txt" />
+    <None Include="Assets\Scripts\Assembly-CSharp\out.txt" />
+    <None Include="Assets\Resources\res\x3\hd\kill_data.txt" />
+    <None Include="Assets\Resources\res\x3\hd\lixi_data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\skillbithuat\3\skill_bithuat3.atlas.txt" />
+    <None Include="Assets\Resources\res\spine_tex\mounts.txt" />
+    <None Include="Assets\Resources\res\x3\hd\eff_reward\data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\costume\naruto_fx\NarutoFX.atlas.txt" />
+    <None Include="Assets\Resources\res\x3\hd\btn_auto2\data.txt" />
+    <None Include="Assets\Resources\res\x4\hd\kill_data.txt" />
+    <None Include="Assets\Resources\res\x4\hd\lixi_data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\pet\pet1037\Racoon.atlas.txt" />
+    <None Include="Assets\Resources\res\spine_tex\skillbithuat\3\bullet\bullet_skill3.atlas.txt" />
+    <None Include="Assets\Resources\res\x4\hd\eff_reward\data.txt" />
+    <None Include="Assets\Resources\res\x1\hd\eff_reward\data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\costume\char_anim\Char-anim.atlas.txt" />
+    <None Include="Assets\Resources\res\x4\hd\thongbaotop_data.txt" />
+    <None Include="Assets\Resources\BrightnessShader.shader" />
+    <None Include="Assets\Resources\res\spine_tex\costume\char1_anim\Char1-anim.atlas.txt" />
+    <None Include="Assets\Resources\res\x2\hd\lixi_data.txt" />
+    <None Include="Assets\Resources\res\x2\hd\kill_data.txt" />
+    <None Include="Assets\Resources\res\x1\hd\btn_auto2\data.txt" />
+    <None Include="Assets\Resources\res\x3\hd\thongbaotop_data.txt" />
+    <None Include="Assets\Resources\res\x2\hd\eff_reward\data.txt" />
+    <None Include="Assets\Resources\res\x1\hd\lixi_data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\skillbithuat\2\skill_bithuat2.atlas.txt" />
+    <None Include="Assets\Resources\res\spine_tex\costume\naruto\Naruto.atlas.txt" />
+    <None Include="Assets\Resources\res\x2\hd\thongbaotop_data.txt" />
+    <None Include="Assets\Resources\res\x1\hd\kill_data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\pet\pet1121\ichou.atlas.txt" />
+    <None Include="Assets\Resources\res\x1\hd\thongbaotop_data.txt" />
+    <None Include="Assets\Resources\res\x2\hd\btn_auto2\data.txt" />
+    <None Include="Assets\Scripts\Assembly-CSharp\close.txt" />
+    <None Include="Assets\Resources\res\x4\hd\btn_auto2\data.txt" />
+    <None Include="Assets\Resources\res\spine_tex\pet\pet689\Fox.atlas.txt" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="UnityEngine">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AIModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.AIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ARModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ARModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AccessibilityModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.AccessibilityModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AndroidJNIModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.AndroidJNIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AnimationModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.AnimationModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AssetBundleModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.AssetBundleModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.AudioModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.AudioModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ClothModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ClothModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ContentLoadModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ContentLoadModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CrashReportingModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.CrashReportingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.DSPGraphModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.DSPGraphModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.DirectorModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.DirectorModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.GIModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.GIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.GameCenterModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.GameCenterModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.GridModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.GridModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.HotReloadModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.HotReloadModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.IMGUIModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.IMGUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ImageConversionModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ImageConversionModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.InputModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.InputLegacyModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.InputLegacyModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.JSONSerializeModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.JSONSerializeModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.LocalizationModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.LocalizationModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ParticleSystemModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ParticleSystemModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PerformanceReportingModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.PerformanceReportingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PhysicsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.PhysicsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.Physics2DModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.Physics2DModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ProfilerModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ProfilerModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.PropertiesModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.PropertiesModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.RuntimeInitializeOnLoadManagerInitializerModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.ScreenCaptureModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.ScreenCaptureModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SharedInternalsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.SharedInternalsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteMaskModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.SpriteMaskModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SpriteShapeModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.SpriteShapeModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.StreamingModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.StreamingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SubstanceModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.SubstanceModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.SubsystemsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.SubsystemsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TLSModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TLSModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TerrainModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TerrainModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TerrainPhysicsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TerrainPhysicsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreFontEngineModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TextCoreFontEngineModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextCoreTextEngineModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TextCoreTextEngineModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TextRenderingModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TextRenderingModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.TilemapModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.TilemapModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UIElementsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UIElementsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UmbraModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UmbraModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityAnalyticsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityAnalyticsCommonModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityAnalyticsCommonModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityConnectModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityConnectModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityCurlModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityCurlModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityTestProtocolModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityTestProtocolModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityWebRequestModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAssetBundleModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityWebRequestAssetBundleModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestAudioModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityWebRequestAudioModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestTextureModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityWebRequestTextureModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UnityWebRequestWWWModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.UnityWebRequestWWWModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.VFXModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.VFXModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.VRModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.VRModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.VehiclesModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.VehiclesModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.VideoModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.VideoModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.WindModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.WindModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.XRModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEngine.XRModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.CoreModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.CoreModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.DeviceSimulatorModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.DeviceSimulatorModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.DiagnosticsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.DiagnosticsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.EditorToolbarModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.EditorToolbarModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.GraphViewModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.GraphViewModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.PresetsUIModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.PresetsUIModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.QuickSearchModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.QuickSearchModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.SceneTemplateModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.SceneTemplateModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.SceneViewModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.SceneViewModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.TextCoreFontEngineModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.TextCoreFontEngineModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.TextCoreTextEngineModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.TextCoreTextEngineModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.UIBuilderModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.UIBuilderModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.UIElementsModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.UIElementsModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.UIElementsSamplesModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.UIElementsSamplesModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.UnityConnectModule">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\Managed\UnityEngine\UnityEditor.UnityConnectModule.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="ReportGeneratorMerged">
+      <HintPath>Library\PackageCache\com.unity.testtools.codecoverage@1.2.6\lib\ReportGenerator\ReportGeneratorMerged.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
+      <HintPath>Library\PackageCache\com.unity.visualscripting@1.9.4\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe">
+      <HintPath>Assets\Plugins\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.iOS.Extensions.Xcode">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\PlaybackEngines\iOSSupport\UnityEditor.iOS.Extensions.Xcode.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.iOS.Extensions.Common">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\PlaybackEngines\iOSSupport\UnityEditor.iOS.Extensions.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Android.Types">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Types.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Android.Gradle">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Gradle.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Android.GradleProject">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.GradleProject.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="mscorlib">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\mscorlib.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Core">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Runtime.Serialization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Xml.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Xml.Linq.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Numerics">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Numerics.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Numerics.Vectors">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Numerics.Vectors.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Http">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Net.Http.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.IO.Compression.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.CSharp">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Microsoft.CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Data.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Data.DataSetExtensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Drawing.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.IO.Compression.FileSystem.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.ComponentModel.Composition.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Transactions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\System.Transactions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Microsoft.Win32.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\Microsoft.Win32.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="netstandard">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\netstandard.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.AppContext">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.AppContext.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Buffers">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Buffers.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Collections.Concurrent">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Collections.Concurrent.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Collections">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Collections.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Collections.NonGeneric">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Collections.NonGeneric.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Collections.Specialized">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Collections.Specialized.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.Annotations">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ComponentModel.Annotations.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ComponentModel.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.EventBasedAsync">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ComponentModel.EventBasedAsync.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ComponentModel.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ComponentModel.TypeConverter">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ComponentModel.TypeConverter.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Console">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Console.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Data.Common">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Data.Common.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.Contracts">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.Contracts.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.Debug">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.Debug.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.FileVersionInfo">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.FileVersionInfo.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.Process">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.Process.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.StackTrace">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.StackTrace.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.TextWriterTraceListener">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.TextWriterTraceListener.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.Tools">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.Tools.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Diagnostics.TraceSource">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Diagnostics.TraceSource.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Drawing.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Drawing.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Dynamic.Runtime">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Dynamic.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Globalization.Calendars">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Globalization.Calendars.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Globalization">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Globalization.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Globalization.Extensions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Globalization.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.ZipFile">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.FileSystem.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.DriveInfo">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.FileSystem.DriveInfo.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Watcher">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.FileSystem.Watcher.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.IsolatedStorage">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.IsolatedStorage.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.MemoryMappedFiles">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.MemoryMappedFiles.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.Pipes">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.Pipes.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.IO.UnmanagedMemoryStream">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.IO.UnmanagedMemoryStream.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Linq">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Linq.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Linq.Expressions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Linq.Expressions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Linq.Parallel">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Linq.Parallel.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Linq.Queryable">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Linq.Queryable.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Memory">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Memory.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Http.Rtc">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.Http.Rtc.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.NameResolution">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.NameResolution.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.NetworkInformation">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.NetworkInformation.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Ping">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.Ping.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Requests">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.Requests.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Security">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.Security.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.Sockets">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.Sockets.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.WebHeaderCollection">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.WebHeaderCollection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.WebSockets.Client">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.WebSockets.Client.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Net.WebSockets">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Net.WebSockets.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ObjectModel">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ObjectModel.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection.DispatchProxy">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.DispatchProxy.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Emit">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.Emit.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Emit.ILGeneration">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.Emit.ILGeneration.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Emit.Lightweight">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.Emit.Lightweight.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Extensions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Reflection.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Reflection.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Resources.Reader">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Resources.Reader.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Resources.ResourceManager">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Resources.ResourceManager.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Resources.Writer">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Resources.Writer.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.VisualC">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.CompilerServices.VisualC.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Extensions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Handles">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Handles.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.WindowsRuntime">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.InteropServices.WindowsRuntime.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Numerics">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Numerics.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Formatters">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Serialization.Formatters.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Json">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Serialization.Json.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Serialization.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Runtime.Serialization.Xml">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Runtime.Serialization.Xml.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Claims">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Claims.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Csp">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Cryptography.Csp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.Principal">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.Principal.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Security.SecureString">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Security.SecureString.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel.Duplex">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ServiceModel.Duplex.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel.Http">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ServiceModel.Http.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel.NetTcp">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ServiceModel.NetTcp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel.Primitives">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ServiceModel.Primitives.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ServiceModel.Security">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ServiceModel.Security.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Text.Encoding">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Text.Encoding.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Text.Encoding.Extensions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Text.Encoding.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Text.RegularExpressions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Text.RegularExpressions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Overlapped">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.Overlapped.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.Tasks.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.Tasks.Extensions.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Parallel">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.Tasks.Parallel.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Thread">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.Thread.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.ThreadPool">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.ThreadPool.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Threading.Timer">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Threading.Timer.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.ValueTuple">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.ValueTuple.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.ReaderWriter">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.ReaderWriter.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.XDocument">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.XDocument.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.XmlDocument">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.XmlDocument.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.XmlSerializer">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.XmlSerializer.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.XPath">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.XPath.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="System.Xml.XPath.XDocument">
+      <HintPath>C:\Program Files\Unity\Hub\Editor\2022.3.62f1\Editor\Data\UnityReferenceAssemblies\unity-4.8-api\Facades\System.Xml.XPath.XDocument.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Sysroot.Linux_x86_64">
+      <HintPath>Library\ScriptAssemblies\Unity.Sysroot.Linux_x86_64.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.EditorCoroutines.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.EditorCoroutines.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Timeline.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Timeline.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.Shared.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Shared.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualStudio.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualStudio.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEditor.UI">
+      <HintPath>Library\ScriptAssemblies\UnityEditor.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.Core">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Core.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>Library\ScriptAssemblies\UnityEngine.UI.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.Core.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Core.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Rider.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Rider.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.Flow">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Flow.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.Flow.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.Flow.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Timeline">
+      <HintPath>Library\ScriptAssemblies\Unity.Timeline.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection">
+      <HintPath>Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Mono.Reflection.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.SettingsProvider.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.SettingsProvider.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Performance.Profile-Analyzer.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Performance.Profile-Analyzer.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TestTools.CodeCoverage.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.SysrootPackage.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.SysrootPackage.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TestTools.CodeCoverage.Editor.OpenCover.Model">
+      <HintPath>Library\ScriptAssemblies\Unity.TestTools.CodeCoverage.Editor.OpenCover.Model.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.PlasticSCM.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.PlasticSCM.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.State.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.State.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Settings.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.Settings.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro">
+      <HintPath>Library\ScriptAssemblies\Unity.TextMeshPro.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.TextMeshPro.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.TextMeshPro.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VisualScripting.State">
+      <HintPath>Library\ScriptAssemblies\Unity.VisualScripting.State.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.VSCode.Editor">
+      <HintPath>Library\ScriptAssemblies\Unity.VSCode.Editor.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="Unity.Toolchain.Win-x86_64-Linux-x86_64">
+      <HintPath>Library\ScriptAssemblies\Unity.Toolchain.Win-x86_64-Linux-x86_64.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="spine-unity.csproj">
+      <Project>{9DF17313-52E5-A034-3823-D3F40BB1B632}</Project>
+      <Name>spine-unity</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <Target Name="GenerateTargetFrameworkMonikerAttribute" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

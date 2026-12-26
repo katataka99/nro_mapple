@@ -1,0 +1,28 @@
+{
+  "name": "skill_bithuat10",
+  "pathId": 18283,
+  "scale": 0.009999999776482582,
+  "skeleton": "skill_bithuat10.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "skill_bithuat10.atlas",
+      "pages": [
+        {
+          "name": "skill_bithuat10",
+          "resPath": "res/spine_tex/skillbithuat/10/skill_bithuat10",
+          "file": "skill_bithuat10.png",
+          "expectedSize": [
+            96,
+            149
+          ],
+          "pathId": 847,
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ]
+    }
+  ]
+}

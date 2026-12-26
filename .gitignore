@@ -1,0 +1,32 @@
+/logs
+/target
+*.DS_Store
+*.DS_Store?
+/config.properties
+/build
+/.vscode
+/target
+/nbactions.xml
+/nb-configuration.xml
+/.project
+/.classpath
+*.class
+/localrun/
+/config.properties
+/logs/
+
+# Local editor and generated build files
+/.idea/
+**/.vs/
+**/obj/
+/out/
+
+# Unity generated data
+**/Logs/
+**/UserSettings/
+**/Library/
+**/Temp/
+**/Obj/
+
+# Local archive exceeds GitHub single-file limit
+/PRjnso6_8.rar

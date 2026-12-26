@@ -1,0 +1,146 @@
+
+skill_bithuat3.png
+size: 2346,2346
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Phat
+  rotate: false
+  xy: 2, 718
+  size: 2341, 1626
+  orig: 2341, 1627
+  offset: 0, 0
+  index: -1
+cat1
+  rotate: true
+  xy: 1782, 19
+  size: 224, 263
+  orig: 244, 396
+  offset: 8, 71
+  index: -1
+cat2
+  rotate: false
+  xy: 998, 364
+  size: 321, 352
+  orig: 326, 362
+  offset: 3, 0
+  index: -1
+da1
+  rotate: false
+  xy: 700, 2
+  size: 224, 128
+  orig: 233, 128
+  offset: 0, 0
+  index: -1
+da2
+  rotate: false
+  xy: 1321, 418
+  size: 243, 142
+  orig: 243, 142
+  offset: 0, 0
+  index: -1
+da3
+  rotate: false
+  xy: 1566, 424
+  size: 222, 136
+  orig: 222, 136
+  offset: 0, 0
+  index: -1
+da4
+  rotate: false
+  xy: 2, 7
+  size: 298, 100
+  orig: 298, 100
+  offset: 0, 0
+  index: -1
+da_duoi_phat1
+  rotate: false
+  xy: 302, 14
+  size: 396, 116
+  orig: 433, 122
+  offset: 33, 2
+  index: -1
+da_duoi_phat2
+  rotate: false
+  xy: 1738, 643
+  size: 300, 73
+  orig: 300, 74
+  offset: 0, 1
+  index: -1
+da_phat1
+  rotate: true
+  xy: 1713, 245
+  size: 177, 80
+  orig: 177, 80
+  offset: 0, 0
+  index: -1
+da_phat2
+  rotate: false
+  xy: 1588, 254
+  size: 123, 168
+  orig: 123, 168
+  offset: 0, 0
+  index: -1
+dat_no1
+  rotate: true
+  xy: 2, 109
+  size: 607, 282
+  orig: 607, 282
+  offset: 0, 0
+  index: -1
+khoi_chay (1)
+  rotate: false
+  xy: 733, 168
+  size: 431, 165
+  orig: 500, 500
+  offset: 27, 238
+  index: -1
+khoi_chay (2)
+  rotate: false
+  xy: 1166, 204
+  size: 420, 158
+  orig: 500, 500
+  offset: 20, 239
+  index: -1
+khoi_chay (3)
+  rotate: false
+  xy: 1321, 562
+  size: 415, 154
+  orig: 500, 500
+  offset: 15, 233
+  index: -1
+khoi_chay (4)
+  rotate: false
+  xy: 1363, 45
+  size: 417, 157
+  orig: 500, 500
+  offset: 12, 235
+  index: -1
+khoi_chay (5)
+  rotate: false
+  xy: 926, 3
+  size: 435, 163
+  orig: 500, 500
+  offset: 11, 235
+  index: -1
+khoi_chay (6)
+  rotate: false
+  xy: 286, 132
+  size: 445, 166
+  orig: 500, 500
+  offset: 10, 236
+  index: -1
+khoia
+  rotate: true
+  xy: 695, 335
+  size: 381, 301
+  orig: 464, 301
+  offset: 41, 0
+  index: -1
+toa_quan_am1
+  rotate: true
+  xy: 286, 300
+  size: 416, 407
+  orig: 436, 425
+  offset: 10, 9
+  index: -1

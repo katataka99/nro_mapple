@@ -1,0 +1,3128 @@
+
+Naruto.png
+size: 3796,3796
+format: RGBA8888
+filter: Linear,Linear
+repeat: none
+Back/Body
+  rotate: true
+  xy: 2634, 1495
+  size: 104, 119
+  orig: 104, 128
+  offset: 0, 0
+  index: -1
+Back/Head
+  rotate: true
+  xy: 2285, 2715
+  size: 213, 236
+  orig: 226, 240
+  offset: 7, 2
+  index: -1
+Back/L
+  rotate: false
+  xy: 1380, 137
+  size: 54, 120
+  orig: 62, 120
+  offset: 2, 0
+  index: -1
+Back/R
+  rotate: false
+  xy: 3301, 361
+  size: 52, 120
+  orig: 55, 120
+  offset: 3, 0
+  index: -1
+Back/Tay P
+  rotate: false
+  xy: 3030, 161
+  size: 45, 127
+  orig: 45, 127
+  offset: 0, 0
+  index: -1
+Back/Tay T
+  rotate: true
+  xy: 3299, 862
+  size: 46, 128
+  orig: 46, 128
+  offset: 0, 0
+  index: -1
+Body
+  rotate: false
+  xy: 3454, 1268
+  size: 107, 143
+  orig: 107, 143
+  offset: 0, 0
+  index: -1
+Eff_kill
+  rotate: false
+  xy: 549, 1874
+  size: 334, 334
+  orig: 340, 340
+  offset: 4, 2
+  index: -1
+FX/1/Hit
+  rotate: false
+  xy: 3157, 1746
+  size: 180, 160
+  orig: 256, 256
+  offset: 44, 60
+  index: -1
+FX/1/image 1
+  rotate: false
+  xy: 1447, 1537
+  size: 270, 100
+  orig: 290, 110
+  offset: 19, 3
+  index: -1
+FX/1/image 3
+  rotate: true
+  xy: 2257, 1956
+  size: 240, 95
+  orig: 250, 110
+  offset: 5, 9
+  index: -1
+FX/1/image 31
+  rotate: true
+  xy: 3743, 3522
+  size: 272, 43
+  orig: 300, 50
+  offset: 21, 5
+  index: -1
+FX/1/image 33
+  rotate: true
+  xy: 3748, 322
+  size: 122, 38
+  orig: 140, 50
+  offset: 11, 5
+  index: -1
+FX/1/image 35
+  rotate: true
+  xy: 2219, 2
+  size: 97, 19
+  orig: 150, 20
+  offset: 43, 0
+  index: -1
+FX/1/image 47
+  rotate: true
+  xy: 2540, 2904
+  size: 226, 115
+  orig: 230, 130
+  offset: 0, 9
+  index: -1
+FX/1/image 49
+  rotate: false
+  xy: 761, 250
+  size: 244, 119
+  orig: 250, 130
+  offset: 4, 3
+  index: -1
+FX/1/image 5
+  rotate: true
+  xy: 2080, 1366
+  size: 198, 48
+  orig: 210, 60
+  offset: 6, 9
+  index: -1
+FX/1/image 51
+  rotate: false
+  xy: 1008, 507
+  size: 257, 112
+  orig: 270, 120
+  offset: 8, 6
+  index: -1
+FX/1/image 53
+  rotate: false
+  xy: 751, 610
+  size: 255, 140
+  orig: 260, 150
+  offset: 5, 4
+  index: -1
+FX/1/image 55
+  rotate: true
+  xy: 3295, 2115
+  size: 224, 52
+  orig: 240, 60
+  offset: 2, 8
+  index: -1
+FX/1/image 57
+  rotate: true
+  xy: 1349, 1055
+  size: 216, 111
+  orig: 230, 130
+  offset: 8, 10
+  index: -1
+FX/1/image 59
+  rotate: true
+  xy: 2498, 1999
+  size: 234, 122
+  orig: 240, 130
+  offset: 3, 4
+  index: -1
+FX/10/1 (1)
+  rotate: true
+  xy: 1818, 1640
+  size: 245, 122
+  orig: 271, 139
+  offset: 21, 16
+  index: -1
+FX/10/1 (2)
+  rotate: false
+  xy: 1942, 1861
+  size: 258, 106
+  orig: 271, 139
+  offset: 11, 14
+  index: -1
+FX/10/1 (3)
+  rotate: true
+  xy: 2252, 2198
+  size: 260, 78
+  orig: 271, 139
+  offset: 10, 15
+  index: -1
+FX/10/1 (4)
+  rotate: true
+  xy: 1681, 1314
+  size: 221, 60
+  orig: 271, 139
+  offset: 5, 15
+  index: -1
+FX/10/1 (5)
+  rotate: true
+  xy: 3727, 551
+  size: 83, 67
+  orig: 271, 139
+  offset: 1, 17
+  index: -1
+FX/10/1 (6)
+  rotate: true
+  xy: 2585, 3137
+  size: 70, 68
+  orig: 271, 139
+  offset: 67, 3
+  index: -1
+FX/10/1 (7)
+  rotate: true
+  xy: 3152, 800
+  size: 85, 115
+  orig: 271, 139
+  offset: 46, 1
+  index: -1
+FX/10/1 (8)
+  rotate: false
+  xy: 1966, 98
+  size: 140, 132
+  orig: 271, 139
+  offset: 45, 2
+  index: -1
+FX/10/1 (9)
+  rotate: true
+  xy: 3038, 2959
+  size: 216, 117
+  orig: 271, 139
+  offset: 48, 21
+  index: -1
+FX/10/Fx_speed2
+  rotate: true
+  xy: 2655, 3198
+  size: 235, 152
+  orig: 256, 154
+  offset: 2, 0
+  index: -1
+FX/11/buff1_0
+  rotate: true
+  xy: 1689, 1887
+  size: 132, 251
+  orig: 139, 255
+  offset: 5, 2
+  index: -1
+FX/11/buff1_10
+  rotate: true
+  xy: 3541, 2567
+  size: 133, 226
+  orig: 139, 229
+  offset: 6, 2
+  index: -1
+FX/11/buff1_12
+  rotate: false
+  xy: 1462, 1101
+  size: 137, 214
+  orig: 139, 235
+  offset: 2, 3
+  index: -1
+FX/11/buff1_14
+  rotate: true
+  xy: 1267, 481
+  size: 138, 218
+  orig: 139, 235
+  offset: 1, 3
+  index: -1
+FX/11/buff1_16
+  rotate: false
+  xy: 3157, 2115
+  size: 136, 224
+  orig: 139, 228
+  offset: 2, 3
+  index: -1
+FX/11/buff1_18
+  rotate: true
+  xy: 3371, 2862
+  size: 132, 229
+  orig: 139, 233
+  offset: 4, 3
+  index: -1
+FX/11/buff1_2
+  rotate: true
+  xy: 1180, 2117
+  size: 133, 256
+  orig: 139, 261
+  offset: 4, 4
+  index: -1
+FX/11/buff1_20
+  rotate: true
+  xy: 3314, 2425
+  size: 132, 227
+  orig: 139, 238
+  offset: 3, 4
+  index: -1
+FX/11/buff1_22
+  rotate: false
+  xy: 2461, 2235
+  size: 130, 236
+  orig: 139, 246
+  offset: 3, 4
+  index: -1
+FX/11/buff1_24
+  rotate: false
+  xy: 2332, 2216
+  size: 127, 244
+  orig: 139, 255
+  offset: 5, 4
+  index: -1
+FX/11/buff1_26
+  rotate: true
+  xy: 1002, 379
+  size: 126, 250
+  orig: 139, 262
+  offset: 6, 4
+  index: -1
+FX/11/buff1_28
+  rotate: true
+  xy: 1007, 250
+  size: 127, 248
+  orig: 139, 264
+  offset: 4, 4
+  index: -1
+FX/11/buff1_4
+  rotate: false
+  xy: 2622, 2015
+  size: 136, 232
+  orig: 139, 236
+  offset: 1, 3
+  index: -1
+FX/11/buff1_6
+  rotate: false
+  xy: 2961, 2282
+  size: 138, 223
+  orig: 139, 230
+  offset: 1, 2
+  index: -1
+FX/11/buff1_8
+  rotate: false
+  xy: 2622, 1795
+  size: 136, 218
+  orig: 139, 221
+  offset: 3, 2
+  index: -1
+FX/12/buff1_0
+  rotate: false
+  xy: 1609, 904
+  size: 131, 204
+  orig: 139, 255
+  offset: 5, 49
+  index: -1
+FX/12/buff1_10
+  rotate: false
+  xy: 1966, 232
+  size: 133, 192
+  orig: 139, 255
+  offset: 6, 49
+  index: -1
+FX/12/buff1_12
+  rotate: false
+  xy: 2297, 1448
+  size: 137, 178
+  orig: 139, 255
+  offset: 2, 49
+  index: -1
+FX/12/buff1_14
+  rotate: false
+  xy: 2297, 1265
+  size: 138, 181
+  orig: 139, 255
+  offset: 1, 50
+  index: -1
+FX/12/buff1_16
+  rotate: false
+  xy: 2437, 1256
+  size: 136, 190
+  orig: 139, 255
+  offset: 2, 50
+  index: -1
+FX/12/buff1_18
+  rotate: true
+  xy: 3331, 1908
+  size: 132, 194
+  orig: 139, 255
+  offset: 4, 49
+  index: -1
+FX/12/buff1_2
+  rotate: true
+  xy: 1612, 294
+  size: 129, 205
+  orig: 139, 255
+  offset: 7, 49
+  index: -1
+FX/12/buff1_20
+  rotate: true
+  xy: 3095, 1612
+  size: 132, 190
+  orig: 139, 255
+  offset: 3, 49
+  index: -1
+FX/12/buff1_22
+  rotate: true
+  xy: 2960, 1778
+  size: 130, 195
+  orig: 139, 255
+  offset: 3, 49
+  index: -1
+FX/12/buff1_24
+  rotate: false
+  xy: 2505, 1523
+  size: 127, 199
+  orig: 139, 255
+  offset: 5, 49
+  index: -1
+FX/12/buff1_26
+  rotate: true
+  xy: 2760, 1793
+  size: 121, 198
+  orig: 139, 255
+  offset: 9, 49
+  index: -1
+FX/12/buff1_28
+  rotate: true
+  xy: 1287, 765
+  size: 121, 195
+  orig: 139, 255
+  offset: 7, 49
+  index: -1
+FX/12/buff1_4
+  rotate: true
+  xy: 3599, 2702
+  size: 136, 195
+  orig: 139, 255
+  offset: 1, 49
+  index: -1
+FX/12/buff1_6
+  rotate: true
+  xy: 1746, 1032
+  size: 138, 188
+  orig: 139, 255
+  offset: 1, 49
+  index: -1
+FX/12/buff1_8
+  rotate: true
+  xy: 1745, 768
+  size: 136, 188
+  orig: 139, 255
+  offset: 3, 49
+  index: -1
+FX/13/1
+  rotate: false
+  xy: 1438, 2154
+  size: 300, 242
+  orig: 399, 292
+  offset: 48, 22
+  index: -1
+FX/13/10
+  rotate: true
+  xy: 1714, 2752
+  size: 357, 253
+  orig: 399, 292
+  offset: 38, 25
+  index: -1
+FX/13/11
+  rotate: true
+  xy: 1714, 2444
+  size: 306, 253
+  orig: 399, 292
+  offset: 40, 25
+  index: -1
+FX/13/12
+  rotate: false
+  xy: 1969, 2460
+  size: 304, 251
+  orig: 399, 292
+  offset: 41, 25
+  index: -1
+FX/13/13
+  rotate: true
+  xy: 1740, 2143
+  size: 299, 247
+  orig: 399, 292
+  offset: 44, 27
+  index: -1
+FX/13/14
+  rotate: false
+  xy: 2809, 3177
+  size: 280, 230
+  orig: 399, 292
+  offset: 54, 35
+  index: -1
+FX/13/15
+  rotate: false
+  xy: 3091, 3182
+  size: 278, 225
+  orig: 399, 292
+  offset: 55, 39
+  index: -1
+FX/13/16
+  rotate: false
+  xy: 3157, 3010
+  size: 212, 170
+  orig: 399, 292
+  offset: 111, 41
+  index: -1
+FX/13/17
+  rotate: false
+  xy: 1612, 162
+  size: 202, 130
+  orig: 399, 292
+  offset: 118, 38
+  index: -1
+FX/13/18
+  rotate: true
+  xy: 3713, 1024
+  size: 119, 69
+  orig: 399, 292
+  offset: 137, 62
+  index: -1
+FX/13/2
+  rotate: false
+  xy: 1969, 2939
+  size: 330, 253
+  orig: 399, 292
+  offset: 32, 22
+  index: -1
+FX/13/3
+  rotate: false
+  xy: 543, 2210
+  size: 371, 264
+  orig: 399, 292
+  offset: 11, 22
+  index: -1
+FX/13/4
+  rotate: true
+  xy: 3477, 3400
+  size: 394, 264
+  orig: 399, 292
+  offset: 0, 22
+  index: -1
+FX/13/5
+  rotate: true
+  xy: 549, 1482
+  size: 390, 263
+  orig: 399, 292
+  offset: 9, 23
+  index: -1
+FX/13/6
+  rotate: true
+  xy: 916, 2191
+  size: 391, 262
+  orig: 399, 292
+  offset: 8, 22
+  index: -1
+FX/13/7
+  rotate: true
+  xy: 1180, 2252
+  size: 388, 256
+  orig: 399, 292
+  offset: 8, 23
+  index: -1
+FX/13/8
+  rotate: true
+  xy: 814, 1478
+  size: 387, 255
+  orig: 399, 292
+  offset: 9, 23
+  index: -1
+FX/13/9
+  rotate: true
+  xy: 1071, 1504
+  size: 361, 256
+  orig: 399, 292
+  offset: 35, 24
+  index: -1
+FX/14/leiqiu_1
+  rotate: false
+  xy: 2747, 2293
+  size: 212, 212
+  orig: 256, 256
+  offset: 28, 12
+  index: -1
+FX/14/leiqiu_21
+  rotate: false
+  xy: 2808, 2955
+  size: 228, 220
+  orig: 256, 256
+  offset: 14, 13
+  index: -1
+FX/14/leiqiu_23
+  rotate: true
+  xy: 2741, 2507
+  size: 224, 204
+  orig: 256, 256
+  offset: 26, 15
+  index: -1
+FX/14/leiqiu_3
+  rotate: true
+  xy: 2539, 2481
+  size: 232, 200
+  orig: 256, 256
+  offset: 7, 17
+  index: -1
+FX/14/leiqiu_5
+  rotate: false
+  xy: 2301, 2930
+  size: 237, 200
+  orig: 256, 256
+  offset: 0, 31
+  index: -1
+FX/15/1 (1)
+  rotate: false
+  xy: 1329, 1545
+  size: 116, 324
+  orig: 180, 367
+  offset: 28, 23
+  index: -1
+FX/15/1 (2)
+  rotate: true
+  xy: 1006, 891
+  size: 162, 291
+  orig: 180, 367
+  offset: 12, 42
+  index: -1
+FX/15/1 (3)
+  rotate: true
+  xy: 1008, 621
+  size: 140, 288
+  orig: 180, 367
+  offset: 12, 38
+  index: -1
+FX/15/1 (4)
+  rotate: true
+  xy: 1724, 2021
+  size: 120, 282
+  orig: 180, 367
+  offset: 13, 42
+  index: -1
+FX/15/1 (5)
+  rotate: true
+  xy: 3371, 3116
+  size: 87, 282
+  orig: 180, 367
+  offset: 13, 42
+  index: -1
+FX/15/1 (6)
+  rotate: true
+  xy: 2302, 3132
+  size: 75, 281
+  orig: 180, 367
+  offset: 23, 40
+  index: -1
+FX/15/1 (7)
+  rotate: true
+  xy: 1438, 2074
+  size: 78, 284
+  orig: 180, 367
+  offset: 22, 39
+  index: -1
+FX/4/impact2
+  rotate: false
+  xy: 1299, 888
+  size: 168, 165
+  orig: 250, 250
+  offset: 41, 37
+  index: -1
+FX/4/impact2 (1)
+  rotate: false
+  xy: 2176, 1628
+  size: 230, 231
+  orig: 240, 240
+  offset: 5, 4
+  index: -1
+FX/4/impact2 (2)
+  rotate: true
+  xy: 1456, 2398
+  size: 255, 256
+  orig: 268, 268
+  offset: 7, 6
+  index: -1
+FX/4/impact2 (3)
+  rotate: false
+  xy: 1989, 2196
+  size: 261, 262
+  orig: 271, 271
+  offset: 6, 4
+  index: -1
+FX/4/impact2 (4)
+  rotate: false
+  xy: 524, 1010
+  size: 252, 254
+  orig: 268, 268
+  offset: 8, 7
+  index: -1
+FX/4/impact2 (5)
+  rotate: false
+  xy: 1071, 1253
+  size: 249, 249
+  orig: 259, 259
+  offset: 5, 5
+  index: -1
+FX/4/impact2 (6)
+  rotate: false
+  xy: 524, 754
+  size: 252, 254
+  orig: 268, 268
+  offset: 8, 7
+  index: -1
+FX/4/wind
+  rotate: false
+  xy: 2960, 2077
+  size: 195, 203
+  orig: 256, 256
+  offset: 17, 36
+  index: -1
+FX/7/1
+  rotate: false
+  xy: 3455, 1463
+  size: 95, 147
+  orig: 191, 205
+  offset: 88, 8
+  index: -1
+FX/7/2
+  rotate: false
+  xy: 1491, 605
+  size: 119, 158
+  orig: 191, 205
+  offset: 64, 5
+  index: -1
+FX/7/3
+  rotate: false
+  xy: 3659, 3217
+  size: 135, 181
+  orig: 191, 205
+  offset: 52, 6
+  index: -1
+FX/7/4
+  rotate: false
+  xy: 1612, 583
+  size: 171, 180
+  orig: 191, 205
+  offset: 13, 2
+  index: -1
+FX/7/5
+  rotate: false
+  xy: 3349, 2042
+  size: 182, 185
+  orig: 191, 205
+  offset: 7, 4
+  index: -1
+FX/7/6
+  rotate: true
+  xy: 2760, 1916
+  size: 164, 198
+  orig: 191, 205
+  offset: 15, 5
+  index: -1
+FX/7/7
+  rotate: true
+  xy: 1298, 621
+  size: 142, 191
+  orig: 191, 205
+  offset: 27, 3
+  index: -1
+FX/7/8
+  rotate: false
+  xy: 1463, 198
+  size: 147, 161
+  orig: 191, 205
+  offset: 21, 8
+  index: -1
+FX/7/9
+  rotate: false
+  xy: 2498, 1724
+  size: 122, 134
+  orig: 191, 205
+  offset: 15, 16
+  index: -1
+FX/8/smoke (1)
+  rotate: true
+  xy: 3522, 160
+  size: 50, 67
+  orig: 250, 250
+  offset: 100, 79
+  index: -1
+FX/8/smoke (10)
+  rotate: false
+  xy: 3561, 521
+  size: 92, 96
+  orig: 250, 250
+  offset: 54, 95
+  index: -1
+FX/8/smoke (11)
+  rotate: true
+  xy: 3700, 1630
+  size: 61, 94
+  orig: 250, 250
+  offset: 57, 95
+  index: -1
+FX/8/smoke (2)
+  rotate: false
+  xy: 3099, 376
+  size: 88, 90
+  orig: 250, 250
+  offset: 78, 74
+  index: -1
+FX/8/smoke (3)
+  rotate: false
+  xy: 2819, 297
+  size: 114, 102
+  orig: 250, 250
+  offset: 62, 70
+  index: -1
+FX/8/smoke (4)
+  rotate: false
+  xy: 1484, 361
+  size: 126, 109
+  orig: 250, 250
+  offset: 57, 69
+  index: -1
+FX/8/smoke (5)
+  rotate: false
+  xy: 3450, 1007
+  size: 133, 113
+  orig: 250, 250
+  offset: 54, 71
+  index: -1
+FX/8/smoke (6)
+  rotate: false
+  xy: 2434, 73
+  size: 140, 109
+  orig: 250, 250
+  offset: 53, 76
+  index: -1
+FX/8/smoke (7)
+  rotate: false
+  xy: 2883, 942
+  size: 142, 109
+  orig: 250, 250
+  offset: 55, 80
+  index: -1
+FX/8/smoke (8)
+  rotate: false
+  xy: 2871, 831
+  size: 139, 109
+  orig: 250, 250
+  offset: 55, 82
+  index: -1
+FX/8/smoke (9)
+  rotate: true
+  xy: 2329, 191
+  size: 137, 103
+  orig: 250, 250
+  offset: 55, 90
+  index: -1
+FX/9/smoke (10)
+  rotate: false
+  xy: 1819, 256
+  size: 145, 167
+  orig: 250, 250
+  offset: 61, 22
+  index: -1
+FX/9/smoke (12)
+  rotate: true
+  xy: 1612, 425
+  size: 156, 183
+  orig: 250, 250
+  offset: 59, 22
+  index: -1
+FX/9/smoke (14)
+  rotate: true
+  xy: 2960, 1910
+  size: 165, 198
+  orig: 250, 250
+  offset: 57, 22
+  index: -1
+FX/9/smoke (16)
+  rotate: true
+  xy: 3532, 2236
+  size: 169, 201
+  orig: 250, 250
+  offset: 56, 23
+  index: -1
+FX/9/smoke (18)
+  rotate: false
+  xy: 3160, 1908
+  size: 169, 205
+  orig: 250, 250
+  offset: 55, 23
+  index: -1
+FX/9/smoke (2)
+  rotate: false
+  xy: 814, 1867
+  size: 14, 5
+  orig: 250, 250
+  offset: 90, 35
+  index: -1
+FX/9/smoke (20)
+  rotate: true
+  xy: 1935, 706
+  size: 145, 166
+  orig: 250, 250
+  offset: 56, 65
+  index: -1
+FX/9/smoke (22)
+  rotate: true
+  xy: 1123, 2
+  size: 62, 127
+  orig: 250, 250
+  offset: 94, 105
+  index: -1
+FX/9/smoke (4)
+  rotate: true
+  xy: 2386, 46
+  size: 73, 46
+  orig: 250, 250
+  offset: 70, 23
+  index: -1
+FX/9/smoke (6)
+  rotate: false
+  xy: 3561, 339
+  size: 98, 82
+  orig: 250, 250
+  offset: 64, 23
+  index: -1
+FX/9/smoke (8)
+  rotate: true
+  xy: 1611, 765
+  size: 137, 132
+  orig: 250, 250
+  offset: 61, 23
+  index: -1
+FX/eff_wind
+  rotate: false
+  xy: 1942, 1631
+  size: 232, 228
+  orig: 262, 262
+  offset: 12, 19
+  index: -1
+FX/shuriken
+  rotate: false
+  xy: 2720, 2733
+  size: 220, 220
+  orig: 226, 226
+  offset: 3, 3
+  index: -1
+Hand RKv
+  rotate: false
+  xy: 886, 2584
+  size: 290, 525
+  orig: 290, 525
+  offset: 0, 0
+  index: -1
+Hand_LK
+  rotate: false
+  xy: 1178, 2642
+  size: 276, 467
+  orig: 276, 467
+  offset: 0, 0
+  index: -1
+Head
+  rotate: false
+  xy: 761, 371
+  size: 239, 237
+  orig: 239, 237
+  offset: 0, 0
+  index: -1
+Hiennhan/Back/Body
+  rotate: true
+  xy: 2738, 963
+  size: 107, 143
+  orig: 107, 143
+  offset: 0, 0
+  index: -1
+Hiennhan/Back/Head
+  rotate: false
+  xy: 778, 752
+  size: 225, 247
+  orig: 249, 247
+  offset: 19, 0
+  index: -1
+Hiennhan/Back/L
+  rotate: false
+  xy: 2667, 753
+  size: 60, 120
+  orig: 69, 120
+  offset: 2, 0
+  index: -1
+Hiennhan/Back/R
+  rotate: false
+  xy: 3727, 636
+  size: 67, 122
+  orig: 71, 122
+  offset: 4, 0
+  index: -1
+Hiennhan/Back/Tay P
+  rotate: true
+  xy: 2972, 349
+  size: 53, 125
+  orig: 53, 125
+  offset: 0, 0
+  index: -1
+Hiennhan/Back/Tay T
+  rotate: true
+  xy: 3584, 685
+  size: 55, 124
+  orig: 55, 124
+  offset: 0, 0
+  index: -1
+Hiennhan/Body
+  rotate: true
+  xy: 1931, 583
+  size: 121, 155
+  orig: 121, 155
+  offset: 0, 0
+  index: -1
+Hiennhan/Body_Part
+  rotate: true
+  xy: 2437, 317
+  size: 90, 142
+  orig: 90, 142
+  offset: 0, 0
+  index: -1
+Hiennhan/Hand_L
+  rotate: true
+  xy: 2620, 401
+  size: 59, 116
+  orig: 59, 116
+  offset: 0, 0
+  index: -1
+Hiennhan/Hand_R
+  rotate: true
+  xy: 3269, 798
+  size: 62, 124
+  orig: 62, 124
+  offset: 0, 0
+  index: -1
+Hiennhan/Head
+  rotate: false
+  xy: 778, 1001
+  size: 226, 252
+  orig: 226, 252
+  offset: 0, 0
+  index: -1
+Hiennhan/Leg_L
+  rotate: false
+  xy: 2679, 989
+  size: 57, 124
+  orig: 57, 124
+  offset: 0, 0
+  index: -1
+Hiennhan/Leg_R
+  rotate: false
+  xy: 3655, 439
+  size: 60, 118
+  orig: 60, 123
+  offset: 0, 0
+  index: -1
+Hiennhan/Mom
+  rotate: false
+  xy: 3264, 102
+  size: 111, 37
+  orig: 111, 37
+  offset: 0, 0
+  index: -1
+Hiennhan/Side/Body
+  rotate: true
+  xy: 1740, 2
+  size: 105, 134
+  orig: 107, 143
+  offset: 2, 0
+  index: -1
+Hiennhan/Side/Head
+  rotate: false
+  xy: 552, 80
+  size: 199, 258
+  orig: 199, 258
+  offset: 0, 0
+  index: -1
+Hiennhan/Side/L
+  rotate: true
+  xy: 705, 2
+  size: 69, 130
+  orig: 75, 130
+  offset: 6, 0
+  index: -1
+Hiennhan/Side/R
+  rotate: false
+  xy: 3727, 892
+  size: 67, 130
+  orig: 75, 130
+  offset: 8, 0
+  index: -1
+Hiennhan/Side/Tay P
+  rotate: true
+  xy: 2779, 17
+  size: 62, 125
+  orig: 62, 125
+  offset: 0, 0
+  index: -1
+Hiennhan/Side/Tay T
+  rotate: false
+  xy: 3670, 559
+  size: 55, 124
+  orig: 55, 124
+  offset: 0, 0
+  index: -1
+Hiennhan/hand (1)
+  rotate: true
+  xy: 3724, 1948
+  size: 49, 70
+  orig: 49, 72
+  offset: 0, 0
+  index: -1
+Hiennhan/hand (10)
+  rotate: false
+  xy: 2329, 121
+  size: 103, 68
+  orig: 104, 69
+  offset: 1, 0
+  index: -1
+Hiennhan/hand (11)
+  rotate: false
+  xy: 2657, 2909
+  size: 55, 57
+  orig: 56, 57
+  offset: 1, 0
+  index: -1
+Hiennhan/hand (3)
+  rotate: true
+  xy: 3290, 277
+  size: 82, 66
+  orig: 83, 66
+  offset: 1, 0
+  index: -1
+Hiennhan/hand (4)
+  rotate: false
+  xy: 3258, 48
+  size: 108, 52
+  orig: 109, 53
+  offset: 0, 0
+  index: -1
+Hiennhan/hand (6)
+  rotate: true
+  xy: 2048, 3
+  size: 93, 53
+  orig: 94, 53
+  offset: 0, 0
+  index: -1
+Hiennhan/hand (7)
+  rotate: true
+  xy: 3028, 89
+  size: 70, 43
+  orig: 70, 44
+  offset: 0, 0
+  index: -1
+Kunaihand
+  rotate: true
+  xy: 3235, 1440
+  size: 170, 63
+  orig: 170, 63
+  offset: 0, 0
+  index: -1
+L
+  rotate: false
+  xy: 3294, 483
+  size: 57, 113
+  orig: 57, 113
+  offset: 0, 0
+  index: -1
+Mom
+  rotate: true
+  xy: 3429, 174
+  size: 111, 37
+  orig: 111, 37
+  offset: 0, 0
+  index: -1
+R
+  rotate: false
+  xy: 2664, 875
+  size: 63, 112
+  orig: 63, 112
+  offset: 0, 0
+  index: -1
+Side/Body
+  rotate: false
+  xy: 3201, 1154
+  size: 96, 134
+  orig: 107, 143
+  offset: 2, 0
+  index: -1
+Side/Head
+  rotate: true
+  xy: 2008, 1969
+  size: 225, 247
+  orig: 249, 247
+  offset: 13, 0
+  index: -1
+Side/L
+  rotate: true
+  xy: 837, 2
+  size: 69, 130
+  orig: 75, 130
+  offset: 6, 0
+  index: -1
+Side/R
+  rotate: false
+  xy: 3727, 760
+  size: 67, 130
+  orig: 75, 130
+  offset: 8, 0
+  index: -1
+Side/Tay P
+  rotate: true
+  xy: 2935, 290
+  size: 57, 125
+  orig: 62, 125
+  offset: 4, 0
+  index: -1
+Side/Tay T
+  rotate: true
+  xy: 3264, 141
+  size: 49, 124
+  orig: 49, 124
+  offset: 0, 0
+  index: -1
+Tay P
+  rotate: true
+  xy: 2972, 404
+  size: 62, 125
+  orig: 62, 125
+  offset: 0, 0
+  index: -1
+Tay T
+  rotate: true
+  xy: 2738, 401
+  size: 58, 106
+  orig: 58, 106
+  offset: 0, 0
+  index: -1
+bodyK
+  rotate: true
+  xy: 543, 2476
+  size: 625, 341
+  orig: 625, 341
+  offset: 0, 0
+  index: -1
+clone
+  rotate: true
+  xy: 1944, 3194
+  size: 239, 356
+  orig: 242, 360
+  offset: 1, 1
+  index: -1
+clone_hiennhan
+  rotate: false
+  xy: 1456, 2655
+  size: 256, 454
+  orig: 270, 476
+  offset: 7, 11
+  index: -1
+ear_LK
+  rotate: true
+  xy: 1969, 2713
+  size: 224, 314
+  orig: 224, 314
+  offset: 0, 0
+  index: -1
+ear_RK
+  rotate: true
+  xy: 885, 1867
+  size: 322, 276
+  orig: 322, 276
+  offset: 0, 0
+  index: -1
+eye_iddleK
+  rotate: false
+  xy: 3425, 707
+  size: 95, 76
+  orig: 98, 80
+  offset: 2, 2
+  index: -1
+hand/hand (1)
+  rotate: false
+  xy: 3596, 208
+  size: 49, 70
+  orig: 49, 72
+  offset: 0, 0
+  index: -1
+hand/hand (10)
+  rotate: true
+  xy: 3717, 446
+  size: 103, 68
+  orig: 104, 69
+  offset: 1, 0
+  index: -1
+hand/hand (11)
+  rotate: false
+  xy: 3734, 263
+  size: 55, 57
+  orig: 56, 57
+  offset: 1, 0
+  index: -1
+hand/hand (3)
+  rotate: true
+  xy: 3446, 287
+  size: 82, 66
+  orig: 83, 66
+  offset: 1, 0
+  index: -1
+hand/hand (4)
+  rotate: true
+  xy: 3468, 177
+  size: 108, 52
+  orig: 109, 53
+  offset: 0, 0
+  index: -1
+hand/hand (6)
+  rotate: false
+  xy: 3073, 77
+  size: 93, 53
+  orig: 94, 53
+  offset: 0, 0
+  index: -1
+hand/hand (7)
+  rotate: true
+  xy: 3514, 305
+  size: 70, 43
+  orig: 70, 44
+  offset: 0, 0
+  index: -1
+headK
+  rotate: false
+  xy: 2302, 3209
+  size: 351, 224
+  orig: 351, 224
+  offset: 0, 0
+  index: -1
+jump_fx
+  rotate: false
+  xy: 1447, 1639
+  size: 238, 238
+  orig: 238, 238
+  offset: 0, 0
+  index: -1
+leg_backL_1
+  rotate: false
+  xy: 1163, 1871
+  size: 269, 244
+  orig: 269, 244
+  offset: 0, 0
+  index: -1
+leg_backL_2
+  rotate: true
+  xy: 2354, 1972
+  size: 242, 142
+  orig: 242, 142
+  offset: 0, 0
+  index: -1
+leg_backL_3
+  rotate: false
+  xy: 3209, 1290
+  size: 89, 148
+  orig: 89, 148
+  offset: 0, 0
+  index: -1
+leg_backL_4
+  rotate: true
+  xy: 3287, 1612
+  size: 132, 63
+  orig: 132, 63
+  offset: 0, 0
+  index: -1
+leg_backR_1
+  rotate: true
+  xy: 3371, 3205
+  size: 193, 286
+  orig: 201, 286
+  offset: 0, 0
+  index: -1
+leg_backR_2
+  rotate: true
+  xy: 1687, 1639
+  size: 238, 129
+  orig: 238, 129
+  offset: 0, 0
+  index: -1
+leg_backR_3
+  rotate: false
+  xy: 2634, 1601
+  size: 116, 192
+  orig: 116, 192
+  offset: 0, 0
+  index: -1
+leg_backR_4
+  rotate: false
+  xy: 2575, 1258
+  size: 161, 83
+  orig: 161, 83
+  offset: 0, 0
+  index: -1
+mouht_iddleK
+  rotate: true
+  xy: 1785, 3111
+  size: 287, 157
+  orig: 287, 157
+  offset: 0, 0
+  index: -1
+tail_1
+  rotate: false
+  xy: 2810, 3409
+  size: 665, 385
+  orig: 665, 385
+  offset: 0, 0
+  index: -1
+tail_2
+  rotate: false
+  xy: 1857, 3435
+  size: 951, 359
+  orig: 952, 359
+  offset: 0, 0
+  index: -1
+tail_3
+  rotate: false
+  xy: 835, 3111
+  size: 948, 296
+  orig: 948, 296
+  offset: 0, 0
+  index: -1
+tail_4
+  rotate: false
+  xy: 2, 3103
+  size: 831, 691
+  orig: 831, 693
+  offset: 0, 2
+  index: -1
+tail_5
+  rotate: true
+  xy: 2, 2205
+  size: 896, 539
+  orig: 897, 539
+  offset: 1, 0
+  index: -1
+tail_6
+  rotate: true
+  xy: 2, 1391
+  size: 812, 545
+  orig: 812, 546
+  offset: 0, 1
+  index: -1
+tail_7
+  rotate: true
+  xy: 2, 607
+  size: 782, 520
+  orig: 782, 520
+  offset: 0, 0
+  index: -1
+tail_8
+  rotate: false
+  xy: 835, 3409
+  size: 1020, 385
+  orig: 1020, 385
+  offset: 0, 0
+  index: -1
+tail_9
+  rotate: false
+  xy: 2, 3
+  size: 548, 602
+  orig: 549, 605
+  offset: 0, 2
+  index: -1
+wp/Lv11(ingame)/Blade_11
+  rotate: false
+  xy: 1257, 259
+  size: 204, 152
+  orig: 204, 152
+  offset: 0, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/1/lv1 (1)
+  rotate: false
+  xy: 3661, 338
+  size: 85, 99
+  orig: 250, 250
+  offset: 58, 53
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/1/lv1 (2)
+  rotate: false
+  xy: 3089, 468
+  size: 90, 127
+  orig: 250, 250
+  offset: 63, 55
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/1/lv1 (3)
+  rotate: true
+  xy: 2437, 1122
+  size: 132, 146
+  orig: 250, 250
+  offset: 61, 54
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/1/lv1 (4)
+  rotate: false
+  xy: 2422, 873
+  size: 125, 160
+  orig: 250, 250
+  offset: 68, 52
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/1/lv1 (5)
+  rotate: true
+  xy: 2832, 597
+  size: 109, 124
+  orig: 250, 250
+  offset: 91, 81
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/1/lv1 (6)
+  rotate: false
+  xy: 3299, 2358
+  size: 43, 65
+  orig: 250, 250
+  offset: 136, 126
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/2/lv2 (1)
+  rotate: false
+  xy: 2088, 585
+  size: 181, 117
+  orig: 250, 250
+  offset: 33, 72
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/2/lv2 (2)
+  rotate: true
+  xy: 1785, 583
+  size: 183, 144
+  orig: 250, 250
+  offset: 32, 48
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/2/lv2 (3)
+  rotate: false
+  xy: 1719, 1537
+  size: 184, 100
+  orig: 250, 250
+  offset: 35, 87
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/2/lv2 (4)
+  rotate: false
+  xy: 1252, 2
+  size: 182, 105
+  orig: 250, 250
+  offset: 36, 81
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/2/lv2 (5)
+  rotate: false
+  xy: 2271, 611
+  size: 177, 91
+  orig: 250, 250
+  offset: 37, 85
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/2/lv2 (6)
+  rotate: false
+  xy: 2202, 1861
+  size: 175, 93
+  orig: 250, 250
+  offset: 36, 87
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (1)
+  rotate: false
+  xy: 1942, 1973
+  size: 46, 46
+  orig: 250, 250
+  offset: 94, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (11)
+  rotate: true
+  xy: 2947, 2507
+  size: 224, 145
+  orig: 250, 250
+  offset: 26, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (13)
+  rotate: true
+  xy: 2657, 2968
+  size: 228, 149
+  orig: 250, 250
+  offset: 22, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (15)
+  rotate: true
+  xy: 2593, 2249
+  size: 230, 152
+  orig: 250, 250
+  offset: 20, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (17)
+  rotate: false
+  xy: 3602, 2840
+  size: 192, 154
+  orig: 250, 250
+  offset: 58, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (19)
+  rotate: true
+  xy: 1936, 1031
+  size: 176, 154
+  orig: 250, 250
+  offset: 74, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (21)
+  rotate: true
+  xy: 1436, 2
+  size: 158, 151
+  orig: 250, 250
+  offset: 92, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (23)
+  rotate: false
+  xy: 2729, 730
+  size: 139, 116
+  orig: 250, 250
+  offset: 111, 14
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (3)
+  rotate: false
+  xy: 3466, 785
+  size: 112, 84
+  orig: 250, 250
+  offset: 66, 12
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (7)
+  rotate: false
+  xy: 2450, 579
+  size: 186, 127
+  orig: 250, 250
+  offset: 42, 12
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/3/1 (9)
+  rotate: true
+  xy: 1469, 889
+  size: 210, 138
+  orig: 250, 250
+  offset: 32, 12
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BladeFX/Blade_11_glow
+  rotate: true
+  xy: 2942, 2733
+  size: 220, 166
+  orig: 222, 166
+  offset: 1, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/Yumi_11_glow
+  rotate: false
+  xy: 1006, 1055
+  size: 281, 196
+  orig: 286, 196
+  offset: 3, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_00
+  rotate: false
+  xy: 3101, 2285
+  size: 54, 54
+  orig: 184, 173
+  offset: 65, 64
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_01
+  rotate: false
+  xy: 3647, 201
+  size: 63, 63
+  orig: 184, 173
+  offset: 60, 60
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_02
+  rotate: true
+  xy: 2919, 1460
+  size: 152, 161
+  orig: 184, 173
+  offset: 12, 6
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_03
+  rotate: false
+  xy: 2437, 708
+  size: 161, 163
+  orig: 184, 173
+  offset: 7, 5
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_04
+  rotate: true
+  xy: 1923, 1209
+  size: 177, 154
+  orig: 184, 173
+  offset: 4, 9
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_05
+  rotate: true
+  xy: 3585, 1024
+  size: 142, 126
+  orig: 184, 173
+  offset: 11, 23
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_06
+  rotate: false
+  xy: 3082, 1460
+  size: 151, 150
+  orig: 184, 173
+  offset: 6, 15
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_07
+  rotate: true
+  xy: 2269, 873
+  size: 160, 151
+  orig: 184, 173
+  offset: 7, 14
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_08
+  rotate: false
+  xy: 2870, 708
+  size: 139, 121
+  orig: 184, 173
+  offset: 27, 30
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv1/Big_Impact_09
+  rotate: true
+  xy: 3677, 1693
+  size: 112, 117
+  orig: 184, 173
+  offset: 13, 34
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water00
+  rotate: false
+  xy: 3331, 2042
+  size: 14, 71
+  orig: 300, 300
+  offset: 138, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water01
+  rotate: false
+  xy: 3763, 2384
+  size: 31, 181
+  orig: 300, 300
+  offset: 130, 34
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water02
+  rotate: true
+  xy: 2277, 1035
+  size: 40, 211
+  orig: 300, 300
+  offset: 125, 37
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water03
+  rotate: true
+  xy: 2296, 1077
+  size: 43, 224
+  orig: 300, 300
+  offset: 123, 39
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water04
+  rotate: false
+  xy: 3110, 2758
+  size: 45, 199
+  orig: 300, 300
+  offset: 121, 70
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water05
+  rotate: true
+  xy: 3533, 1999
+  size: 47, 203
+  orig: 300, 300
+  offset: 120, 73
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water06
+  rotate: true
+  xy: 3300, 1413
+  size: 48, 205
+  orig: 300, 300
+  offset: 120, 77
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water07
+  rotate: true
+  xy: 2437, 409
+  size: 46, 181
+  orig: 300, 300
+  offset: 122, 103
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water08
+  rotate: true
+  xy: 2434, 28
+  size: 43, 150
+  orig: 300, 300
+  offset: 124, 136
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water09
+  rotate: true
+  xy: 1436, 163
+  size: 33, 150
+  orig: 300, 300
+  offset: 133, 138
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv2/Ray_Water10
+  rotate: true
+  xy: 3171, 887
+  size: 31, 126
+  orig: 300, 300
+  offset: 134, 165
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv3/1 (10)
+  rotate: false
+  xy: 3171, 920
+  size: 126, 124
+  orig: 150, 150
+  offset: 6, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv3/1 (11)
+  rotate: true
+  xy: 2812, 81
+  size: 110, 111
+  orig: 150, 150
+  offset: 15, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv3/1 (12)
+  rotate: false
+  xy: 3189, 369
+  size: 110, 111
+  orig: 150, 150
+  offset: 15, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv3/1 (13)
+  rotate: true
+  xy: 3099, 287
+  size: 87, 88
+  orig: 150, 150
+  offset: 34, 27
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv3/1 (14)
+  rotate: false
+  xy: 3175, 115
+  size: 87, 87
+  orig: 150, 150
+  offset: 34, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/BowFX/lv3/1 (9)
+  rotate: true
+  xy: 2840, 468
+  size: 127, 124
+  orig: 150, 150
+  offset: 7, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/Tessen_11_glow
+  rotate: false
+  xy: 753, 73
+  size: 243, 175
+  orig: 272, 178
+  offset: 14, 1
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (1)
+  rotate: false
+  xy: 3041, 1052
+  size: 153, 131
+  orig: 190, 190
+  offset: 16, 22
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (10)
+  rotate: false
+  xy: 2585, 1115
+  size: 151, 141
+  orig: 190, 190
+  offset: 18, 18
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (11)
+  rotate: false
+  xy: 3299, 910
+  size: 141, 128
+  orig: 190, 190
+  offset: 28, 18
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (2)
+  rotate: false
+  xy: 3352, 1612
+  size: 159, 133
+  orig: 190, 190
+  offset: 8, 32
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (3)
+  rotate: false
+  xy: 3300, 1463
+  size: 153, 147
+  orig: 190, 190
+  offset: 8, 18
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (4)
+  rotate: true
+  xy: 1957, 426
+  size: 155, 138
+  orig: 190, 190
+  offset: 14, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (5)
+  rotate: true
+  xy: 3452, 1122
+  size: 144, 125
+  orig: 190, 190
+  offset: 25, 19
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (6)
+  rotate: true
+  xy: 3677, 1807
+  size: 127, 117
+  orig: 190, 190
+  offset: 42, 27
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (7)
+  rotate: false
+  xy: 3048, 1328
+  size: 159, 130
+  orig: 190, 190
+  offset: 9, 25
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (8)
+  rotate: false
+  xy: 2755, 1492
+  size: 162, 126
+  orig: 190, 190
+  offset: 8, 42
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv1/1 (9)
+  rotate: false
+  xy: 2726, 1349
+  size: 157, 141
+  orig: 190, 190
+  offset: 10, 25
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (1)
+  rotate: false
+  xy: 3353, 485
+  size: 112, 113
+  orig: 250, 250
+  offset: 73, 71
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (10)
+  rotate: true
+  xy: 3522, 716
+  size: 67, 60
+  orig: 250, 250
+  offset: 97, 98
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (2)
+  rotate: false
+  xy: 1589, 2
+  size: 149, 158
+  orig: 250, 250
+  offset: 51, 47
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (3)
+  rotate: false
+  xy: 2752, 1620
+  size: 166, 171
+  orig: 250, 250
+  offset: 41, 41
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (4)
+  rotate: false
+  xy: 1743, 1351
+  size: 167, 184
+  orig: 250, 250
+  offset: 40, 31
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (5)
+  rotate: true
+  xy: 2920, 1614
+  size: 162, 173
+  orig: 250, 250
+  offset: 45, 37
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (6)
+  rotate: false
+  xy: 1912, 1388
+  size: 166, 176
+  orig: 250, 250
+  offset: 43, 36
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (7)
+  rotate: true
+  xy: 2581, 309
+  size: 90, 135
+  orig: 250, 250
+  offset: 87, 35
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (8)
+  rotate: false
+  xy: 3178, 204
+  size: 98, 79
+  orig: 250, 250
+  offset: 89, 90
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv2/1 (9)
+  rotate: false
+  xy: 3522, 212
+  size: 72, 66
+  orig: 250, 250
+  offset: 94, 96
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (1)
+  rotate: true
+  xy: 3442, 871
+  size: 134, 141
+  orig: 139, 145
+  offset: 0, 4
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (10)
+  rotate: true
+  xy: 3561, 423
+  size: 96, 92
+  orig: 139, 145
+  offset: 22, 19
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (11)
+  rotate: true
+  xy: 3339, 707
+  size: 89, 84
+  orig: 139, 145
+  offset: 26, 23
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (12)
+  rotate: false
+  xy: 3358, 287
+  size: 86, 82
+  orig: 139, 145
+  offset: 28, 24
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (2)
+  rotate: false
+  xy: 2498, 1860
+  size: 122, 137
+  orig: 139, 145
+  offset: 0, 4
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (3)
+  rotate: false
+  xy: 1487, 472
+  size: 123, 131
+  orig: 139, 145
+  offset: 0, 7
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (4)
+  rotate: false
+  xy: 2966, 468
+  size: 121, 127
+  orig: 139, 145
+  offset: 0, 9
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (5)
+  rotate: true
+  xy: 3605, 2996
+  size: 118, 122
+  orig: 139, 145
+  offset: 2, 9
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (6)
+  rotate: true
+  xy: 2616, 462
+  size: 115, 121
+  orig: 139, 145
+  offset: 5, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (7)
+  rotate: false
+  xy: 2272, 2
+  size: 112, 117
+  orig: 139, 145
+  offset: 7, 9
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (8)
+  rotate: false
+  xy: 3355, 371
+  size: 110, 112
+  orig: 139, 145
+  offset: 10, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FanFX/lv3/buff (9)
+  rotate: false
+  xy: 2925, 185
+  size: 103, 103
+  orig: 139, 145
+  offset: 16, 15
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (1)
+  rotate: true
+  xy: 3467, 491
+  size: 112, 92
+  orig: 240, 135
+  offset: 65, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (10)
+  rotate: false
+  xy: 3077, 205
+  size: 99, 80
+  orig: 240, 135
+  offset: 67, 34
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (11)
+  rotate: true
+  xy: 1977, 2
+  size: 94, 69
+  orig: 240, 135
+  offset: 71, 34
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (12)
+  rotate: true
+  xy: 3743, 3426
+  size: 94, 51
+  orig: 240, 135
+  offset: 71, 47
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (2)
+  rotate: true
+  xy: 3467, 377
+  size: 112, 92
+  orig: 240, 135
+  offset: 65, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (3)
+  rotate: false
+  xy: 2108, 2
+  size: 109, 97
+  orig: 240, 135
+  offset: 65, 27
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (4)
+  rotate: false
+  xy: 2925, 85
+  size: 101, 98
+  orig: 240, 135
+  offset: 66, 27
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (5)
+  rotate: true
+  xy: 3698, 1510
+  size: 100, 96
+  orig: 240, 135
+  offset: 66, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (6)
+  rotate: true
+  xy: 3447, 605
+  size: 100, 96
+  orig: 240, 135
+  offset: 66, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (7)
+  rotate: false
+  xy: 1876, 2
+  size: 99, 94
+  orig: 240, 135
+  offset: 67, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (8)
+  rotate: false
+  xy: 2718, 309
+  size: 99, 90
+  orig: 240, 135
+  offset: 67, 28
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/2/Tu (9)
+  rotate: false
+  xy: 3189, 285
+  size: 99, 82
+  orig: 240, 135
+  offset: 67, 32
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (1)
+  rotate: false
+  xy: 3269, 862
+  size: 28, 23
+  orig: 200, 113
+  offset: 168, 48
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (10)
+  rotate: false
+  xy: 969, 2
+  size: 152, 62
+  orig: 200, 113
+  offset: 22, 23
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (11)
+  rotate: true
+  xy: 2266, 282
+  size: 156, 59
+  orig: 200, 113
+  offset: 17, 23
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (12)
+  rotate: true
+  xy: 3738, 2006
+  size: 160, 56
+  orig: 200, 113
+  offset: 13, 22
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (13)
+  rotate: true
+  xy: 2272, 124
+  size: 156, 55
+  orig: 200, 113
+  offset: 16, 22
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (14)
+  rotate: true
+  xy: 2079, 1209
+  size: 155, 49
+  orig: 200, 113
+  offset: 14, 22
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (15)
+  rotate: true
+  xy: 1438, 2499
+  size: 141, 14
+  orig: 200, 113
+  offset: 14, 37
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (2)
+  rotate: true
+  xy: 1329, 1504
+  size: 39, 38
+  orig: 200, 113
+  offset: 158, 42
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (3)
+  rotate: false
+  xy: 3507, 1418
+  size: 49, 43
+  orig: 200, 113
+  offset: 146, 37
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (4)
+  rotate: false
+  xy: 1740, 109
+  size: 74, 51
+  orig: 200, 113
+  offset: 120, 33
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (5)
+  rotate: false
+  xy: 3559, 280
+  size: 86, 57
+  orig: 200, 113
+  offset: 108, 27
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (6)
+  rotate: false
+  xy: 3168, 49
+  size: 88, 64
+  orig: 200, 113
+  offset: 105, 27
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (7)
+  rotate: false
+  xy: 3545, 619
+  size: 123, 64
+  orig: 200, 113
+  offset: 68, 26
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (8)
+  rotate: false
+  xy: 2846, 401
+  size: 124, 65
+  orig: 200, 113
+  offset: 61, 24
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/3/tonardo (9)
+  rotate: true
+  xy: 2600, 717
+  size: 154, 65
+  orig: 200, 113
+  offset: 31, 24
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (1)
+  rotate: true
+  xy: 2935, 356
+  size: 43, 35
+  orig: 250, 250
+  offset: 193, 127
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/1
+  rotate: true
+  xy: 2935, 356
+  size: 43, 35
+  orig: 250, 250
+  offset: 193, 127
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (10)
+  rotate: true
+  xy: 3365, 192
+  size: 93, 62
+  orig: 250, 250
+  offset: 6, 107
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/10
+  rotate: true
+  xy: 3365, 192
+  size: 93, 62
+  orig: 250, 250
+  offset: 6, 107
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (11)
+  rotate: true
+  xy: 3729, 3007
+  size: 29, 55
+  orig: 250, 250
+  offset: 11, 110
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/11
+  rotate: true
+  xy: 3729, 3007
+  size: 29, 55
+  orig: 250, 250
+  offset: 11, 110
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (2)
+  rotate: false
+  xy: 3395, 798
+  size: 69, 62
+  orig: 250, 250
+  offset: 165, 101
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/2
+  rotate: false
+  xy: 3395, 798
+  size: 69, 62
+  orig: 250, 250
+  offset: 165, 101
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (3)
+  rotate: true
+  xy: 3280, 598
+  size: 107, 63
+  orig: 250, 250
+  offset: 122, 98
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/3
+  rotate: true
+  xy: 3280, 598
+  size: 107, 63
+  orig: 250, 250
+  offset: 122, 98
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (4)
+  rotate: true
+  xy: 2638, 579
+  size: 136, 66
+  orig: 250, 250
+  offset: 70, 101
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/4
+  rotate: true
+  xy: 2638, 579
+  size: 136, 66
+  orig: 250, 250
+  offset: 70, 101
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (5)
+  rotate: false
+  xy: 2092, 1044
+  size: 183, 74
+  orig: 250, 250
+  offset: 7, 91
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/5
+  rotate: false
+  xy: 2092, 1044
+  size: 183, 74
+  orig: 250, 250
+  offset: 7, 91
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (6)
+  rotate: false
+  xy: 552, 2
+  size: 151, 76
+  orig: 250, 250
+  offset: 0, 91
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/6
+  rotate: false
+  xy: 552, 2
+  size: 151, 76
+  orig: 250, 250
+  offset: 0, 91
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (7)
+  rotate: false
+  xy: 3299, 1040
+  size: 149, 81
+  orig: 250, 250
+  offset: 0, 92
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/7
+  rotate: false
+  xy: 3299, 1040
+  size: 149, 81
+  orig: 250, 250
+  offset: 0, 92
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (8)
+  rotate: false
+  xy: 2586, 2
+  size: 100, 77
+  orig: 250, 250
+  offset: 0, 95
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/8
+  rotate: false
+  xy: 2586, 2
+  size: 100, 77
+  orig: 250, 250
+  offset: 0, 95
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/4/1 (9)
+  rotate: false
+  xy: 3077, 132
+  size: 96, 71
+  orig: 250, 250
+  offset: 2, 99
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv3/9
+  rotate: false
+  xy: 3077, 132
+  size: 96, 71
+  orig: 250, 250
+  offset: 2, 99
+  index: -1
+wp/Lv11(ingame)/FX_Wp/FluteFX/Flute_glow
+  rotate: false
+  xy: 1746, 1172
+  size: 175, 177
+  orig: 183, 181
+  offset: 4, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/Katar_11_glow
+  rotate: false
+  xy: 2100, 873
+  size: 167, 169
+  orig: 173, 171
+  offset: 3, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial01
+  rotate: false
+  xy: 2505, 1448
+  size: 65, 73
+  orig: 200, 200
+  offset: 63, 96
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial03
+  rotate: true
+  xy: 2575, 192
+  size: 115, 124
+  orig: 200, 200
+  offset: 57, 48
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial05
+  rotate: false
+  xy: 3529, 1787
+  size: 146, 147
+  orig: 200, 200
+  offset: 23, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial07
+  rotate: false
+  xy: 1816, 109
+  size: 148, 145
+  orig: 200, 200
+  offset: 26, 19
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial09
+  rotate: true
+  xy: 3579, 1168
+  size: 142, 132
+  orig: 200, 200
+  offset: 31, 31
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial11
+  rotate: false
+  xy: 2729, 848
+  size: 140, 113
+  orig: 200, 200
+  offset: 25, 45
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv1/Radial13
+  rotate: true
+  xy: 2408, 1645
+  size: 124, 88
+  orig: 200, 200
+  offset: 29, 64
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (1)
+  rotate: false
+  xy: 2101, 271
+  size: 163, 167
+  orig: 231, 207
+  offset: 31, 18
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (2)
+  rotate: true
+  xy: 2130, 1120
+  size: 159, 164
+  orig: 231, 207
+  offset: 32, 19
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (3)
+  rotate: false
+  xy: 1797, 425
+  size: 158, 156
+  orig: 231, 207
+  offset: 34, 21
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (4)
+  rotate: false
+  xy: 2274, 445
+  size: 161, 164
+  orig: 231, 207
+  offset: 34, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (5)
+  rotate: false
+  xy: 2103, 704
+  size: 167, 167
+  orig: 231, 207
+  offset: 34, 18
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (6)
+  rotate: true
+  xy: 2130, 1281
+  size: 170, 165
+  orig: 231, 207
+  offset: 32, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (7)
+  rotate: false
+  xy: 2130, 1453
+  size: 165, 173
+  orig: 231, 207
+  offset: 33, 15
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv2/1 (8)
+  rotate: false
+  xy: 2272, 704
+  size: 163, 167
+  orig: 231, 207
+  offset: 31, 18
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_0
+  rotate: true
+  xy: 3045, 1185
+  size: 141, 154
+  orig: 189, 257
+  offset: 25, 8
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_1
+  rotate: true
+  xy: 2885, 1196
+  size: 140, 158
+  orig: 189, 257
+  offset: 24, 7
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_10
+  rotate: true
+  xy: 1484, 765
+  size: 122, 125
+  orig: 189, 257
+  offset: 25, 15
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_11
+  rotate: false
+  xy: 3278, 192
+  size: 85, 83
+  orig: 189, 257
+  offset: 24, 15
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_2
+  rotate: true
+  xy: 3299, 1123
+  size: 143, 151
+  orig: 189, 257
+  offset: 20, 9
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_3
+  rotate: false
+  xy: 3563, 1312
+  size: 143, 149
+  orig: 189, 257
+  offset: 18, 8
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_4
+  rotate: true
+  xy: 2885, 1053
+  size: 141, 154
+  orig: 189, 257
+  offset: 17, 1
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_5
+  rotate: true
+  xy: 3300, 1268
+  size: 143, 152
+  orig: 189, 257
+  offset: 18, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_6
+  rotate: false
+  xy: 3552, 1463
+  size: 144, 147
+  orig: 189, 257
+  offset: 19, 3
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_7
+  rotate: false
+  xy: 2738, 1201
+  size: 145, 146
+  orig: 189, 257
+  offset: 20, 6
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_8
+  rotate: false
+  xy: 3585, 882
+  size: 140, 140
+  orig: 189, 257
+  offset: 24, 8
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KatarFX/lv4/0_9
+  rotate: false
+  xy: 2706, 595
+  size: 124, 133
+  orig: 189, 257
+  offset: 25, 11
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/Kunai_11_glow
+  rotate: false
+  xy: 3371, 2996
+  size: 232, 118
+  orig: 250, 120
+  offset: 9, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move00
+  rotate: true
+  xy: 3659, 3120
+  size: 95, 68
+  orig: 300, 300
+  offset: 38, 70
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move01
+  rotate: true
+  xy: 2549, 873
+  size: 132, 113
+  orig: 300, 300
+  offset: 0, 71
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move02
+  rotate: true
+  xy: 3339, 1747
+  size: 159, 188
+  orig: 300, 300
+  offset: 0, 77
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move03
+  rotate: false
+  xy: 3349, 2229
+  size: 181, 194
+  orig: 300, 300
+  offset: 44, 67
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move04
+  rotate: false
+  xy: 2760, 2082
+  size: 198, 209
+  orig: 300, 300
+  offset: 59, 67
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move05
+  rotate: true
+  xy: 3094, 2543
+  size: 180, 218
+  orig: 300, 300
+  offset: 100, 13
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move06
+  rotate: false
+  xy: 813, 1255
+  size: 256, 221
+  orig: 300, 300
+  offset: 18, 32
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move07
+  rotate: false
+  xy: 549, 1266
+  size: 262, 214
+  orig: 300, 300
+  offset: 18, 39
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv1/Dash_Move08
+  rotate: true
+  xy: 1601, 1110
+  size: 202, 143
+  orig: 300, 300
+  offset: 89, 74
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv2/00002
+  rotate: true
+  xy: 2434, 184
+  size: 131, 139
+  orig: 200, 175
+  offset: 33, 23
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv2/00003
+  rotate: false
+  xy: 2296, 1122
+  size: 139, 141
+  orig: 200, 175
+  offset: 31, 23
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv2/00004
+  rotate: false
+  xy: 2097, 440
+  size: 175, 143
+  orig: 200, 175
+  offset: 0, 25
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv2/00005
+  rotate: true
+  xy: 2958, 597
+  size: 108, 111
+  orig: 200, 175
+  offset: 50, 29
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv2/00007
+  rotate: false
+  xy: 3244, 707
+  size: 93, 89
+  orig: 200, 175
+  offset: 52, 45
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv2/00009
+  rotate: false
+  xy: 3647, 266
+  size: 85, 70
+  orig: 200, 175
+  offset: 57, 49
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (1)
+  rotate: false
+  xy: 1905, 1566
+  size: 216, 63
+  orig: 250, 250
+  offset: 12, 86
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (10)
+  rotate: true
+  xy: 1322, 1273
+  size: 229, 60
+  orig: 250, 250
+  offset: 12, 90
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (2)
+  rotate: false
+  xy: 1254, 413
+  size: 228, 66
+  orig: 250, 250
+  offset: 12, 86
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (3)
+  rotate: true
+  xy: 3713, 1145
+  size: 185, 67
+  orig: 250, 250
+  offset: 14, 86
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (4)
+  rotate: true
+  xy: 2436, 1448
+  size: 195, 67
+  orig: 250, 250
+  offset: 16, 86
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (5)
+  rotate: true
+  xy: 3729, 3038
+  size: 177, 65
+  orig: 250, 250
+  offset: 21, 89
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (6)
+  rotate: false
+  xy: 3513, 1612
+  size: 185, 63
+  orig: 250, 250
+  offset: 28, 89
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (7)
+  rotate: false
+  xy: 3527, 1936
+  size: 195, 61
+  orig: 250, 250
+  offset: 16, 89
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (8)
+  rotate: true
+  xy: 1289, 1055
+  size: 196, 58
+  orig: 250, 250
+  offset: 16, 90
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv3/1 (9)
+  rotate: true
+  xy: 3735, 2168
+  size: 214, 59
+  orig: 250, 250
+  offset: 14, 91
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv4/0
+  rotate: false
+  xy: 524, 607
+  size: 225, 145
+  orig: 248, 158
+  offset: 18, 7
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv4/1
+  rotate: false
+  xy: 998, 66
+  size: 235, 182
+  orig: 248, 186
+  offset: 10, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv4/2
+  rotate: false
+  xy: 1434, 1879
+  size: 253, 193
+  orig: 257, 197
+  offset: 1, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/KunaiFX/lv4/3
+  rotate: true
+  xy: 552, 340
+  size: 265, 207
+  orig: 274, 212
+  offset: 1, 1
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/Shuriken_11_glow
+  rotate: false
+  xy: 3101, 2341
+  size: 196, 200
+  orig: 206, 202
+  offset: 4, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (1)
+  rotate: true
+  xy: 1689, 2026
+  size: 46, 33
+  orig: 480, 270
+  offset: 200, 92
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (10)
+  rotate: false
+  xy: 3150, 707
+  size: 92, 91
+  orig: 480, 270
+  offset: 174, 167
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (2)
+  rotate: false
+  xy: 2688, 2
+  size: 89, 77
+  orig: 480, 270
+  offset: 143, 91
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (3)
+  rotate: true
+  xy: 3011, 707
+  size: 95, 137
+  orig: 480, 270
+  offset: 131, 93
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (4)
+  rotate: true
+  xy: 2738, 1072
+  size: 127, 145
+  orig: 480, 270
+  offset: 132, 101
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (5)
+  rotate: true
+  xy: 1235, 109
+  size: 139, 143
+  orig: 480, 270
+  offset: 135, 111
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (6)
+  rotate: false
+  xy: 3027, 913
+  size: 142, 137
+  orig: 480, 270
+  offset: 138, 120
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (7)
+  rotate: false
+  xy: 3012, 804
+  size: 138, 107
+  orig: 480, 270
+  offset: 142, 151
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (8)
+  rotate: false
+  xy: 2549, 1007
+  size: 128, 106
+  orig: 480, 270
+  offset: 150, 155
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv1/1 (9)
+  rotate: false
+  xy: 2809, 193
+  size: 114, 102
+  orig: 480, 270
+  offset: 161, 159
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (1)
+  rotate: false
+  xy: 2700, 81
+  size: 110, 109
+  orig: 240, 135
+  offset: 68, 13
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (2)
+  rotate: false
+  xy: 3071, 597
+  size: 105, 108
+  orig: 240, 135
+  offset: 71, 17
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (3)
+  rotate: true
+  xy: 3196, 1046
+  size: 106, 101
+  orig: 240, 135
+  offset: 68, 24
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (4)
+  rotate: true
+  xy: 3178, 598
+  size: 107, 100
+  orig: 240, 135
+  offset: 66, 26
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (5)
+  rotate: false
+  xy: 3345, 600
+  size: 100, 105
+  orig: 240, 135
+  offset: 66, 21
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (6)
+  rotate: false
+  xy: 2701, 192
+  size: 106, 115
+  orig: 240, 135
+  offset: 65, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (7)
+  rotate: false
+  xy: 3181, 482
+  size: 111, 114
+  orig: 240, 135
+  offset: 64, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SurikenFX/lv2/1 (8)
+  rotate: true
+  xy: 2327, 330
+  size: 113, 108
+  orig: 240, 135
+  offset: 64, 9
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/Katana_11_glow
+  rotate: false
+  xy: 1005, 763
+  size: 280, 126
+  orig: 298, 130
+  offset: 7, 1
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (1)
+  rotate: false
+  xy: 2576, 81
+  size: 122, 109
+  orig: 250, 250
+  offset: 59, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (2)
+  rotate: false
+  xy: 1935, 853
+  size: 163, 176
+  orig: 250, 250
+  offset: 39, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (3)
+  rotate: false
+  xy: 1534, 1318
+  size: 145, 217
+  orig: 250, 250
+  offset: 54, 0
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (4)
+  rotate: true
+  xy: 3314, 2559
+  size: 151, 225
+  orig: 250, 250
+  offset: 57, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (5)
+  rotate: true
+  xy: 3370, 2712
+  size: 148, 227
+  orig: 250, 250
+  offset: 57, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (6)
+  rotate: true
+  xy: 3157, 2867
+  size: 141, 212
+  orig: 250, 250
+  offset: 59, 10
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (7)
+  rotate: true
+  xy: 2437, 457
+  size: 120, 177
+  orig: 250, 250
+  offset: 58, 30
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv1/1 (8)
+  rotate: true
+  xy: 3529, 1677
+  size: 108, 146
+  orig: 250, 250
+  offset: 60, 52
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/0
+  rotate: true
+  xy: 3708, 1332
+  size: 176, 80
+  orig: 178, 83
+  offset: 1, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/1
+  rotate: true
+  xy: 2523, 2715
+  size: 187, 195
+  orig: 189, 199
+  offset: 1, 3
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/2
+  rotate: false
+  xy: 3533, 2048
+  size: 186, 186
+  orig: 189, 191
+  offset: 2, 4
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/3
+  rotate: true
+  xy: 3543, 2407
+  size: 158, 218
+  orig: 162, 226
+  offset: 2, 3
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/4
+  rotate: false
+  xy: 1384, 1317
+  size: 148, 218
+  orig: 158, 222
+  offset: 4, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/5
+  rotate: true
+  xy: 1742, 906
+  size: 124, 191
+  orig: 127, 195
+  offset: 2, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/6
+  rotate: true
+  xy: 2885, 1338
+  size: 120, 161
+  orig: 127, 165
+  offset: 4, 2
+  index: -1
+wp/Lv11(ingame)/FX_Wp/SwordFX/lv2/7
+  rotate: false
+  xy: 2739, 461
+  size: 99, 132
+  orig: 115, 135
+  offset: 9, 2
+  index: -1
+wp/Lv11(ingame)/Fukiya_11
+  rotate: false
+  xy: 2575, 1343
+  size: 149, 150
+  orig: 149, 151
+  offset: 0, 0
+  index: -1
+wp/Lv11(ingame)/Katana_11
+  rotate: true
+  xy: 2275, 2462
+  size: 249, 96
+  orig: 260, 108
+  offset: 6, 12
+  index: -1
+wp/Lv11(ingame)/Katar_11
+  rotate: true
+  xy: 3585, 742
+  size: 138, 140
+  orig: 139, 141
+  offset: 0, 1
+  index: -1
+wp/Lv11(ingame)/Kunai_11
+  rotate: true
+  xy: 2408, 1771
+  size: 199, 88
+  orig: 200, 88
+  offset: 0, 0
+  index: -1
+wp/Lv11(ingame)/Shuriken_11
+  rotate: false
+  xy: 2108, 101
+  size: 162, 168
+  orig: 164, 168
+  offset: 0, 0
+  index: -1
+wp/Lv11(ingame)/Tessen_11
+  rotate: false
+  xy: 3157, 2725
+  size: 211, 140
+  orig: 212, 140
+  offset: 0, 0
+  index: -1
+wp/Lv11(ingame)/Yumi_11
+  rotate: true
+  xy: 2373, 2473
+  size: 240, 164
+  orig: 240, 164
+  offset: 0, 0
+  index: -1

@@ -1,0 +1,28 @@
+{
+  "name": "Buffalow",
+  "pathId": 18339,
+  "scale": 0.009999999776482582,
+  "skeleton": "Buffalow.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "Buffalow.atlas",
+      "pages": [
+        {
+          "name": "Buffalow",
+          "resPath": "res/spine_tex/pet/pet1036/Buffalow",
+          "file": "Buffalow.png",
+          "expectedSize": [
+            141,
+            70
+          ],
+          "pathId": 2585,
+          "size": [
+            256,
+            1024
+          ]
+        }
+      ]
+    }
+  ]
+}

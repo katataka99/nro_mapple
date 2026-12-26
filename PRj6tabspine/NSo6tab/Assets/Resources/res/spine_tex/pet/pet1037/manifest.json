@@ -1,0 +1,28 @@
+{
+  "name": "Racoon",
+  "pathId": 18366,
+  "scale": 0.009999999776482582,
+  "skeleton": "Racoon.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "Racoon.atlas",
+      "pages": [
+        {
+          "name": "Racoon",
+          "resPath": "res/spine_tex/pet/pet1088/Racoon",
+          "file": "Racoon.png",
+          "expectedSize": [
+            166,
+            127
+          ],
+          "pathId": 10607,
+          "size": [
+            2048,
+            512
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,652 @@
+{
+"skeleton": {
+	"hash": "bHULPop88/6C2thskyc6BilvHgw",
+	"spine": "3.8.99",
+	"x": -78.51,
+	"y": -78.51,
+	"width": 157.02,
+	"height": 157.02,
+	"images": "./images/",
+	"audio": ""
+},
+"bones": [
+	{ "name": "root" },
+	{ "name": "All", "parent": "root" },
+	{ "name": "FX", "parent": "All" },
+	{ "name": "Skill10", "parent": "FX" },
+	{ "name": "Skill10_slash", "parent": "Skill10", "x": -0.58, "scaleX": 1.2, "scaleY": 1.2 },
+	{ "name": "Skill10_slash2", "parent": "Skill10", "x": -0.58, "scaleX": 1.2, "scaleY": 1.2 },
+	{ "name": "Skill50", "parent": "FX" },
+	{ "name": "Rasengan", "parent": "Skill50" },
+	{ "name": "Wind", "parent": "Rasengan", "scaleX": 0.5 },
+	{ "name": "Wind2", "parent": "Wind" },
+	{ "name": "Wind3", "parent": "Rasengan", "rotation": 45, "scaleX": 0.5 },
+	{ "name": "Wind4", "parent": "Wind3" },
+	{ "name": "Wind5", "parent": "Rasengan", "rotation": 90, "scaleX": 0.5 },
+	{ "name": "Wind6", "parent": "Wind5" },
+	{ "name": "Impact", "parent": "Skill50" },
+	{ "name": "Shuriken_S", "parent": "Rasengan", "rotation": 90, "scaleY": 2 },
+	{ "name": "Shuriken_R", "parent": "Shuriken_S", "scaleX": 1.5, "scaleY": 1.5 },
+	{ "name": "Shuriken_wind", "parent": "Rasengan", "rotation": 90, "scaleY": 2 },
+	{ "name": "Shuriken_R2", "parent": "Shuriken_wind", "scaleX": 1.5, "scaleY": 1.5 },
+	{ "name": "FX/10/2 (1)", "parent": "FX", "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "FX/10/2 (1)2", "parent": "FX", "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "Skill100", "parent": "FX" },
+	{ "name": "Hit", "parent": "Skill100" },
+	{ "name": "Hit2", "parent": "Skill100", "scaleX": 0.7, "scaleY": 0.7 },
+	{ "name": "SKILL", "parent": "FX", "scaleX": 0.4618, "scaleY": 0.4618 }
+],
+"slots": [
+	{ "name": "FX/1/image 47", "bone": "Skill10_slash", "blend": "additive" },
+	{ "name": "FX/1/image 48", "bone": "Skill10_slash2", "blend": "additive" },
+	{ "name": "FX/4/impact2 (1)", "bone": "Rasengan", "blend": "additive" },
+	{ "name": "Rasengan", "bone": "Rasengan", "blend": "additive" },
+	{ "name": "FX/4/wind", "bone": "Wind2", "blend": "additive" },
+	{ "name": "FX/4/wind2", "bone": "Wind4", "blend": "additive" },
+	{ "name": "FX/4/wind3", "bone": "Wind6", "blend": "additive" },
+	{ "name": "FX/6/impact (1)", "bone": "Impact", "blend": "additive" },
+	{ "name": "FX/shuriken", "bone": "Shuriken_R", "blend": "additive" },
+	{ "name": "FX/shuriken2", "bone": "Shuriken_R2", "blend": "additive" },
+	{ "name": "FX/10/2 (1)", "bone": "FX/10/2 (1)", "blend": "additive" },
+	{ "name": "FX/10/2 (1)2", "bone": "FX/10/2 (1)2", "blend": "additive" },
+	{ "name": "FX/13/1", "bone": "Hit" },
+	{ "name": "FX/14/leiqiu_1", "bone": "Hit2", "blend": "additive" },
+	{ "name": "Eff_kill", "bone": "SKILL", "color": "ffffff00", "attachment": "Eff_kill" }
+],
+"skins": [
+	{
+		"name": "default",
+		"attachments": {
+			"Eff_kill": {
+				"Eff_kill": { "width": 340, "height": 340 }
+			},
+			"FX/1/image 47": {
+				"FX/1/image 47": { "y": -22.81, "width": 230, "height": 130 },
+				"FX/1/image 49": { "y": -4.09, "width": 250, "height": 130 },
+				"FX/1/image 51": { "y": -4.09, "width": 270, "height": 120 },
+				"FX/1/image 53": { "y": -9.94, "width": 260, "height": 150 },
+				"FX/1/image 55": { "y": -16.38, "width": 240, "height": 60 },
+				"FX/1/image 57": { "x": 5.26, "y": 6.43, "width": 230, "height": 130 },
+				"FX/1/image 59": { "y": 10.53, "width": 240, "height": 130 }
+			},
+			"FX/1/image 48": {
+				"FX/1/image 47": { "y": -22.81, "width": 230, "height": 130 },
+				"FX/1/image 49": { "y": -4.09, "width": 250, "height": 130 },
+				"FX/1/image 51": { "y": -4.09, "width": 270, "height": 120 },
+				"FX/1/image 53": { "y": -9.94, "width": 260, "height": 150 },
+				"FX/1/image 55": { "y": -16.38, "width": 240, "height": 60 },
+				"FX/1/image 57": { "x": 5.26, "y": 6.43, "width": 230, "height": 130 },
+				"FX/1/image 59": { "y": 10.53, "width": 240, "height": 130 }
+			},
+			"FX/4/impact2 (1)": {
+				"FX/4/impact2 (1)": { "width": 240, "height": 240 },
+				"FX/4/impact2 (2)": { "width": 268, "height": 268 },
+				"FX/4/impact2 (3)": { "width": 271, "height": 271 },
+				"FX/4/impact2 (4)": { "width": 268, "height": 268 },
+				"FX/4/impact2 (5)": { "width": 259, "height": 259 },
+				"FX/4/impact2 (6)": { "width": 268, "height": 268 }
+			},
+			"FX/4/wind": {
+				"FX/4/wind": { "width": 256, "height": 256 }
+			},
+			"FX/4/wind2": {
+				"FX/4/wind": { "width": 256, "height": 256 }
+			},
+			"FX/4/wind3": {
+				"FX/4/wind": { "width": 256, "height": 256 }
+			},
+			"FX/6/impact (1)": {
+				"FX/6/impact (1)": { "width": 200, "height": 200 },
+				"FX/6/impact (2)": { "width": 200, "height": 200 },
+				"FX/6/impact (3)": { "width": 200, "height": 200 },
+				"FX/6/impact (4)": { "width": 200, "height": 200 },
+				"FX/6/impact (5)": { "width": 200, "height": 200 },
+				"FX/6/impact (6)": { "width": 200, "height": 200 },
+				"FX/6/impact (7)": { "width": 200, "height": 200 },
+				"FX/6/impact (8)": { "width": 200, "height": 200 },
+				"FX/6/impact (9)": { "width": 200, "height": 200 },
+				"FX/6/impact (10)": { "width": 200, "height": 200 }
+			},
+			"FX/10/2 (1)": {
+				"FX/10/2 (1)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (2)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (3)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (4)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (5)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 }
+			},
+			"FX/10/2 (1)2": {
+				"FX/10/2 (1)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (2)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (3)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (4)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 },
+				"FX/10/2 (5)": { "x": -7.66, "y": 23.44, "width": 708, "height": 548 }
+			},
+			"FX/13/1": {
+				"FX/13/1": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/2": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/3": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/4": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/5": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/6": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/7": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/8": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/9": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/10": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/11": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/12": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/13": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/14": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/15": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/16": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/17": { "y": -8.48, "width": 399, "height": 292 },
+				"FX/13/18": { "y": -8.48, "width": 399, "height": 292 }
+			},
+			"FX/14/leiqiu_1": {
+				"FX/14/leiqiu_1": { "width": 256, "height": 256 },
+				"FX/14/leiqiu_3": { "width": 256, "height": 256 },
+				"FX/14/leiqiu_5": { "width": 256, "height": 256 },
+				"FX/14/leiqiu_21": { "width": 256, "height": 256 },
+				"FX/14/leiqiu_23": { "width": 256, "height": 256 }
+			},
+			"FX/shuriken": {
+				"FX/shuriken": { "width": 226, "height": 226 }
+			},
+			"FX/shuriken2": {
+				"FX/eff_wind": { "scaleX": 0.5, "scaleY": 0.5, "width": 262, "height": 262 }
+			},
+			"Rasengan": {
+				"FX/4/impact2": { "scaleX": 1.1382, "scaleY": 1.1382, "width": 250, "height": 250 }
+			}
+		}
+	}
+],
+"animations": {
+	"Skill40_hit1": {
+		"slots": {
+			"FX/10/2 (1)": {
+				"attachment": [
+					{ "name": "FX/10/2 (1)" },
+					{ "time": 0.0667, "name": "FX/10/2 (2)" },
+					{ "time": 0.1, "name": "FX/10/2 (3)" },
+					{ "time": 0.1333, "name": "FX/10/2 (4)" },
+					{ "time": 0.1667, "name": "FX/10/2 (5)" },
+					{ "time": 0.2, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"FX/10/2 (1)": {
+				"rotate": [
+					{ "angle": -6.47 }
+				],
+				"scale": [
+					{ "x": 1.865, "y": 1.865 }
+				]
+			}
+		}
+	},
+	"Skill41_hit2": {
+		"slots": {
+			"FX/10/2 (1)": {
+				"attachment": [
+					{ "name": "FX/10/2 (1)" },
+					{ "time": 0.0667, "name": "FX/10/2 (2)" },
+					{ "time": 0.1, "name": "FX/10/2 (3)" },
+					{ "time": 0.1333, "name": "FX/10/2 (4)" },
+					{ "time": 0.1667, "name": "FX/10/2 (5)" },
+					{ "time": 0.2, "name": null }
+				]
+			},
+			"FX/10/2 (1)2": {
+				"attachment": [
+					{ "time": 0.0667, "name": "FX/10/2 (1)" },
+					{ "time": 0.1333, "name": "FX/10/2 (2)" },
+					{ "time": 0.1667, "name": "FX/10/2 (3)" },
+					{ "time": 0.2, "name": "FX/10/2 (4)" },
+					{ "time": 0.2333, "name": "FX/10/2 (5)" },
+					{ "time": 0.2667, "name": null }
+				]
+			}
+		},
+		"bones": {
+			"FX/10/2 (1)": {
+				"rotate": [
+					{ "angle": -6.47 }
+				],
+				"scale": [
+					{ "x": 2.229, "y": 2.229 }
+				]
+			},
+			"FX/10/2 (1)2": {
+				"rotate": [
+					{ "time": 0.0667, "angle": -74.41 }
+				],
+				"scale": [
+					{ "time": 0.0667, "x": 2.211, "y": 2.211 }
+				]
+			}
+		}
+	},
+	"Skill50": {
+		"slots": {
+			"FX/4/impact2 (1)": {
+				"color": [
+					{ "time": 0.1, "color": "ffffffff" },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/impact2 (4)" },
+					{ "time": 0.0333, "name": "FX/4/impact2 (5)" },
+					{ "time": 0.0667, "name": "FX/4/impact2 (6)" },
+					{ "time": 0.1, "name": "FX/4/impact2 (1)" },
+					{ "time": 0.1667, "name": "FX/4/impact2 (2)" },
+					{ "time": 0.2, "name": "FX/4/impact2 (3)" },
+					{ "time": 0.2333, "name": "FX/4/impact2 (4)" },
+					{ "time": 0.2667, "name": "FX/4/impact2 (5)" },
+					{ "time": 0.3, "name": "FX/4/impact2 (6)" }
+				]
+			},
+			"FX/4/wind": {
+				"color": [
+					{ "color": "ffffffe5" },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/wind" }
+				]
+			},
+			"FX/4/wind2": {
+				"color": [
+					{ "color": "ffffffe5" },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/wind" }
+				]
+			},
+			"FX/4/wind3": {
+				"color": [
+					{ "color": "ffffffe5" },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/wind" }
+				]
+			},
+			"FX/6/impact (1)": {
+				"attachment": [
+					{ "time": 0.0667, "name": "FX/6/impact (1)" },
+					{ "time": 0.1, "name": "FX/6/impact (2)" },
+					{ "time": 0.1667, "name": "FX/6/impact (3)" },
+					{ "time": 0.2, "name": "FX/6/impact (4)" },
+					{ "time": 0.2333, "name": "FX/6/impact (5)" },
+					{ "time": 0.3, "name": "FX/6/impact (6)" },
+					{ "time": 0.3333, "name": "FX/6/impact (7)" },
+					{ "time": 0.4, "name": "FX/6/impact (8)" },
+					{ "time": 0.4333, "name": "FX/6/impact (9)" },
+					{ "time": 0.4667, "name": "FX/6/impact (10)" },
+					{ "time": 0.5333, "name": null }
+				]
+			},
+			"Rasengan": {
+				"color": [
+					{ "color": "ffffffff", "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.1, "color": "ffffff00", "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.2, "color": "ffffffff", "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/impact2" }
+				]
+			}
+		},
+		"bones": {
+			"root": {
+				"rotate": [
+					{ "time": 0.5333, "angle": 0.03 },
+					{ "time": 0.7333 }
+				]
+			},
+			"All": {
+				"rotate": [
+					{ "time": 0.5333, "angle": 0.03 },
+					{ "time": 0.7333 }
+				]
+			},
+			"FX": {
+				"rotate": [
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Skill10": {
+				"rotate": [
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Skill10_slash": {
+				"rotate": [
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Skill10_slash2": {
+				"rotate": [
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Rasengan": {
+				"scale": [
+					{ "x": 2.205, "y": 2.205 }
+				]
+			},
+			"Wind2": {
+				"rotate": [
+					{ "angle": 90 },
+					{ "time": 0.0333 },
+					{ "time": 0.1333, "angle": 180 },
+					{ "time": 0.2333 },
+					{ "time": 0.3, "angle": 180 }
+				]
+			},
+			"Wind": {
+				"scale": [
+					{ "x": 1.355, "y": 1.355 },
+					{ "time": 0.2333, "x": 3.243, "y": 3.243 }
+				]
+			},
+			"Wind4": {
+				"rotate": [
+					{ "angle": 120 },
+					{ "time": 0.0667 },
+					{ "time": 0.1667, "angle": 180 },
+					{ "time": 0.2667 },
+					{ "time": 0.4, "angle": 180 },
+					{ "time": 0.5 },
+					{ "time": 0.6, "angle": 180 }
+				]
+			},
+			"Wind3": {
+				"scale": [
+					{ "x": 1.154, "y": 1.154 },
+					{ "time": 0.2333, "x": 2.762, "y": 2.762 }
+				]
+			},
+			"Wind6": {
+				"rotate": [
+					{ "angle": 120 },
+					{ "time": 0.0667 },
+					{ "time": 0.1667, "angle": 180 },
+					{ "time": 0.2667 },
+					{ "time": 0.4, "angle": 180 },
+					{ "time": 0.5 },
+					{ "time": 0.6, "angle": 180 }
+				]
+			},
+			"Wind5": {
+				"scale": [
+					{ "x": 1.377, "y": 1.377 },
+					{ "time": 0.2333, "x": 3.295, "y": 3.295 }
+				]
+			},
+			"Impact": {
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 6.137, "y": 6.137 }
+				]
+			}
+		}
+	},
+	"Skill80": {
+		"slots": {
+			"FX/4/impact2 (1)": {
+				"color": [
+					{ "time": 0.1, "color": "ffffffff" },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/impact2 (4)" },
+					{ "time": 0.0333, "name": "FX/4/impact2 (5)" },
+					{ "time": 0.0667, "name": "FX/4/impact2 (6)" },
+					{ "time": 0.1, "name": "FX/4/impact2 (1)" },
+					{ "time": 0.1667, "name": "FX/4/impact2 (2)" },
+					{ "time": 0.2, "name": "FX/4/impact2 (3)" },
+					{ "time": 0.2333, "name": "FX/4/impact2 (4)" },
+					{ "time": 0.2667, "name": "FX/4/impact2 (5)" },
+					{ "time": 0.3, "name": "FX/4/impact2 (6)" }
+				]
+			},
+			"FX/6/impact (1)": {
+				"attachment": [
+					{ "time": 0.0667, "name": "FX/6/impact (1)" },
+					{ "time": 0.1, "name": "FX/6/impact (2)" },
+					{ "time": 0.1667, "name": "FX/6/impact (3)" },
+					{ "time": 0.2, "name": "FX/6/impact (4)" },
+					{ "time": 0.2333, "name": "FX/6/impact (5)" },
+					{ "time": 0.3, "name": "FX/6/impact (6)" },
+					{ "time": 0.3333, "name": "FX/6/impact (7)" },
+					{ "time": 0.4, "name": "FX/6/impact (8)" },
+					{ "time": 0.4333, "name": "FX/6/impact (9)" },
+					{ "time": 0.4667, "name": "FX/6/impact (10)" },
+					{ "time": 0.5333, "name": null }
+				]
+			},
+			"FX/shuriken": {
+				"color": [
+					{ "time": 0.0333, "color": "ffffffff" },
+					{ "time": 0.3667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/shuriken" }
+				]
+			},
+			"FX/shuriken2": {
+				"color": [
+					{ "time": 0.2333, "color": "ffffffff" },
+					{ "time": 0.3667, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/eff_wind" }
+				]
+			},
+			"Rasengan": {
+				"color": [
+					{ "color": "ffffffff", "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.1, "color": "ffffff00", "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.2, "color": "ffffffff", "curve": 0.25, "c3": 0.75 },
+					{ "time": 0.3, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/4/impact2" }
+				]
+			}
+		},
+		"bones": {
+			"Skill10": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Skill10_slash": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Skill10_slash2": {
+				"rotate": [
+					{},
+					{ "time": 0.5333, "angle": 0.03 }
+				]
+			},
+			"Rasengan": {
+				"scale": [
+					{ "x": 2.205, "y": 2.205 }
+				]
+			},
+			"Impact": {
+				"scale": [
+					{},
+					{ "time": 0.0667, "x": 11.877, "y": 6.106 }
+				]
+			},
+			"Shuriken_R": {
+				"rotate": [
+					{ "angle": 36 },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "angle": 180 },
+					{ "time": 0.3667 },
+					{ "time": 0.5333, "angle": 180 },
+					{ "time": 0.7 }
+				]
+			},
+			"Shuriken_S": {
+				"scale": [
+					{ "x": 1.218, "y": 1.218 }
+				]
+			},
+			"Shuriken_R2": {
+				"rotate": [
+					{ "angle": 36 },
+					{ "time": 0.0333 },
+					{ "time": 0.2, "angle": 180 },
+					{ "time": 0.3667 },
+					{ "time": 0.5333, "angle": 180 },
+					{ "time": 0.7 }
+				],
+				"scale": [
+					{ "x": 2, "y": 2, "curve": "stepped" },
+					{ "time": 0.0333, "x": 2, "y": 2 },
+					{ "time": 0.3667, "x": 2.667, "y": 2.667 }
+				]
+			},
+			"Shuriken_wind": {
+				"scale": [
+					{ "x": 1.218, "y": 1.218 }
+				]
+			}
+		}
+	},
+	"Skill100": {
+		"slots": {
+			"Eff_kill": {
+				"color": [
+					{ "color": "ffffffff" }
+				]
+			},
+			"FX/14/leiqiu_1": {
+				"attachment": [
+					{ "name": "FX/14/leiqiu_1" },
+					{ "time": 0.0333, "name": "FX/14/leiqiu_3" },
+					{ "time": 0.0667, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.1, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.1333, "name": "FX/14/leiqiu_23" },
+					{ "time": 0.1667, "name": "FX/14/leiqiu_1" }
+				]
+			}
+		},
+		"bones": {
+			"Rasengan": {
+				"translate": [
+					{ "x": 43.24, "y": 79.66 }
+				]
+			},
+			"SKILL": {
+				"scale": [
+					{ "x": 3.744, "y": 3.744 }
+				]
+			},
+			"Hit2": {
+				"scale": [
+					{ "x": 5.74, "y": 5.74 }
+				]
+			}
+		}
+	},
+	"Skill101": {
+		"slots": {
+			"FX/13/1": {
+				"attachment": [
+					{ "name": "FX/13/1" },
+					{ "time": 0.0667, "name": "FX/13/2" },
+					{ "time": 0.1333, "name": "FX/13/3" },
+					{ "time": 0.2, "name": "FX/13/4" },
+					{ "time": 0.2667, "name": "FX/13/5" },
+					{ "time": 0.3333, "name": "FX/13/6" },
+					{ "time": 0.4, "name": "FX/13/7" },
+					{ "time": 0.4667, "name": "FX/13/8" },
+					{ "time": 0.5333, "name": "FX/13/9" },
+					{ "time": 0.6, "name": "FX/13/10" },
+					{ "time": 0.6667, "name": "FX/13/11" },
+					{ "time": 0.7333, "name": "FX/13/12" },
+					{ "time": 0.8, "name": "FX/13/13" },
+					{ "time": 0.8667, "name": "FX/13/14" },
+					{ "time": 0.9333, "name": "FX/13/15" },
+					{ "time": 1, "name": "FX/13/16" },
+					{ "time": 1.0667, "name": "FX/13/17" },
+					{ "time": 1.1333, "name": "FX/13/18" },
+					{ "time": 1.2, "name": null }
+				]
+			},
+			"FX/14/leiqiu_1": {
+				"color": [
+					{ "color": "ffffffff" },
+					{ "time": 0.9, "color": "ffffff00" }
+				],
+				"attachment": [
+					{ "name": "FX/14/leiqiu_5" },
+					{ "time": 0.0333, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.0667, "name": "FX/14/leiqiu_23" },
+					{ "time": 0.1, "name": "FX/14/leiqiu_1" },
+					{ "time": 0.1333, "name": "FX/14/leiqiu_3" },
+					{ "time": 0.1667, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.2333, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.2667, "name": "FX/14/leiqiu_23" },
+					{ "time": 0.3, "name": "FX/14/leiqiu_1" },
+					{ "time": 0.3333, "name": "FX/14/leiqiu_3" },
+					{ "time": 0.3667, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.4, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.4333, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.4667, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.5, "name": "FX/14/leiqiu_23" },
+					{ "time": 0.5333, "name": "FX/14/leiqiu_1" },
+					{ "time": 0.5667, "name": "FX/14/leiqiu_3" },
+					{ "time": 0.6, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.6333, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.6667, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.7, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.7333, "name": "FX/14/leiqiu_23" },
+					{ "time": 0.7667, "name": "FX/14/leiqiu_1" },
+					{ "time": 0.8, "name": "FX/14/leiqiu_3" },
+					{ "time": 0.8333, "name": "FX/14/leiqiu_5" },
+					{ "time": 0.8667, "name": "FX/14/leiqiu_21" },
+					{ "time": 0.9, "name": "FX/14/leiqiu_23" }
+				]
+			}
+		},
+		"bones": {
+			"Rasengan": {
+				"translate": [
+					{ "x": 43.24, "y": 79.66 }
+				]
+			},
+			"Hit": {
+				"translate": [
+					{ "x": 46.48, "y": 712.97 }
+				],
+				"scale": [
+					{ "x": 6.489, "y": 6.489 }
+				]
+			},
+			"Hit2": {
+				"translate": [
+					{ "x": 6.46, "y": 521.93 }
+				],
+				"scale": [
+					{ "x": 14.353, "y": 14.353 },
+					{ "time": 0.9, "x": 6.339, "y": 6.339 }
+				]
+			}
+		}
+	}
+}
+}

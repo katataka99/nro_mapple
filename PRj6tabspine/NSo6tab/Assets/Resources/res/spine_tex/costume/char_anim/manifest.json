@@ -1,0 +1,28 @@
+{
+  "name": "Char-anim",
+  "pathId": 18278,
+  "scale": 0.009999999776482582,
+  "skeleton": "Char-anim.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "Char-anim.atlas",
+      "pages": [
+        {
+          "name": "Char-anim",
+          "resPath": "res/spine_tex/naruto/Char-anim",
+          "file": "Char-anim.png",
+          "expectedSize": [
+            74,
+            187
+          ],
+          "pathId": 3568,
+          "size": [
+            2048,
+            2048
+          ]
+        }
+      ]
+    }
+  ]
+}

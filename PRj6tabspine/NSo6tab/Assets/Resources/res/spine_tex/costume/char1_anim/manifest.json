@@ -1,0 +1,28 @@
+{
+  "name": "Char1-anim",
+  "pathId": 18307,
+  "scale": 0.009999999776482582,
+  "skeleton": "Char1-anim.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "Char1-anim.atlas",
+      "pages": [
+        {
+          "name": "Char1-anim",
+          "resPath": "res/spine_tex/char/Char1-anim",
+          "file": "Char1-anim.png",
+          "expectedSize": [
+            74,
+            187
+          ],
+          "pathId": 5877,
+          "size": [
+            2048,
+            2048
+          ]
+        }
+      ]
+    }
+  ]
+}

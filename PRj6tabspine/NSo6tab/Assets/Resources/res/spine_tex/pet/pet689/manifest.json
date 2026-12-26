@@ -1,0 +1,28 @@
+{
+  "name": "Fox",
+  "pathId": 18311,
+  "scale": 0.009999999776482582,
+  "skeleton": "Fox.json",
+  "remainingBytes": 0,
+  "atlases": [
+    {
+      "file": "Fox.atlas",
+      "pages": [
+        {
+          "name": "Fox",
+          "resPath": "res/spine_tex/pet/pet689/Fox",
+          "file": "Fox.png",
+          "expectedSize": [
+            113,
+            190
+          ],
+          "pathId": 14572,
+          "size": [
+            2048,
+            512
+          ]
+        }
+      ]
+    }
+  ]
+}
