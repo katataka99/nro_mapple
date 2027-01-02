@@ -294,6 +294,11 @@ public class NoService extends Service {
     }
 
     @Override
+    public void sendHeroClass() {
+
+    }
+
+    @Override
     public void loadMobMe() {
 
     }

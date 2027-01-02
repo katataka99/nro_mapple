@@ -48,6 +48,7 @@ public class Converter {
         item.setUpdatedAt(equip.getUpdatedAt());
         item.setCreatedAt(equip.getCreatedAt());
         item.upgrade = equip.upgrade;
+        item.forge = equip.forge;
         item.sys = equip.sys;
         item.expire = equip.expire;
         item.yen = equip.yen;
@@ -97,6 +98,7 @@ public class Converter {
     public Item newItem(Item item) {
         Item newItem = new Item(item.id);
         newItem.upgrade = item.upgrade;
+        newItem.forge = item.forge;
         newItem.setNew(item.isNew());
         newItem.setUpdatedAt(item.getUpdatedAt());
         newItem.setCreatedAt(item.getCreatedAt());
@@ -130,6 +132,7 @@ public class Converter {
         equip.setUpdatedAt(item.getUpdatedAt());
         equip.setCreatedAt(item.getCreatedAt());
         equip.upgrade = item.upgrade;
+        equip.forge = item.forge;
         equip.sys = item.sys;
         equip.expire = item.expire;
         equip.yen = item.yen;

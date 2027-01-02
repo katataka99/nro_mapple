@@ -112,10 +112,24 @@ public class Zone {
     }
 
     public void addNpc(Npc npc) {
+        if (Boolean.getBoolean("nso.worldV2") && mapleLayout()) {
+            // Map NPCs can share a template. Only deduplicate the seasonal injection.
+            if (npc.id == 99 && getNpc(npc.template.npcTemplateId) != null) return;
+            if (npc.id == 99 || !onSafeFloor(npc.cx, npc.cy)) {
+                int[] point = mapleLanding(npc.cx, npc.cy, true, true);
+                npc.cx = point[0];
+                npc.cy = point[1];
+            }
+        }
+        npc.setService(service);
         this.npcs.add(npc);
     }
 
     public void addTree(Tree tree) {
+        if (Boolean.getBoolean("nso.worldV2") && mapleLayout()) {
+            int[] point = mapleLanding(tree.getX(), tree.getY(), true, true);
+            tree = new Tree(tree.getId(), (short) point[0], (short) point[1]);
+        }
         this.trees.add(tree);
     }
 
@@ -127,7 +141,6 @@ public class Zone {
         for (Npc npc : tilemap.npcs) {
             Npc newNpc = NpcFactory.getInstance().newNpc(npc.id, npc.template.npcTemplateId, npc.cx, npc.cy,
                     npc.status);
-            newNpc.setService(service);
             addNpc(newNpc);
         }
 
@@ -161,6 +174,7 @@ public class Zone {
     public void requestChangeMap(@NotNull Char p) {
         Waypoint wp = tilemap.findWaypoint(p.x, p.y);
         if (wp == null) {
+            resetTravel(p);
             return;
         }
         int nextID = wp.next;
@@ -171,36 +185,43 @@ public class Zone {
             short y = 0;
             switch (nextID) {
                 case MapName.DONG_KINGU:
-                    x = 45;
-                    y = 264;
+                    x = 156;
+                    y = 432;
                     break;
 
                 case MapName.VUC_YUNIKOON:
-                    x = 1011;
-                    y = 1128;
+                    x = 996;
+                    y = 576;
                     break;
 
                 case MapName.RUNG_MAJO:
-                    x = 2595;
-                    y = 240;
+                    x = 2484;
+                    y = 456;
                     break;
 
                 case MapName.NUI_DORAGON:
-                    x = 1011;
-                    y = 720;
+                    x = 1452;
+                    y = 624;
                     break;
+            }
+            if (Boolean.getBoolean("nso.worldV2")) {
+                short[] point = NinjaUtils.getXY(nextID);
+                x = point[0]; y = point[1];
             }
             p.setXY(x, y);
             p.changeMap(nextID);
             return;
         }
-        if (p.isCanEnterMap(nextID)) {
+        // The two Herb Town exits are open from the first quest.
+        boolean herbTownExit = tilemap.id == 199
+                && (nextID == MapName.DOI_FUMIMEN || nextID == MapName.VACH_ICHIDAI);
+        boolean gardenPath = (tilemap.id == 21 && nextID == 23) || (tilemap.id == 23 && nextID == 21);
+        if (herbTownExit || gardenPath || p.isCanEnterMap(nextID)) {
             p.setXY(wp.x, wp.y);
             p.changeMap(nextID);
         } else {
-            p.returnToPreviousPostion(() -> {
-                p.serverDialog("Bạn chưa thể đến khu vực này. Hày hoàn thành nhiệm vụ trước.");
-            });
+            resetTravel(p);
+            p.serverDialog("Bạn cần hoàn thành nhiệm vụ trước khi vào khu vực này.");
         }
     }
 
@@ -227,8 +248,19 @@ public class Zone {
                 p.getService().resetPoint();
                 return;
             }
+            if (mapleLayout() && (x<0 || x >= (tilemap.id==199 && !Boolean.getBoolean("nso.worldV2") ? 3888 : tilemap.pxw) || y>travelFloor()+24)) {
+                resetTravel(p);
+                return;
+            }
             short preX = p.x;
             short preY = p.y;
+            if (p.x == x && p.y == y && (p.ropePose != p.requestedRopePose || p.facingLeft != p.requestedLeft)) {
+                // A player may release a rope without moving to a new pixel.
+                p.ropePose = p.requestedRopePose;
+                p.facingLeft = p.requestedLeft;
+                getService().playerMove(p);
+                return;
+            }
             if (p.x != x || p.y != y) {
                 if (!p.isAutoPlay() && !(p instanceof Bot)) {
                     if (Math.abs(x - preX) > p.speed * LIMIT_SPEED) {
@@ -239,6 +271,8 @@ public class Zone {
                 p.preX = preX;
                 p.preY = preY;
                 p.setXY(x, y);
+                p.ropePose = p.requestedRopePose;
+                p.facingLeft = p.requestedLeft;
                 getService().playerMove(p);
                 if (p.isAutoPlay()) {
                     getService().teleport(p);
@@ -292,7 +326,7 @@ public class Zone {
 
     public void addMobForWatingListRespawn(Mob mob) {
         synchronized (waitingListRecoveries) {
-            if (!mob.isCantRespawn) {
+            if (!mob.isCantRespawn && (!mob.timedSpawn() || !waitingListRecoveries.contains(mob))) {
                 waitingListRecoveries.add(mob);
             }
         }
@@ -322,6 +356,11 @@ public class Zone {
     }
 
     public void addItemMap(ItemMap item) {
+        if (mapleLayout() && (item instanceof Mushroom || item instanceof Ore || item instanceof IceCrystal
+                || (Boolean.getBoolean("nso.worldV2") && !onSafeFloor(item.getX(), item.getY())))) {
+            int[] xy=mapleLanding(item.getX(),item.getY(),true);
+            item.setX((short)xy[0]); item.setY((short)xy[1]);
+        }
         if (itemMaps != null) {
             lockItem.writeLock().lock();
             try {
@@ -423,7 +462,82 @@ public class Zone {
         }
     }
 
+    // Old saves, scripted teleports and gathering items can still carry legacy coordinates.
+    private int travelFloor() {
+        return switch (tilemap.id) {
+            case 199 -> 792;
+            case 21 -> 456;
+            case 23 -> 504;
+            default -> (tilemap.tmh-3)*24;
+        };
+    }
+
+    private void resetTravel(Char p) {
+        if (mapleLayout()) {
+            int[] safe = mapleLanding(p.x,p.y,true);
+            p.setXY((short)safe[0],(short)safe[1]);
+        }
+        p.getService().resetPoint();
+    }
+
+    private boolean mapleLayout() {
+        return tilemap != null && tilemap.id >= 0 && tilemap.id <= 199
+                && tilemap.types != null && tilemap.tmw > 2 && tilemap.tmh > 2;
+    }
+
+    private boolean onSafeFloor(int x, int y) {
+        if (x < 24 || x >= tilemap.pxw - 24 || y < 24 || y > travelFloor() || y % 24 != 0
+                || !tilemap.tileTypeAt(x, y, TileMap.T_TOP)) return false;
+        for (Waypoint w : tilemap.waypoints) {
+            if (x >= w.minX - 12 && x <= w.maxX + 12 && y >= w.minY - 8 && y <= w.maxY + 8) return false;
+        }
+        return true;
+    }
+
+    private int[] mapleLanding(int x, int y, boolean avoidGates) {
+        return mapleLanding(x, y, avoidGates, false);
+    }
+
+    private int[] mapleLanding(int x, int y, boolean avoidGates, boolean spaceForNpc) {
+        int best = Integer.MAX_VALUE, bx = x, by = y;
+        for (int j = 1; j < tilemap.tmh; ++j) {
+            int py = j * 24;
+            if (py > travelFloor() || Math.abs(py-y) >= best) continue;
+            for (int i = 1; i < tilemap.tmw-1; ++i) {
+                if ((tilemap.types[j*tilemap.tmw+i] & TileMap.T_TOP)==0) continue;
+                int px = Math.max(i*24+2,Math.min(i*24+21,x));
+                int score = Math.abs(px-x) + Math.abs(py-y);
+                if (score >= best) continue;
+                if (avoidGates) {
+                    boolean blocked=false;
+                    for (Waypoint w : tilemap.waypoints)
+                        if (px>=w.minX-12 && px<=w.maxX+12 && py>=w.minY-8 && py<=w.maxY+8) {blocked=true;break;}
+                    if (blocked) continue;
+                }
+                if (spaceForNpc) {
+                    boolean occupied = false;
+                    for (Npc other : npcs) {
+                        if (Math.abs(py - other.cy) < 36 && Math.abs(px - other.cx) < 46) {
+                            occupied = true;
+                            break;
+                        }
+                    }
+                    if (occupied) continue;
+                }
+                best=score; bx=px; by=py;
+                if (best==0) return new int[]{bx,by};
+            }
+        }
+        if (spaceForNpc && best == Integer.MAX_VALUE) return mapleLanding(x, y, avoidGates, false);
+        return new int[]{bx,by};
+    }
+
     public void join(Char p) {
+        p.ropePose = false;
+        if (mapleLayout() && (!Boolean.getBoolean("nso.worldV2") || !onSafeFloor(p.x, p.y))) {
+            int[] xy=mapleLanding(p.x,p.y,true);
+            p.setXY((short)xy[0],(short)xy[1]);
+        }
         Zone preZone = p.zone;
         p.mapId = (short) this.tilemap.id;
         p.zone = this;
@@ -504,6 +618,22 @@ public class Zone {
             p.mob = null;
         }
         removeChar(p);
+        // A revived player can re-enter this same instance. Discard the previous
+        // engagement so monsters must reacquire them at their new position.
+        if (Boolean.getBoolean("nso.worldV2") && (tilemap.isDungeo() || tilemap.isDungeoClan() || tilemap.isThatThuAi())) {
+            lockMob.readLock().lock();
+            try {
+                List<Mob> current = monsters;
+                if (current != null) {
+                    Integer targetId = p.id;
+                    for (Mob monster : current) {
+                        monster.chars.remove(targetId);
+                    }
+                }
+            } finally {
+                lockMob.readLock().unlock();
+            }
+        }
         getService().playerRemove(p.id);
         if (p.clone != null && p.clone.isNhanBan && !p.clone.isDead) {
             out(p.clone);
@@ -639,7 +769,21 @@ public class Zone {
         }
     }
 
+    // Private event summons and shared bosses need the same placement before broadcasting.
+    public void placeMonster(Mob mob) {
+        if (mob == null || !mapleLayout()) return;
+        boolean invalid = Boolean.getBoolean("nso.worldV2") ? !onSafeFloor(mob.x, mob.y)
+                : mob.x < 0 || mob.x >= tilemap.pxw || mob.y < 0 || mob.y >= tilemap.pxh
+                    || !tilemap.tileTypeAt(mob.x, mob.y, TileMap.T_TOP);
+        if (invalid) {
+            int[] point = mapleLanding(mob.x, mob.y, true);
+            mob.x = (short) point[0];
+            mob.y = (short) point[1];
+        }
+    }
+
     public void addMob(Mob mob) {
+        placeMonster(mob);
         try {
             if (monsters == null) {
                 return;
@@ -667,7 +811,7 @@ public class Zone {
             if (mob != null) {
                 addMob(mob);
 
-                if (isMapTask && !mob.isBoss) {
+                if (isMapTask && !mob.isBoss && !com.tea.model.MapleQuest.monster(mob.template.id)) {
                     MobInfo mobInfo = MobInfo.builder().mapID(map.id).mobID(mob.template.id).level(mob.level).build();
                     if (mob.isBeast()) {
                         TaskFactory.getInstance().addMobInfoTaskBoss(mobInfo);
@@ -730,12 +874,24 @@ public class Zone {
         }
     }
 
+    // Dungeon 5x opens the next gate when its three rooms are empty. Once all
+    // original timed slots in Long Xa Dong have been defeated, stop replenishing
+    // them. Any already returned monsters still need to be cleared normally.
+    private boolean timedWaveFinished() {
+        if (tilemap.id != MapName.LONG_XA_DONG) return false;
+        for (Mob mob : getLivingMonsters()) {
+            if (mob.timedSpawn() && !mob.returnedToField()) return false;
+        }
+        return true;
+    }
+
     public void updateRecovery() {
         synchronized (waitingListRecoveries) {
             if (this.waitingListRecoveries.size() > 0) {
+                if (timedWaveFinished()) waitingListRecoveries.removeIf(Mob::timedSpawn);
+                long now = System.nanoTime();
                 for (Mob mob : this.waitingListRecoveries) {
-                    mob.recoveryTimeCount--;
-                    if (mob.recoveryTimeCount <= 0) {
+                    if (mob.recoveryDue(now)) {
                         mob.recovery();
                         addMobForRespawnList(mob);
                     }

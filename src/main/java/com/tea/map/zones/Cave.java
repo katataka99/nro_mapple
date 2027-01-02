@@ -67,6 +67,7 @@ public class Cave extends ZWorld {
         if (killer != null) {
             Dungeon dun = (Dungeon) world;
             if (dun != null) {
+                dun.recordKill(mob, killer);
                 switch (mob.levelBoss) {
                     case 2:
                         dun.addPointPB(NinjaUtils.nextInt(5, 20));

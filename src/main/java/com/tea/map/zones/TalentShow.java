@@ -40,6 +40,11 @@ public class TalentShow extends Zone {
     public List<Group> groups;
     private List<String> results;
 
+    // Map 161 uses the continuous upper platform for combat and the bottom floor for spectators.
+    private static final boolean WORLD_V2 = Boolean.getBoolean("nso.worldV2");
+    private static final short ARENA_Y = (short) (WORLD_V2 ? 192 : 288);
+    private static final short LOBBY_Y = (short) (WORLD_V2 ? 456 : 384);
+
     public TalentShow(int id, Map map) {
         super(id, map.tilemap, map);
         this.lock = new ReentrantReadWriteLock();
@@ -151,11 +156,11 @@ public class TalentShow extends Zone {
     @Override
     public boolean isCanMove(@Nullable Char _char, short x, short y) {
         if (isFightingPlayer(_char)) {
-            if (started && (y > 288 || y < 191)) {
+            if (started && (y > ARENA_Y || y < ARENA_Y - 97 || (WORLD_V2 && (x < 96 || x >= 936)))) {
                 return false;
             }
         } else {
-            if (y <= 288) {
+            if (y <= ARENA_Y) {
                 return false;
             }
         }
@@ -206,7 +211,7 @@ public class TalentShow extends Zone {
             this.addPlayer(player);
 
             int randPointX = NinjaUtils.nextInt(70, 650);
-            _char.setXY((short) randPointX, (short) 384);
+            _char.setXY((short) randPointX, LOBBY_Y);
             _char.changeMap(MapName.DAU_TRUONG);
             String name_new = _char.getTongNap(_char) + _char.name; // SVIP
             String text = "Xin chào " + name_new
@@ -416,6 +421,10 @@ public class TalentShow extends Zone {
 
     @Override
     public void join(Char p) {
+        // Spectators also arrive from the Kanata NPC in Char.java with a legacy Y value.
+        if (WORLD_V2 && p.y == 384) {
+            p.setXY(p.x, LOBBY_Y);
+        }
         Zone preZone = p.zone;
         p.mapId = (short) this.tilemap.id;
         p.zone = this;
@@ -528,7 +537,7 @@ public class TalentShow extends Zone {
         public void join() {
             if (isAttendance()) {
                 int pointX = this.faction == 1 ? 260 : 510;
-                player.setXY((short) pointX, (short) 288);
+                player.setXY((short) pointX, ARENA_Y);
                 player.getService().resetPoint();
                 getService().teleport(player);
                 player.setTypePk(faction == WHITE ? Char.PK_PHE1 : Char.PK_PHE2);
@@ -540,7 +549,7 @@ public class TalentShow extends Zone {
         public void out() {
             if (isAttendance()) {
                 int randPointX = NinjaUtils.nextInt(70, 650);
-                player.setXY((short) randPointX, (short) 384);
+                player.setXY((short) randPointX, LOBBY_Y);
                 player.getService().resetPoint();
                 getService().teleport(player);
                 player.setTypePk(Char.PK_NORMAL);

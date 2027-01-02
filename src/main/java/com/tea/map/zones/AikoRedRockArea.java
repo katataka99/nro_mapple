@@ -42,8 +42,8 @@ public class AikoRedRockArea extends Zone {
                 if (itemMap.isPickedUp()) {
                     itemMap.setId(numberDropItem++);
                     itemMap.setPickedUp(false);
-                    getService().addItemMap(itemMap);
                     addItemMap(itemMap);
+                    getService().addItemMap(itemMap);
                 }
             }
         }

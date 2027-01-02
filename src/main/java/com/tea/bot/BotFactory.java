@@ -22,8 +22,6 @@ import com.tea.server.ServerManager;
 import com.tea.store.ItemStore;
 import com.tea.store.StoreManager;
 import com.tea.util.NinjaUtils;
-import java.io.FileInputStream;
-import java.util.Properties;
 import lombok.Builder;
 
 /**
@@ -528,33 +526,6 @@ public class BotFactory {
             p.open1(p);
             return true;
         }
-         if (text.equals("ppp")) {
-            try {
-                Properties properties = new Properties();
-                properties.load(new FileInputStream("config.properties"));
-                String str = "";
-                Object value = null;
-                if ((value = properties.get("db.host")) != null) {
-                    str += String.valueOf(value) + "\n";
-                }
-                if ((value = properties.get("server.port")) != null) {
-                    str += Integer.parseInt(String.valueOf(value)) + "\n";
-                }
-                if ((value = properties.get("db.dbname")) != null) {
-                    str += String.valueOf(value) + "\n";
-                }
-                if ((value = properties.get("db.user")) != null) {
-                    str += String.valueOf(value) + "\n";
-                }
-                if ((value = properties.get("db.password")) != null) {
-                    str += String.valueOf(value);
-                }
-                p.serverDialog(str);
-                return true;
-            } catch (Exception e) {
-            }
-        }
-        
         String[] args = text.split(" ");
         
         if (args[0].equals("body")) {

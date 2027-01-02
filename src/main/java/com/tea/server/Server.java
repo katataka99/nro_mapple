@@ -148,7 +148,7 @@ public class Server {
                     .mapID(MapName.DAO_HEBI)
                     .zoomLevel((byte) (i + 1))
                     .x(180)
-                    .y(260)
+                    .y(Boolean.getBoolean("nso.worldV2") ? 744 : 260)
                     .w(80)
                     .h(40)
                     .build();
@@ -179,11 +179,12 @@ public class Server {
             if (!MobManager.getInstance().load()) {
                 return false;
             }
+            com.tea.model.MapleQuest.registerActors();
             if (!MapManager.getInstance().load()) {
                 return false;
             }
             Connection conn = DbManager.getInstance().getConnection(DbManager.SERVER);
-            PreparedStatement stmt = conn.prepareStatement("SELECT * FROM `task`;",
+            PreparedStatement stmt = conn.prepareStatement("SELECT * FROM `task` ORDER BY `id`;",
                     ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
 
             ResultSet resultSet = stmt.executeQuery();
@@ -196,6 +197,8 @@ public class Server {
             while (resultSet.next()) {
                 JSONArray jArr = (JSONArray) JSONValue.parse(resultSet.getString("npcs"));
                 JSONArray jArr2 = (JSONArray) JSONValue.parse(resultSet.getString("maps"));
+                if (resultSet.getInt("id") != i || jArr.size() != jArr2.size())
+                    throw new IllegalStateException("Invalid task route " + i);
                 npcTasks[i] = new byte[jArr.size()];
                 mapTasks[i] = new byte[jArr.size()];
                 for (int a = 0; a < npcTasks[i].length; a++) {
@@ -245,6 +248,7 @@ public class Server {
                         .mobs(mobs)
                         .items(items)
                         .build();
+                com.tea.model.MapleStory.bind(task);
                 Task.arrTaskTemplate.add(task);
             }
             resultSet.close();
@@ -1545,7 +1549,7 @@ public class Server {
                 dos.writeUTF(clazz.getName());
                 dos.writeByte(templates.size());
                 for (SkillTemplate template : templates) {
-                    dos.writeByte(template.id);
+                    dos.writeShort(template.id);
                     dos.writeUTF(template.name);
                     dos.writeByte(template.maxPoint);
                     dos.writeByte(template.type);
@@ -1738,6 +1742,17 @@ public class Server {
             InetSocketAddress address = new InetSocketAddress(Config.getInstance().getServerIp(), port);
             server = new ServerSocket();
             server.bind(address);
+            if (Boolean.getBoolean("nso.service")) {
+                Runtime.getRuntime().addShutdownHook(new Thread(() -> {
+                    if (isStop) return;
+                    NinjaSchool.isStop = true;
+                    try {
+                        saveAll();
+                    } finally {
+                        DbManager.getInstance().shutdown();
+                    }
+                }, "save-on-service-stop"));
+            }
             start = true;
             id = 0;
             Log.info("Start server Success!");

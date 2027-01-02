@@ -279,7 +279,7 @@ public class GameData extends Thread {
     }
 
     public Clazz findClass(byte classId) {
-        return clazzs.get(classId);
+        return clazzs.get(classId & 0xFF);
     }
 
     public ArrayList<Skill> getAllSkill(byte clazz, int level) {
@@ -342,6 +342,13 @@ public class GameData extends Thread {
     }
 
     public SkillTemplate getTemplate(int classId, int templateId) {
+        // Hệ phái templates (ids from 2000) live in their own skill class, whatever base class asks.
+        if (com.tea.skill.HeroSkills.isHero(templateId)) {
+            classId = 6 + com.tea.skill.HeroSkills.heroOf(templateId);
+        }
+        if (classId < 0 || classId >= clazzs.size()) {
+            return null;
+        }
         Clazz n = clazzs.get(classId);
         if (n != null) {
             for (SkillTemplate tem : n.getSkillTemplates()) {

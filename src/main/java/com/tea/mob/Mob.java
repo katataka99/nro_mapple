@@ -3,6 +3,7 @@ package com.tea.mob;
 import com.tea.constants.MobName;
 import com.tea.constants.ItemName;
 import com.tea.item.Item;
+import com.tea.item.MapleItems;
 import com.tea.map.zones.Zone;
 
 import java.util.Hashtable;
@@ -20,12 +21,10 @@ import com.tea.effect.Effect;
 import com.tea.task.GloryTask;
 import com.tea.map.item.ItemMap;
 import com.tea.constants.MapName;
-import com.tea.store.ItemStore;
 import com.tea.model.RandomItem;
 import com.tea.task.TaskOrder;
 import com.tea.map.world.Territory;
 import com.tea.constants.TaskName;
-import com.tea.convert.Converter;
 import com.tea.event.Halloween;
 import com.tea.event.Noel;
 import com.tea.item.ItemFactory;
@@ -33,7 +32,6 @@ import com.tea.util.NinjaUtils;
 import com.tea.lib.RandomCollection;
 import com.tea.map.item.ItemMapFactory;
 import com.tea.party.Group;
-import com.tea.store.StoreManager;
 import com.tea.util.Log;
 
 import java.util.Vector;
@@ -75,7 +73,9 @@ public class Mob {
     public int maxHP;
     public int originalHp;
     public short level;
-    public short x;
+    public volatile short x;
+    // Each zone has its own clock. The template and original spawn stay immutable.
+    public FieldPatrol patrol;
     public short y;
     public MobTemplate template;
     public byte status;
@@ -84,6 +84,26 @@ public class Mob {
     public long lastTimeAttack;
     public long attackDelay = 3000;
     public int recoveryTimeCount;
+    private boolean fieldElite;
+    private int fieldRespawnSeconds;
+    private long fieldDeathNanos;
+    private volatile boolean timedReturn;
+
+    public boolean timedSpawn() {
+        return fieldRespawnSeconds > 0;
+    }
+
+    public boolean returnedToField() {
+        return timedReturn;
+    }
+
+    // Use elapsed time, not the phase of a one-second zone tick. Untimed spawns
+    // retain the original counter, including event and battlefield policies.
+    public boolean recoveryDue(long nowNanos) {
+        if (!timedSpawn()) return --recoveryTimeCount <= 0;
+        long delay = fieldRespawnSeconds * 1_000_000_000L;
+        return nowNanos - fieldDeathNanos >= delay;
+    }
     public Vector<Integer> chars;
     public boolean isDead;
     public int damageOnPlayer, damageOnPlayer2;
@@ -159,6 +179,18 @@ public class Mob {
         this.isDead = false;
         this.chars = new Vector<>();
         setZone(zone);
+        if (zone != null && !isBoss && !isBeast && id >= 0 && template != null) {
+            patrol = FieldPatrol.bind(zone.tilemap, id, templateId, x, y, template.speed);
+            if (patrol != null && zone.tilemap.id == 116) {
+                fieldElite = zone.tilemap.monsterCoordinates.get(id).isTmsElite();
+            }
+            // Only the matched static slot owns a timer. A summoned mob with
+            // the same template must never inherit one from a different spawn.
+            if (patrol != null && !zone.tilemap.isChienTruong() && !zone.tilemap.isDungeoClan()
+                    && (zone.tilemap.isNormal() || zone.tilemap.id == MapName.LONG_XA_DONG)) {
+                fieldRespawnSeconds = zone.tilemap.monsterCoordinates.get(id).getMobTime();
+            }
+        }
         setBeast(isBeast);
         setClass();
         if (templateId == MobName.HEO_RUNG || templateId == MobName.HEO_MOI || zone.tilemap.isThatThuAi()) {
@@ -174,6 +206,7 @@ public class Mob {
     }
 
     public void setLevelBoss() {
+        if (com.tea.model.MapleQuest.monster(template.id)) {levelBoss=0;return;}
         if (template.id == MobName.HEO_RUNG || template.id == MobName.HEO_MOI) {
             this.levelBoss = 2;
         } else if (template.id == MobName.MOC_NHAN) {
@@ -181,7 +214,7 @@ public class Mob {
         } else if (zone.tilemap.isDungeo()) {
             this.levelBoss = 0;
             if (zone.tilemap.id == 116) {
-                if (this.id == 82 || this.id == 85) {
+                if (fieldElite || this.id == 82 || this.id == 85) {
                     this.levelBoss = 1;
                 }
             } else {
@@ -305,7 +338,21 @@ public class Mob {
         }
     }
 
-    public void recovery() {
+    private volatile BossEncounter encounter;
+    private boolean journeyDefeat;
+
+    // Combat and damage over time both hold the mob lock while applying the hit.
+    public synchronized void recordBossHit(Char player, int before) {
+        if (!BossEncounter.eligible(this) || before <= 0 || isDead) return;
+        if (encounter == null) encounter = new BossEncounter();
+        encounter.hit(this, player, before, System.nanoTime());
+    }
+
+    public synchronized void recovery() {
+        encounter = null;
+        journeyDefeat = false;
+        if (timedSpawn()) timedReturn = true;
+        if (patrol != null) x = patrol.restart();
         this.itemMap = null;
         this.isDead = false;
         setClass();
@@ -342,7 +389,8 @@ public class Mob {
         }
         this.hp = 0;
         this.status = 0;
-        this.recoveryTimeCount = 6;
+        if (timedSpawn()) fieldDeathNanos = System.nanoTime();
+        this.recoveryTimeCount = timedSpawn() ? fieldRespawnSeconds : 6;
         if (isBeast) {
             this.recoveryTimeCount = 300;
         }
@@ -365,34 +413,8 @@ public class Mob {
         if (!isBoss && itemID == ItemName.DA_CAP_1) {
             itemID = this.level / 15;
             itemID = itemID > ItemName.DA_CAP_5 ? ItemName.DA_CAP_5 : itemID;
-        } else if (itemID == ItemName.BINH_HP_CUC_TIEU) {
-            if (this.level < 10) {
-                itemID = ItemName.BINH_HP_CUC_TIEU;
-            } else if (this.level < 30) {
-                itemID = ItemName.BINH_HP_TIEU;
-            } else if (this.level < 40) {
-                itemID = ItemName.BINH_HP_VUA;
-            } else if (this.level < 70) {
-                itemID = ItemName.BINH_HP_LON;
-            } else if (this.level < 90) {
-                itemID = ItemName.BINH_HP_CUC_LON;
-            } else {
-                itemID = ItemName.BINH_HP_CAO_CAP;
-            }
-        } else if (itemID == ItemName.BINH_MP_CUC_TIEU) {
-            if (this.level < 10) {
-                itemID = ItemName.BINH_MP_CUC_TIEU;
-            } else if (this.level < 30) {
-                itemID = ItemName.BINH_MP_TIEU;
-            } else if (this.level < 40) {
-                itemID = ItemName.BINH_MP_VUA;
-            } else if (this.level < 70) {
-                itemID = ItemName.BINH_MP_LON;
-            } else if (this.level < 90) {
-                itemID = ItemName.BINH_MP_CUC_LON;
-            } else {
-                itemID = ItemName.BINH_MP_CAO_CAP;
-            }
+        } else if (itemID == ItemName.BINH_HP_CUC_TIEU || itemID == ItemName.BINH_MP_CUC_TIEU) {
+            itemID = MapleItems.potionDrop(itemID == ItemName.BINH_MP_CUC_TIEU, level);
         }
         return itemID;
     }
@@ -411,6 +433,11 @@ public class Mob {
             int itemId = 0;
             if (type == ITEM) {
                 itemId = randomItemID();
+                // A higher-level monster must not give a player an unusable potion.
+                if (owner.level < level) {
+                    var t = com.tea.item.ItemManager.getInstance().getItemTemplate(itemId);
+                    if (t.isTypeStack()) itemId = MapleItems.potionDrop(t.type == com.tea.item.ItemTemplate.TYPE_MP, owner.level);
+                }
             } else if (type == LANG_CO) {
                 itemId = RandomItem.LANG_CO.next();
                 if (this.levelBoss == 1 && NinjaUtils.nextInt(1000) == 0) {
@@ -480,26 +507,8 @@ public class Mob {
                     }
                 }
             } else if (type == EQUIP) {
-                int levelMin = this.level / 10 * 10;
-                int levelMax = levelMin + 9;
-                List<ItemStore> list = StoreManager.getInstance().getListEquipmentWithLevelRange(levelMin, levelMax);
-                if (list.isEmpty()) {
-                    return;
-                }
-                int rd = NinjaUtils.nextInt(list.size());
-                ItemStore itemStore = list.get(rd);
-                if (itemStore == null) {
-                    return;
-                }
-                itm = Converter.getInstance().toItem(itemStore, Converter.RANDOM_OPTION);
-                int n = NinjaUtils.nextInt(itm.options.size() - 1);
-                for (int i = 0; i < n; i++) {
-                    int index = NinjaUtils.nextInt(itm.options.size());
-                    itm.options.remove(index);
-                }
-                if (n > 0) {
-                    itm.yen = 5;
-                }
+                itm = MapleItems.equipmentDrop(owner, level);
+                if (itm == null) return;
             }
             Item item = null;
             if (type == EQUIP) {
@@ -792,6 +801,9 @@ public class Mob {
                 if (pl.isMiss) {
                     isMiss = true;
                 }
+                if (!isMiss && pl.heroBlock()) {
+                    isMiss = true;
+                }
                 if (isMiss) {
                     dameHp = -1;
                 } else {
@@ -825,7 +837,7 @@ public class Mob {
                 dameHp = dameHp - dameHp * 80 / 100;
                 if (dameHp > 0) {
                     pl.addHp(-dameHp);
-                    if (pl.hp <= 0) {
+                    if (pl.hp <= 0 && !pl.heroSurvive()) {
                         pl.startDie();
                     }
                 }
@@ -840,9 +852,41 @@ public class Mob {
 
     }
 
+    private void creditQuest(Char member) {
+        var task = member.taskMain;
+        if (task == null || member.zone != zone) return;
+        if (member.taskId == TaskName.NV_BAT_KHA_THI && !((task.index == 1 && levelBoss == 1)
+                || (task.index == 2 && levelBoss == 2))) return;
+        member.updateTaskKillMonster(this);
+    }
+
     public void dead(Char killer) {
         if (killer != null) {
+            // A repeated timed cave spawn must not grant a second set of dungeon
+            // points, quest credits or drops for the same original slot.
+            if (timedReturn && zone.tilemap.id == MapName.LONG_XA_DONG) {
+                if (!killer.isModeRemove) zone.addMobForWatingListRespawn(this);
+                return;
+            }
             if (zone != null) {
+                BossEncounter defeated;
+                synchronized (this) {
+                    if (journeyDefeat) return;
+                    journeyDefeat = true;
+                    defeated = encounter;
+                }
+                if (com.tea.model.MapleQuest.monster(template.id)) {
+                    com.tea.model.MapleQuest.killed(killer,this);
+                    Group party=killer.getGroup();
+                    if (party!=null) for(Char member:party.getChars()) {
+                        if (member!=killer && com.tea.model.MapleQuest.canHunt(member,this))
+                            com.tea.model.MapleQuest.killed(member,this);
+                    }
+                    zone.addMobForWatingListRespawn(this);
+                    return;
+                }
+                if (defeated != null) defeated.finish(this, System.nanoTime());
+                com.tea.model.MapleJourney.killed(killer, this);
                 zone.mobDead(this, killer);
             }
             if (NinjaUtils.isTrue(3, 5)) {
@@ -875,24 +919,12 @@ public class Mob {
 
                 }
             }
-            if (killer.taskMain != null) {
-                if (killer.taskId != TaskName.NV_BAT_KHA_THI || ((killer.taskMain.index == 1 && this.levelBoss == 1)
-                        || (killer.taskMain.index == 2 && this.levelBoss == 2))) {
-                    killer.updateTaskKillMonster(this);
-                    Group group = killer.getGroup();
-                    if (group != null) {
-                        List<Char> chars = group.getCharsInZone(killer.mapId, zone.id);
-                        for (Char _char : chars) {
-                            if (_char != null && _char != killer && !_char.isDead) {
-                                if (_char.taskMain != null) {
-                                    if (_char.taskMain.taskId == killer.taskMain.taskId
-                                            && _char.taskMain.index == killer.taskMain.index) {
-                                        _char.updateTaskKillMonster(this);
-                                    }
-                                }
-                            }
-                        }
-                    }
+            // Match each party member's own objective before any stage transition.
+            creditQuest(killer);
+            Group group = killer.getGroup();
+            if (group != null) {
+                for (Char member : group.getChars()) {
+                    if (member != killer && com.tea.model.MapleJourney.player(member) && !member.isDead && member.zone == zone) creditQuest(member);
                 }
             }
             if (this.template.id == MobName.NGUOI_TUYET) {
@@ -1093,6 +1125,9 @@ public class Mob {
                         }
                     }
                 }
+                else if (timedSpawn() && zone.tilemap.id == MapName.LONG_XA_DONG) {
+                    zone.addMobForWatingListRespawn(this);
+                }
                 //fix hang9x
                 else if (zone.tilemap.isDungeo() && (zone.tilemap.id == 157 || zone.tilemap.id == 158 || zone.tilemap.id == 159) && !this.isBoss) {
                     zone.addMobForWatingListRespawn(this);
@@ -1166,8 +1201,29 @@ public class Mob {
         return _char;
     }
 
+    public void syncPatrol() {
+        if (patrol != null && !isDead) x = patrol.advance(isIce || isWind || isDontMove);
+    }
+
     public void update() {
         if (!this.isDead) {
+            syncPatrol();
+            if (com.tea.model.MapleQuest.monster(template.id)) {
+                if (template.id!=262) {
+                    long now=System.currentTimeMillis();
+                    if (now-lastTimeAttack>attackDelay && !isIce && !isWind && !isDisable) {
+                        for (Char player:zone.getChars()) {
+                            if (com.tea.model.MapleQuest.canHunt(player,this) && !player.isInvisible()
+                                  && Math.abs(player.x-x)<60 && Math.abs(player.y-y)<48) {
+                                lastTimeAttack=now;attack(player,null);break;
+                            }
+                        }
+                    }
+                }
+                return;
+            }
+            BossEncounter active = encounter;
+            if (active != null) active.tick(this, System.nanoTime());
             if (template.id != MobName.BACH_LONG_TRU && template.id != MobName.HAC_LONG_TRU) {
                 if (template.id != MobName.BOSS_TUAN_LOC && template.id != MobName.NGUOI_TUYET
                         && template.id != MobName.HOP_BI_AN && template.id != MobName.QUAI_VAT) {
@@ -1245,6 +1301,7 @@ public class Mob {
     public void callFireEffect(Effect eff5) {
         lock.lock();
         try {
+            if (isDead || hp <= 0) return;
             int charId = eff5.param2;
             int damage = eff5.param;
 
@@ -1271,6 +1328,7 @@ public class Mob {
                 addHp(-damage);
             }
             zone.getService().attackMonster(damage, false, this);
+            recordBossHit(p.getOriginChar(), preHP);
             int nextHP = this.hp;
             int hp = Math.abs(nextHP - preHP);
             p.addExp(this, hp);

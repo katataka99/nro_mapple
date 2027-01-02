@@ -72,7 +72,10 @@ public class CandyBattlefield extends World {
     }
 
     public void join(@NotNull Char p) {
+        if (isClosed() || isOpened()) return;
         Zone z = find(MapName.PHONG_CHO);
+        if (z == null || z.isClosed() || p.zone == z) return;
+        p.mapBeforeEnterPB = p.mapId;
         p.setXY((short) 100, (short) 264);
         p.outZone();
         z.join(p);
@@ -87,7 +90,21 @@ public class CandyBattlefield extends World {
 
     @Override
     public void close() {
-        MapManager.getInstance().setCandyBattlefield(null);
+        if (isClosed()) return;
+        for (Char member : getMembers()) {
+            if (member.isCleaned || member.zone == null || !zones.contains(member.zone)) continue;
+            int destination = member.mapBeforeEnterPB;
+            Map original = MapManager.getInstance().find(destination);
+            if (original == null || original.tilemap.isNotSave() || original.getZones().isEmpty()) {
+                destination = member.saveCoordinate;
+            }
+            member.setXY(com.tea.util.NinjaUtils.getXY(destination));
+            member.changeMap(destination);
+            member.removeWorld(World.CANDY_BATTLEFIELD);
+        }
+        if (MapManager.getInstance().getCandyBattlefield() == this) {
+            MapManager.getInstance().setCandyBattlefield(null);
+        }
         super.close();
     }
 }

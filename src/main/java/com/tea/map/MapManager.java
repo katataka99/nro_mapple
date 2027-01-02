@@ -126,7 +126,13 @@ public class MapManager {
                             continue;
                         }
 
-                        map.monsterCoordinates.add(new MobPosition(templateId, x, y, boss));
+                        MobPosition origin = new MobPosition(templateId, x, y, boss);
+                        if (Boolean.getBoolean("nso.worldV2") && !boss) {
+                            com.tea.mob.FieldPatrol.readBounds(origin, obj.get("rx0"), obj.get("rx1"));
+                            origin.readMobTime(obj.get("mobTime"));
+                            if (map.id == 116 && templateId == 118) origin.setTmsElite(Boolean.TRUE.equals(obj.get("tmsElite")));
+                        }
+                        map.monsterCoordinates.add(origin);
                     }
                     map.waypoints = new ArrayList<>();
                     jArr = (JSONArray) JSONValue.parse(resultSet.getString("waypoint"));
@@ -191,6 +197,7 @@ public class MapManager {
                         map.vItemTreeFront.add(iTree);
                     }
                     map.loadMapFromResource();
+                    com.tea.model.MapleQuest.populate(map);
                     tileMaps.add(map);
                     pb.setExtraMessage(map.name + " finished!");
                     pb.step();

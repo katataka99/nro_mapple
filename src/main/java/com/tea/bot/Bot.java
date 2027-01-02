@@ -74,10 +74,12 @@ public class Bot extends Char {
         try {
             super.updateEveryHalfSecond(); //To change body of generated methods, choose Tools | Templates.
         } finally {
-            if (attack != null) {
+            // Fujuka encounters activate separately even though they share a platform.
+            boolean waiting = Boolean.getBoolean("nso.worldV2") && getRoom() != null && !getRoom().isHavePlayer();
+            if (!waiting && attack != null) {
                 attack.attack(this);
             }
-            if (move != null) {
+            if (!waiting && move != null) {
                 move.move(this);
             }
         }

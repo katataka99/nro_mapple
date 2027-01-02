@@ -41,7 +41,7 @@ public class SQLStatement {
     public static final String UPDATE_MESSAGE = "UPDATE `players` SET `message` = ? WHERE `id` = ? LIMIT 1;";
     public static final String INSERT_ITEM_TO_STALL = "INSERT INTO `shinwa`(`server_id`, `seller`, `item`, `price`, `status`, `time`) VALUES (?,?,?,?,?,?)";
     public static final String GET_ALL_STORE = "SELECT * FROM `stores`";
-    public static final String GET_STORE_DATA = "SELECT * FROM `store_data` WHERE `store` = ?";
+    public static final String GET_STORE_DATA = "SELECT * FROM `store_data` WHERE `store` = ? ORDER BY `id`";
 
     public static final String UPDATE_PRODUCT = "UPDATE `shinwa` SET `status` = ?, `time` = ? WHERE `id` = ? LIMIT 1;";
     public static final String LOAD_EVENT_POINT = "SELECT `event_points`.*, `players`.`name` FROM `event_points`, `players` WHERE `event_points`.`event_id` = ? AND `event_points`.`server_id` = ? AND `players`.`id` = `event_points`.`player_id`;";

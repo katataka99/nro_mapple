@@ -82,6 +82,7 @@ public class CMD {
     public static final byte CLAN_USE_ITEM = -60;
     public static final byte GPS = -59;
     public static final byte ME_LOAD_ALL = -127;
+    public static final byte ME_HERO_CLASS = -40;
     public static final byte ME_LOAD_CLASS = -126;
     public static final byte ME_LOAD_SKILL = -125;
     public static final byte ME_LOAD_LEVEL = -124;

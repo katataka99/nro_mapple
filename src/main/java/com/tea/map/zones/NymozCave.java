@@ -27,7 +27,7 @@ import org.jetbrains.annotations.NotNull;
 public class NymozCave extends AreaWithCountdownTime {
 
     private final List<Bot> bots = new ArrayList<>();
-    private boolean isWin;
+    private volatile boolean isWin;
 
     public NymozCave(int id, Map map) {
         super(id, map.tilemap, map);
@@ -76,6 +76,11 @@ public class NymozCave extends AreaWithCountdownTime {
         bot.setAbility();
         bot.setFashion();
         bot.recovery();
+        if (Boolean.getBoolean("nso.worldV2")) {
+            // Spread the five bosses along the 2640px floor, away from the entrance.
+            x = (short) (648 + bots.size() * 432);
+            y = 360;
+        }
         bot.setXY(x, y);
         join(bot);
         return bot;
@@ -92,20 +97,23 @@ public class NymozCave extends AreaWithCountdownTime {
         return bots.size() == 5 && bots.stream().allMatch((t) -> t.isDead);
     }
 
-    public void win() {
+    public synchronized void win() {
+        if (isWin || isClosed() || countDown <= 0 || !isAllBotDead()) return;
+        isWin = true;
+        int elapsed = Math.max(1,3600-countDown);
+        for (Char p : getChars()) if (com.tea.model.MapleJourney.player(p) && p.zone == this) p.journey.clear(7,elapsed);
         setTimeMap(60);
-        getChars().stream().filter((t) -> !t.isBot()).forEach((t) -> {
+        getChars().stream().filter(t -> com.tea.model.MapleJourney.player(t) && t.zone == this).forEach(t -> {
             int spinTime = NinjaUtils.nextInt(2, 5);
             SelectCardHalloween slC = new SelectCardHalloween(spinTime);
             slC.open(t);
-            getService().serverMessage(String.format("Bạn nhận được %d lượt quay", spinTime));
+            t.serverMessage(String.format("Bạn nhận được %d lượt quay", spinTime));
         });
     }
 
     @Override
     public void update() {
         if (!isWin && isAllBotDead()) {
-            isWin = true;
             win();
         }
         super.update();

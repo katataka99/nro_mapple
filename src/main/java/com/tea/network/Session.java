@@ -27,7 +27,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
+import java.util.concurrent.ConcurrentLinkedQueue;
 
 /**
  *
@@ -43,7 +43,7 @@ public class Session implements ISession {
     public User user;
     private IMessageHandler controller;
     private Service service;
-    public boolean connected;
+    public volatile boolean connected;
     public boolean isLoginSuccess;
     private byte curR, curW;
     private final Sender sender;
@@ -296,7 +296,7 @@ public class Session implements ISession {
     public void login(Message ms) {
         try {
             String username = ms.reader().readUTF().trim();
-            String password = ms.reader().readUTF().trim();
+            String password = Registration95.loginPassword(ms.reader()).trim();
             String version = ms.reader().readUTF().trim();
             ms.reader().readUTF();
             ms.reader().readUTF();
@@ -345,7 +345,7 @@ public class Session implements ISession {
         }
     }
 
-    private boolean isIPBlocked1(String ipAddress) {
+    boolean isIPBlocked1(String ipAddress) {
         try (BufferedReader br = new BufferedReader(new FileReader("logs/ipblock/blocked_ips.txt"))) {
             String line;
             while ((line = br.readLine()) != null) {
@@ -488,11 +488,9 @@ public class Session implements ISession {
 
     private class Sender implements Runnable {
 
-        private final ArrayList<Message> sendingMessage;
-
-        public Sender() {
-            sendingMessage = new ArrayList<>();
-        }
+        // Zone ticks and player attacks publish concurrently. The send loop is
+        // the only consumer and claims each queued message exactly once.
+        private final ConcurrentLinkedQueue<Message> sendingMessage = new ConcurrentLinkedQueue<>();
 
         public void addMessage(Message message) {
             sendingMessage.add(message);
@@ -502,15 +500,13 @@ public class Session implements ISession {
         public void run() {
             while (connected) {
                 if (sendKeyComplete) {
-                    while (sendingMessage != null && sendingMessage.size() > 0) {
+                    Message m;
+                    while (connected && (m = sendingMessage.poll()) != null) {
                         try {
-                            Message m = sendingMessage.get(0);
-                            if (m != null) {
-                                doSendMessage(m);
-                            }
-                            sendingMessage.remove(0);
+                            doSendMessage(m);
                         } catch (Exception e) {
                             disconnect();
+                            break;
                         }
                     }
                 }

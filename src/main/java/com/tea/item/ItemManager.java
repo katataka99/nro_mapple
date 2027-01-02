@@ -111,13 +111,14 @@ public class ItemManager {
 
     public void load() {
         loadItem();
+        com.tea.model.MapleQuest.registerItems(itemTemplates);
         loadItemOption();
     }
 
     public void loadItem() {
         try {
             Connection conn = DbManager.getInstance().getConnection(DbManager.GAME);
-            PreparedStatement stmt = conn.prepareStatement("SELECT * FROM `item`;", ResultSet.TYPE_SCROLL_INSENSITIVE,
+            PreparedStatement stmt = conn.prepareStatement("SELECT * FROM `item` ORDER BY `id`;", ResultSet.TYPE_SCROLL_INSENSITIVE,
                     ResultSet.CONCUR_READ_ONLY);
             ResultSet resultSet = stmt.executeQuery();
             resultSet.last();

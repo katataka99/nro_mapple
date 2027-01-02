@@ -57,7 +57,10 @@ public class ItemStore {
             int optionID = o.optionTemplate.id;
             int optionParam = o.param;
             int newParam;
-            if (optionID == 0 || optionID == 1 || optionID == 21 || optionID == 22 || optionID == 23
+            // Starter stats are fixed. The high-level shop spread would make them negative.
+            if ((itemID >= 195 && itemID <= 208) || itemID == com.tea.constants.ItemName.QUYEN_TAN_THU || itemID == com.tea.constants.ItemName.SUNG_TAN_THU) {
+                newParam = optionParam;
+            } else if (optionID == 0 || optionID == 1 || optionID == 21 || optionID == 22 || optionID == 23
                     || optionID == 24 || optionID == 25 || optionID == 26) {
                 newParam = optionParam - 49;
             } else if (optionID == 6 || optionID == 7 || optionID == 8 || optionID == 9

@@ -1,6 +1,8 @@
 package com.tea.map;
 
 import com.tea.clan.Clan;
+import com.tea.constants.MapName;
+import com.tea.map.zones.Zone;
 import com.tea.constants.ItemName;
 import com.tea.event.Event;
 import com.tea.event.KoroKing;
@@ -42,7 +44,7 @@ public class WarClan {
     public Clan clanWhite;
     public Clan clanBlack;
     public long time;
-    public int status;
+    public volatile int status;
 
     public ReadWriteLock lock = new ReentrantReadWriteLock();
     public void notify(String text) {
@@ -73,6 +75,8 @@ public class WarClan {
         this.blackTurretKill = 0;
         this.whitePoint = 0;
         this.blackPoint = 0;
+        this.clanWhite = clanWhite;
+        this.clanBlack = clanBlack;
         this.whiteName =clanWhite.name;
         this.blackName = clanBlack.name;
         this.notify("Gia tộc "+whiteName +" và gia tộc "+ blackName +" đang giao chiến với nhau");
@@ -82,7 +86,8 @@ public class WarClan {
         for (Map map : MapManager.getInstance().getMaps()) {
             if (map.id >= 117 && map.id <= 124) {
                 map.setWarClan(this);
-                map.initZone();
+                // The clan maps have no permanent zones in the WorldV2 data.
+                if (map.getZones().isEmpty()) new Zone(0, map.tilemap, map);
             }
         }
     }
@@ -189,45 +194,51 @@ public class WarClan {
     }
 
     public void end() {
-        this.status = 2;
+        ArrayList<Char> participants;
         lock.writeLock().lock();
-        if (whitePoint == blackPoint) {
-            this.finish((byte) (-1));
-        } else if (whitePoint > blackPoint) {
-            this.finish((byte) (0));
-        } else {
-            this.finish((byte) (1));
-        }
         try {
-            for (Char _char : whiteMembers) {
-                try {
-                    _char.member.save();
-                    short[] xy = NinjaUtils.getXY(_char.mapBeforeEnterPB);
-                    _char.setXY(xy);
-                    _char.changeMap(_char.mapBeforeEnterPB);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-            for (Char _char : blackMembers) {
-                try {
-                    _char.member.save();
-                    short[] xy = NinjaUtils.getXY(_char.mapBeforeEnterPB);
-                    _char.setXY(xy);
-                    _char.changeMap(_char.mapBeforeEnterPB);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
+            if (status == 2) return;
+            status = 2;
+            participants = new ArrayList<>(whiteMembers);
+            participants.addAll(blackMembers);
         } finally {
             lock.writeLock().unlock();
         }
-
-
+        try {
+            if (clanWhite != null && clanBlack != null) {
+                finish((byte) (whitePoint == blackPoint ? -1 : whitePoint > blackPoint ? 0 : 1));
+            }
+        } catch (Exception e) {
+            Log.error("Failed to settle clan battle", e);
+        }
+        for (Char player : participants) {
+            if (player.warClan != this) continue;
+            player.warClan = null;
+            if (player.isCleaned || player.zone == null || player.mapId < MapName.KHU_BAO_DANH_2
+                    || player.mapId > MapName.SANH_2) continue;
+            try {
+                int destination = player.mapBeforeEnterPB;
+                Map map = MapManager.getInstance().find(destination);
+                if (map == null || map.tilemap.isNotSave() || map.getZones().isEmpty()) {
+                    destination = player.saveCoordinate;
+                }
+                player.setXY(NinjaUtils.getXY(destination));
+                player.changeMap(destination);
+            } catch (Exception e) {
+                Log.error("Failed to leave clan battle", e);
+            }
+        }
+        if (!Boolean.getBoolean("nso.local")) {
+            for (WarMember score : members) {
+                try {
+                    score.save();
+                } catch (Exception e) {
+                    Log.error("Failed to save a clan battle score", e);
+                }
+            }
+        }
     }
+
     public void addMember(Char _char) {
         lock.writeLock().lock();
         try {
@@ -276,32 +287,39 @@ public class WarClan {
     }
 
     public void start() {
-        this.status = 1;
+        lock.writeLock().lock();
+        try {
+            if (status == 0) status = 1;
+        } finally {
+            lock.writeLock().unlock();
+        }
     }
-    public static void initWarClan(Clan clanWhite, Clan clanBlack){
-        Runnable runnable = new Runnable() {
-            private volatile boolean isWarEnded = false;
+
+    public static synchronized WarClan initWarClan(Clan white, Clan black) {
+        MapManager maps = MapManager.getInstance();
+        if (maps.warClan != null && maps.warClan.status != 2) return null;
+        WarClan match = new WarClan(white, black);
+        match.initMap();
+        match.register();
+        maps.warClan = match;
+        // The session must process both transfers immediately, outside the match timer.
+        Thread timer = new Thread(new Runnable() {
+            @Override
             public void run() {
                 try {
-                    WarClan war = MapManager.getInstance().warClan = new WarClan(clanWhite, clanBlack);
-                    war.initMap();
-                    war.register();
-                    Thread.sleep(300000);
-                    war.start();
-                    Thread.sleep(3600000);
-                    war.end();
-                    isWarEnded = true;
-                } catch (InterruptedException ex) {
-                    Logger.getLogger(War.class.getName()).log(Level.SEVERE, null, ex);
+                    Thread.sleep(TimeUnit.MINUTES.toMillis(5));
+                    if (match.status != 0) return;
+                    match.start();
+                    Thread.sleep(TimeUnit.HOURS.toMillis(1));
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                } finally {
+                    match.end();
                 }
             }
-        };
-        Thread thread = new Thread(runnable);
-        thread.start();
-        try {
-            thread.join();
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        }, "Clan battle timer");
+        timer.setDaemon(true);
+        timer.start();
+        return match;
     }
 }

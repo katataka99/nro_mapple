@@ -129,6 +129,14 @@ public class Config {
             dbConnectionTimeout = Integer.parseInt(props.getProperty("db.connectionTimeout"));
             dbLeakDetectionThreshold = Integer.parseInt(props.getProperty("db.leakDetectionThreshold"));
             dbIdleTimeout = Integer.parseInt(props.getProperty("db.idleTimeout"));
+            mongodbUrl = System.getenv("NSO_MONGODB_URI");
+            if (mongodbUrl == null || mongodbUrl.isBlank()) {
+                mongodbUrl = props.getProperty("mongodb.uri");
+            }
+            if (!Boolean.getBoolean("nso.local") && (mongodbUrl == null || mongodbUrl.isBlank())) {
+                Log.error("Set NSO_MONGODB_URI or mongodb.uri to enable the MongoDB profile.");
+                return false;
+            }
             mongodbHost = props.getProperty("mongodb.host");
             mongodbPort = Integer.parseInt(props.getProperty("mongodb.port"));
             mongodbUser = props.getProperty("mongodb.user");
@@ -157,13 +165,13 @@ public class Config {
                 notification = props.getProperty("server.notification");
             }
             if (props.containsKey("game.data.version")) {
-                dataVersion = Integer.parseInt(props.getProperty("game.data.version"));
+                dataVersion = Math.max(90, Integer.parseInt(props.getProperty("game.data.version"))); // Explorer catalog cache floor
             }
             if (props.containsKey("game.item.version")) {
-                itemVersion = Integer.parseInt(props.getProperty("game.item.version"));
+                itemVersion = Math.max(97, Integer.parseInt(props.getProperty("game.item.version"))); // Explorer catalog cache floor
             }
             if (props.containsKey("game.map.version")) {
-                mapVersion = Integer.parseInt(props.getProperty("game.map.version"));
+                mapVersion = Math.max(91, Integer.parseInt(props.getProperty("game.map.version"))); // Explorer catalog cache floor
             }
             if (props.containsKey("game.skill.version")) {
                 skillVersion = Integer.parseInt(props.getProperty("game.skill.version"));
@@ -314,9 +322,4 @@ public class Config {
     public int getCSconf() {
         return CSconf;
     }
-
-    public String getMongodbUrl() {
-        return "mongodb+srv://admin:13122002@cluster0.1v95hou.mongodb.net/nso?retryWrites=true&w=majority&appName=Cluster0";
-    }
-
 }

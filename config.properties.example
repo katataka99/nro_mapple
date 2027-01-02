@@ -1,0 +1,43 @@
+# Copy to config.properties (mode 600). Supply the password only in the private file.
+server.id=1
+server.ip=127.0.0.1
+server.port=14444
+server.log.display=true
+server.notification=Vấn Tiên Ký
+
+db.driver=com.mysql.cj.jdbc.Driver
+db.host=127.0.0.1
+db.port=3306
+db.dbname=nso
+db.user=vantienky
+db.password=
+db.maxconnections=20
+db.minconnections=2
+db.connectionTimeout=10000
+db.leakDetectionThreshold=0
+db.idleTimeout=60000
+
+# The standalone profile disables MongoDB and Socket.IO.
+mongodb.host=127.0.0.1
+mongodb.port=27017
+mongodb.dbname=nso
+websocket.host=127.0.0.1
+websocket.port=33327
+
+game.upgrade.percent.add=0
+game.store.discount=0
+game.shinwa.active=false
+game.shinwa.fee=5
+game.shinwa.max=100
+game.shinwa.player.max=5
+game.arena.active=false
+game.login.limit=20
+game.quantity.display.max=100
+game.expconf=1
+game.levelconf=130
+game.CSconf=10
+game.data.version=90
+game.map.version=91
+game.skill.version=95
+game.item.version=97
+client.data.size.max=8192

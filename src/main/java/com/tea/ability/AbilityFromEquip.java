@@ -53,6 +53,7 @@ public class AbilityFromEquip implements AbilityStrategy {
 
             }
         }
+        int mapleMpPercent = com.tea.item.MapleItems.applySets(owner);
         for (Equip equip : owner.fashion) {
             if (equip != null) {
                 if (!equip.isExpired()) {
@@ -109,6 +110,11 @@ public class AbilityFromEquip implements AbilityStrategy {
         }
         Skill selectedSkill = owner.selectedSkill;
         int skillOptions[] = new int[length];
+        // Selecting a hero buff never grants its stats. Only an accepted cast can do that.
+        if (selectedSkill != null && com.tea.skill.HeroSkills.isHero(selectedSkill.template.id)
+                && selectedSkill.template.type == Skill.SKILL_CLICK_USE_BUFF) {
+            selectedSkill = null;
+        }
         if (selectedSkill != null) {
             for (SkillOption option : selectedSkill.options) {
                 int optionId = option.optionTemplate.id;
@@ -116,9 +122,28 @@ public class AbilityFromEquip implements AbilityStrategy {
                 skillOptions[optionId] += param;
             }
         }
+        int heroSpeed = 0, heroMpPct = 0, heroAttackPct = 0;
         for (Skill skill : owner.vSupportSkill) {
             for (SkillOption option : skill.options) {
                 owner.optionsSupportSkill[option.optionTemplate.id] += option.param;
+                if (com.tea.skill.HeroSkills.isHero(skill.template.id)) {
+                    if (option.optionTemplate.id == 16) heroSpeed += option.param;
+                    if (option.optionTemplate.id == 18) heroMpPct += option.param;
+                }
+            }
+        }
+        // Active hệ phái buffs count as support skills until they expire.
+        long nowBuff = System.currentTimeMillis();
+        for (Object[] buff : owner.heroBuffs.values()) {
+            if ((Long) buff[1] > nowBuff) {
+                for (SkillOption option : ((Skill) buff[0]).options) {
+                    int id = option.optionTemplate.id;
+                    if (id == 27 || id == 43) continue; // Healing is applied by effect 8.
+                    owner.optionsSupportSkill[id] += option.param;
+                    if (id == 11) heroAttackPct += option.param;
+                    if (id == 16) heroSpeed += option.param;
+                    if (id == 18) heroMpPct += option.param;
+                }
             }
         }
         int[] skillOptions2 = new int[length];
@@ -166,6 +191,13 @@ public class AbilityFromEquip implements AbilityStrategy {
                 owner.damage = (owner.basicAttack + owner.options[1] + owner.options[22] + owner.options[24] + owner.options[26])
                         + (potentialDame * owner.options[9] / 100) + potentialDame;
                 break;
+        }
+        // Hệ phái passives and buffs carry TMS damage % as option 11.
+        if (owner.heroClass > 0) heroAttackPct = owner.optionsSupportSkill[11];
+        if (heroAttackPct > 0) {
+            int heroAtk = (int) ((long) potentialDame * heroAttackPct / 100);
+            owner.basicAttack += heroAtk;
+            owner.damage += heroAtk;
         }
         if (owner.incrDame3 > 0) {
             owner.damage += potentialDame * owner.incrDame3 / 100;
@@ -223,7 +255,9 @@ public class AbilityFromEquip implements AbilityStrategy {
             owner.hp = owner.maxHP;
         }
         basicMp = (owner.potential[3] + owner.options[57] + owner.options[146] + (owner.potential[3] * owner.options[58] / 100)) * 10;
-        owner.maxMP = basicMp + (basicMp + (owner.options[28] + owner.options[60] + owner.optionsSupportSkill[18]) / 100);
+        // Keep the existing equipment and legacy MP baseline. Scale hero percentages like HP.
+        int legacyMpPct = owner.options[28] + owner.options[60] + owner.optionsSupportSkill[18] - heroMpPct;
+        owner.maxMP = 2 * basicMp + legacyMpPct / 100 + (int) ((long) basicMp * heroMpPct / 100);
         owner.maxMP += owner.options[7];
         owner.maxMP += owner.options[19];
         owner.maxMP += owner.options[29];
@@ -233,6 +267,9 @@ public class AbilityFromEquip implements AbilityStrategy {
         owner.maxMP += owner.options[185];
         if (issethacam(owner)|| issetlucbao(owner)) {
             owner.maxMP += 10000;
+        }
+        if (mapleMpPercent > 0) {
+            owner.maxMP += (int) ((long) owner.maxMP * mapleMpPercent / 100);
         }
         if (owner.maxMP <= 0) {
             owner.maxMP = 50;
@@ -270,7 +307,8 @@ public class AbilityFromEquip implements AbilityStrategy {
         if (owner.mount[4] != null) {
             owner.speed += 2;
         }
-        owner.speed += owner.options[93];
+        // Speed is serialized as a signed byte. Skill ranks use NSO movement units.
+        owner.speed = (byte) Math.min(Byte.MAX_VALUE, owner.speed + owner.options[93] + heroSpeed);
         
          if (issethacam(owner)) {
             owner.resWind += 3000;

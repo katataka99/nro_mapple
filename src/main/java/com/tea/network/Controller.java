@@ -31,6 +31,51 @@ public class Controller implements IMessageHandler {
         this._char = _char;
     }
 
+    private final com.tea.item.MapleForge forge = new com.tea.item.MapleForge();
+    private void platformPanels(Message in) throws java.io.IOException {
+        var r=in.reader();
+        if(r.available()<2)return;
+        int feature=r.readUnsignedByte(),action=r.readUnsignedByte();
+        if(feature==2){_char.journey.request(_char,service,r,action);return;}
+        if(feature==com.tea.item.MapleForge.FEATURE){forge.request(_char,service,r,action);return;}
+        Message out=new Message(-124);
+        var w=out.writer();
+        w.writeByte(feature);
+        if(feature==4 && action==1){
+            var clans=com.tea.clan.Clan.mapClan.values().stream()
+                .sorted(java.util.Comparator.comparing(com.tea.clan.Clan::getName)).limit(300).toList();
+            w.writeByte(1); w.writeInt(com.tea.clan.Clan.mapClan.size());w.writeShort(clans.size());
+            for(var c:clans){
+                w.writeUTF(c.getName());w.writeShort(c.getLevel());w.writeUTF(c.getMainName());
+                w.writeShort(c.getNumberMember());w.writeShort(c.getMemberMax());
+            }
+        }else if(feature==3 && action==0){
+            w.writeByte(0);w.writeByte(2);
+            w.writeUTF("Gia tộc");w.writeByte(1);w.writeUTF("Cấp gia tộc");
+            w.writeUTF("Trực tuyến");w.writeByte(1);w.writeUTF("Cấp nhân vật");
+        }else if(feature==3 && (action==1||action==2) && r.available()>=2){
+            boolean clan=r.readUnsignedByte()==0;
+            w.writeByte(1);w.writeByte(0);w.writeUTF(clan?"Cấp gia tộc":"Nhân vật trực tuyến");
+            w.writeByte(4);w.writeUTF("Hạng");w.writeUTF(clan?"Gia tộc":"Nhân vật");w.writeUTF(clan?"Tộc trưởng":"Gia tộc");w.writeUTF("Cấp");
+            int rank=0;
+            if(clan){
+                var list=com.tea.clan.Clan.mapClan.values().stream().sorted(java.util.Comparator.comparingInt(com.tea.clan.Clan::getLevel).reversed().thenComparing(com.tea.clan.Clan::getName)).limit(100).toList();
+                w.writeByte(list.size());
+                for(var c:list){
+                    w.writeInt(++rank);w.writeByte(0);w.writeUTF(c.getName());w.writeUTF(c.getMainName());w.writeUTF(""+c.getLevel());
+                }
+            }else{
+                var list=com.tea.server.ServerManager.getChars().stream().filter(c->c!=null&&!c.isCleaned&&c.name!=null)
+                    .sorted(java.util.Comparator.comparingInt((Char c)->c.level).reversed().thenComparing(c->c.name)).limit(100).toList();
+                w.writeByte(list.size());
+                for(var c:list){
+                    w.writeInt(++rank);w.writeByte(c.classId);w.writeUTF(c.name);w.writeUTF(c.clan==null?"":c.clan.getName());w.writeUTF(""+c.level);
+                }
+            }
+        }else return;
+        service.sendMessage(out);
+    }
+
     @Override
     public void onMessage(Message mss) {
         if (mss != null) {
@@ -43,6 +88,7 @@ public class Controller implements IMessageHandler {
                     }
                 }
                 switch (command) {
+                    case -124: platformPanels(mss); break;
                     case CMD.NEW_MESSAGE:
                         newMessage(mss);
                         break;
@@ -412,6 +458,9 @@ public class Controller implements IMessageHandler {
                 }
                 byte command = mss.reader().readByte();
                 switch (command) {
+                    case CMD.REGISTER:
+                        Registration95.request(client, mss);
+                        break;
                     case CMD.LOGIN:
                         client.login(mss);
                         break;

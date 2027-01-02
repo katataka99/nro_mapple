@@ -5,6 +5,8 @@
  */
 package com.tea.item;
 
+import com.tea.constants.ItemName;
+
 /**
  *
  * @author Administrator
@@ -62,6 +64,15 @@ public class ItemTemplate {
     public boolean isUpToUp;
 
     
+    /** Both level-one weapons can be used before choosing a school. */
+    public boolean isStarterArm() {
+        return type == TYPE_VUKHI && fashion == -1 && (id == ItemName.QUYEN_TAN_THU || id == ItemName.SUNG_TAN_THU);
+    }
+
+    public int monsterRangeX(int skillId, int base) {
+        return isStarterArm() && id == ItemName.SUNG_TAN_THU && skillId == 0 ? Math.max(140, base) : base;
+    }
+
     public boolean isKiem() {
         return this.id == 194 || this.id == 94 || this.id == 95 || this.id == 96 || this.id == 97 || this.id == 98
                 || this.id == 369 || this.id == 506 || this.id == 632 || this.id == 369 || this.id == 331 || this.id == 1129
@@ -187,6 +198,7 @@ public class ItemTemplate {
     }
 
     public boolean checkSys(int sys) {
+        if (isStarterArm()) return sys == 0;
         if ((isKiem() && (sys == 1 || sys == 0)) || (isTieu() && sys == 2) || (isKunai() && sys == 3)
                 || (isCung() && sys == 4) || (isDao() && sys == 5) || (isQuat() && sys == 6)) {
             return true;

@@ -7,6 +7,7 @@ package com.tea.network;
 
 import com.tea.constants.CMD;
 import com.tea.effect.Effect;
+import com.tea.item.Equip;
 import com.tea.item.Item;
 import com.tea.item.Mount;
 import com.tea.mob.Mob;
@@ -26,6 +27,23 @@ import java.util.logging.Logger;
  * @author Admin
  */
 public abstract class AbsService {
+
+    // Translate server-authored labels only. Never run this over player chat or account data.
+    private static final java.util.regex.Pattern MONEY_LABEL = java.util.regex.Pattern.compile(
+        "(?iuU)\\b(?:(?:số|năng|chất|khối|lực|thức|trọng|thời|dung|sản|sức|thương|lưu|trữ|khả|đại|định|liều)\\s+lượng"
+        + "|(?:đứng|bình|ngồi|im|nằm|tĩnh|giữ|nghỉ|để|bất|ổn)\\s+yên|xu\\s+hướng)\\b"
+        + "|(?<![\\p{L}_])(xu|yên|lượng)\\b");
+
+    static String moneyLabel(String text) {
+        if (text == null || text.isEmpty()) return text;
+        return MONEY_LABEL.matcher(text).replaceAll(m -> {
+            String word = m.group(1);
+            if (word == null) return m.group();
+            if (word.equalsIgnoreCase("xu")) return "Meso vàng";
+            if (word.equalsIgnoreCase("yên")) return "Meso đỏ";
+            return "Kim cương";
+        });
+    }
 
     public abstract void sendMessage(Message ms);
 
@@ -107,6 +125,37 @@ public abstract class AbsService {
         }
     }
 
+    // Send only to the recipient of this player record. A client that just
+    // changed zones has discarded every previous target and summon anchor.
+    protected final void replaySummons(Char owner) throws IOException {
+        if (owner.isDead || owner.isCleaned || owner.isBot() || owner.heroSummons.isEmpty()) return;
+        long now = System.currentTimeMillis();
+        for (long[] state : owner.heroSummons) {
+            int id = (int) state[0];
+            int[] summon = com.tea.skill.HeroSkills.summon(id);
+            if (summon == null && com.tea.skill.HeroSkills.companion(id) == null) continue;
+            int duration = (summon == null ? 60 : summon[0]) * 1000;
+            int remaining = (int) Math.min(duration, state[1] - now);
+            if (remaining <= 0) continue;
+            Message message = new Message((byte) -47);
+            try {
+                DataOutputStream out = message.writer();
+                out.writeByte(2);
+                out.writeInt(owner.id);
+                out.writeShort(id);
+                out.writeShort((remaining + 999) / 1000);
+                // Older clients use seconds. New ones resume the existing phase.
+                out.writeByte(0x73);
+                out.writeInt(remaining);
+                out.writeInt(duration - remaining);
+                out.flush();
+                sendMessage(message);
+            } finally {
+                message.cleanup();
+            }
+        }
+    }
+
     public void playerAdd(Char pl) {
         try {
             if (pl.isCleaned) {
@@ -119,6 +168,7 @@ public abstract class AbsService {
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
+            replaySummons(pl);
         } catch (Exception ex) {
             Logger.getLogger(Service.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -260,6 +310,18 @@ public abstract class AbsService {
             for (int i = 0; i < 10; i++) {
                 ds.writeShort(thoiTrang[i]);
             }
+            ds.writeShort(-1); // susano: the client reads it after the fashion
+            // Worn item ids per equipment type (cap, weapon, coat, -, glove, -, pants, -, shoes, -) for the client's avatar:
+            // 0-9 equipment, 10-19 fashion worn over it.
+            ds.writeByte(20);
+            for (int i = 0; i < 20; i++) {
+                Equip[] from = i < 10 ? _char.equipment : _char.fashion;
+                int k = i % 10;
+                Equip eq = from != null && k < from.length ? from[k] : null;
+                ds.writeShort(eq != null && eq.template != null ? eq.template.id : -1);
+            }
+            // Observers entering the zone while the climber is stationary need the same pose.
+            if (Boolean.getBoolean("nso.worldV2")) ds.writeByte(_char.movementPose());
         } catch (Exception e) {
             Log.error("charInfo err: " + e.getMessage(), e);
         }
@@ -269,7 +331,7 @@ public abstract class AbsService {
         try {
             Message ms = new Message(CMD.SERVER_MESSAGE);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(text));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -282,7 +344,7 @@ public abstract class AbsService {
         try {
             Message ms = new Message(CMD.SERVER_DIALOG);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(text));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -295,7 +357,7 @@ public abstract class AbsService {
         try {
             Message ms = new Message(CMD.SERVER_ALERT);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(text));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -311,8 +373,8 @@ public abstract class AbsService {
             }
             Message ms = new Message(CMD.ALERT_MESSAGE);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(title);
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(title));
+            ds.writeUTF(moneyLabel(text));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();

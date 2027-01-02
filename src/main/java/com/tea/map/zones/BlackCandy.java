@@ -35,10 +35,18 @@ public class BlackCandy extends ZWorld {
         if (wp == null) {
             return;
         }
-        Zone z = world.find(wp.next);
+        if (world == null || world.isClosed()) {
+            p.getService().resetPoint();
+            return;
+        }
+        Zone destination = world.find(wp.next);
+        if (destination == null || destination.isClosed()) {
+            p.getService().resetPoint();
+            return;
+        }
         p.outZone();
         p.setXY(wp.x, wp.y);
-        z.join(p);
+        destination.join(p);
     }
 
 }

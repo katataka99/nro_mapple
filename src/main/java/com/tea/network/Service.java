@@ -57,6 +57,7 @@ import com.tea.item.ItemTemplate;
 import com.tea.map.world.World;
 import com.tea.mob.MobManager;
 import com.tea.model.Card;
+import com.tea.model.SelectCardHalloween;
 import com.tea.server.GameData;
 import com.tea.task.TaskTemplate;
 import com.tea.thiendia.Ranking;
@@ -100,7 +101,7 @@ public class Service extends AbsService {
 
             Message ms = messageNotMap(CMD.REVIEW_CT);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(text));
             ds.writeBoolean(reward);
             ds.flush();
             sendMessage(ms);
@@ -110,26 +111,49 @@ public class Service extends AbsService {
     }
 
     public void selectChar(Vector<Char> list) {
+        Message ms = messageNotMap(CMD.SELECT_PLAYER);
         try {
-            Message ms = messageNotMap(CMD.SELECT_PLAYER);
-            DataOutputStream ds = ms.writer();
-            ds.writeByte(list.size());
-            for (Char _char : list) {
-                ds.writeByte(_char.gender); // gender
-                ds.writeUTF(_char.name); // name
-                ds.writeUTF(_char.school); // phai
-                ds.writeByte(_char.level);// Level
-                ds.writeShort(_char.head); // Head
-                ds.writeShort(_char.weapon); // Weapon
-                ds.writeShort(_char.body); // body
-                ds.writeShort(_char.leg); // leg
-            }
-            ds.flush();
+            writeRoster(ms.writer(), list);
+            ms.writer().flush();
             sendMessage(ms);
-            ms.cleanup();
-        } catch (Exception ex) {
+        } catch (IOException ex) {
             Logger.getLogger(Service.class.getName()).log(Level.SEVERE, null, ex);
+        } finally {
+            ms.cleanup();
         }
+    }
+
+    static void writeRoster(DataOutputStream out, List<Char> list) throws IOException {
+        int count = list.size();
+        if (count > com.tea.model.HeroClass.CHARACTER_SLOTS) throw new IOException("Roster exceeds capacity");
+        int legacy = Math.min(count, com.tea.model.HeroClass.LEGACY_SLOTS);
+        out.writeByte(legacy);
+        for (int i = 0; i < legacy; i++) writeSlot(out, list.get(i));
+        // The original client has exactly three array slots and stops after those records.
+        out.writeInt(com.tea.model.HeroClass.ROSTER_MAGIC);
+        out.writeByte(com.tea.model.HeroClass.CHARACTER_SLOTS);
+        out.writeByte(count);
+        for (int i = 0; i < count; i++) {
+            Char c = list.get(i);
+            if (i >= legacy) writeSlot(out, c);
+            out.writeByte(c.heroClass);
+            out.writeInt(c.level);
+            out.writeInt(c.damage);
+            out.writeInt(c.maxHP);
+            out.writeInt(c.maxMP);
+            out.writeShort(c.mapId);
+        }
+    }
+
+    private static void writeSlot(DataOutputStream out, Char c) throws IOException {
+        out.writeByte(c.gender);
+        out.writeUTF(c.name);
+        out.writeUTF(c.school);
+        out.writeByte(c.level);
+        out.writeShort(c.head);
+        out.writeShort(c.weapon);
+        out.writeShort(c.body);
+        out.writeShort(c.leg);
     }
 
     public void selectCard(Card[] results) {
@@ -138,6 +162,10 @@ public class Service extends AbsService {
             DataOutputStream ds = mss.writer();
             for (Card result : results) {
                 ds.writeShort(result.getId());
+            }
+            // The event counter is independent of inventory tickets. Only a successful draw sends a result.
+            if (player != null && player.getSelectCard() instanceof SelectCardHalloween eventCards) {
+                ds.writeInt(eventCards.getRemainingDraws());
             }
             ds.flush();
             sendMessage(mss);
@@ -161,6 +189,25 @@ public class Service extends AbsService {
             ds.writeByte(player.classId);
             ds.writeShort(player.skillPoint);
             ds.writeShort(player.potentialPoint);
+            ds.flush();
+            sendMessage(ms);
+            ms.cleanup();
+        } catch (IOException ex) {
+            Logger.getLogger(Service.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        sendHeroClass();
+    }
+
+    /** Hệ phái (hero class) layered on top of the base NSO class; 0 = none. Client sub-command -40. */
+    public void sendHeroClass() {
+        try {
+            Message ms = messageSubCommand(CMD.ME_HERO_CLASS);
+            DataOutputStream ds = ms.writer();
+            ds.writeByte(player.heroClass);
+            // Optional, owner-only appearance data. Legacy clients read just the job byte.
+            ds.writeByte(0x4f);
+            ds.writeByte(com.tea.model.MapleQuest.explorerPath(player));
+            ds.writeInt(player.journey.rondoHat());
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -382,7 +429,7 @@ public class Service extends AbsService {
         try {
             Message ms = messageSubCommand(CMD.SHOW_WAIT);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(title);
+            ds.writeUTF(moneyLabel(title));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -440,8 +487,8 @@ public class Service extends AbsService {
             ds.writeByte(task.taskId);
             ds.writeInt(task.count);
             ds.writeInt(task.maxCount);
-            ds.writeUTF(task.name);
-            ds.writeUTF(task.description);
+            ds.writeUTF(moneyLabel(task.name));
+            ds.writeUTF(moneyLabel(task.description));
             ds.writeByte(task.killId);
             ds.writeByte(task.mapId);
             ds.flush();
@@ -772,17 +819,13 @@ public class Service extends AbsService {
 
     public void reviewDungeon() {
         try {
-            Dungeon dungeon = (Dungeon) player.findWorld(World.DUNGEON);
             Message mss = messageNotMap(CMD.REVIEW_PB);
             DataOutputStream ds = mss.writer();
-            if (dungeon != null) {
-                int team = dungeon.listCharId.size();
-                int reward = player.pointPB / Dungeon.POINT[dungeon.level];
-                if (dungeon.timeFinish > 0) {
-                    reward += team;
-                }
+            if (player.countPB == 0 && player.parkLevel() >= 0) {
+                int team = player.parkTeam();
+                int reward = player.parkReward();
                 ds.writeShort(player.pointPB);
-                ds.writeShort(dungeon.timeFinish);
+                ds.writeShort(player.parkTime());
                 ds.writeByte(team);
                 ds.writeShort(reward);
             } else {
@@ -825,6 +868,9 @@ public class Service extends AbsService {
             len = monsters.size();
             ds.writeByte(len);// mob
             for (Mob mob : monsters) {
+                if (mob.patrol != null && !mob.isDead) {
+                    mob.syncPatrol();
+                }
                 int levelBoss = mob.levelBoss;
                 int hp = mob.hp;
                 int maxHp = mob.maxHP;
@@ -899,9 +945,12 @@ public class Service extends AbsService {
                 ds.writeByte(stand[0]);
                 ds.writeByte(stand[1]);
             }
+            // Optional versioned suffix after all original MAP_INFO fields.
+            com.tea.mob.FieldPatrol.writeRoutes(ds, monsters);
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
+            replaySummons(player);
         } catch (Exception ex) {
             Logger.getLogger(Service.class.getName()).log(Level.SEVERE, null, ex);
         }
@@ -1350,7 +1399,7 @@ public class Service extends AbsService {
             TaskTemplate template = task.template;
             if (template != null) {
                 ds.writeUTF(template.getName());
-                ds.writeUTF(template.getDetail());
+                ds.writeUTF(moneyLabel(template.getDetail()));
                 String[] subnames = template.getSubNames();
                 int num = subnames.length;
                 ds.writeByte(num);
@@ -1465,6 +1514,8 @@ public class Service extends AbsService {
         } catch (Exception ex) {
             Logger.getLogger(Service.class.getName()).log(Level.SEVERE, null, ex);
         }
+        // Sent after ME_LOAD_ALL, because the client rebuilds its own character from that packet.
+        sendHeroClass();
     }
 
     public void loadMobMe() {
@@ -1614,7 +1665,7 @@ public class Service extends AbsService {
             Message ms = new Message(CMD.OPEN_UI_CONFIRM_ID);
             DataOutputStream ds = ms.writer();
             ds.writeByte(confirmPopup.getId());
-            ds.writeUTF(confirmPopup.getTitle());
+            ds.writeUTF(moneyLabel(confirmPopup.getTitle()));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -1648,7 +1699,7 @@ public class Service extends AbsService {
             Message ms = new Message(CMD.GET_EFFECT);
             DataOutputStream ds = ms.writer();
             ds.writeByte(1);
-            ds.writeByte(id);
+            ds.writeShort(id);
             ds.writeInt(ab.length);
             ds.write(ab);
             ds.flush();
@@ -1668,7 +1719,7 @@ public class Service extends AbsService {
                 Message ms = new Message(CMD.GET_EFFECT);
                 DataOutputStream ds = ms.writer();
                 ds.writeByte(2);
-                ds.writeByte(id);
+                ds.writeShort(id);
                 ds.writeShort(data.length);
                 ds.write(data);
                 ds.flush();
@@ -1740,8 +1791,14 @@ public class Service extends AbsService {
             DataOutputStream ds = ms.writer();
             ds.writeByte(typeUI);
             if (array.length == 2) {
-                ds.writeUTF(array[0]);
-                ds.writeUTF(array[1]);
+                ds.writeUTF(moneyLabel(array[0]));
+                ds.writeUTF(moneyLabel(array[1]));
+            } else if (typeUI == 38 && array.length == 0 && player != null
+                    && player.getSelectCard() instanceof SelectCardHalloween eventCards) {
+                // Preserve the optional title and action fields expected by older clients.
+                ds.writeUTF("");
+                ds.writeUTF("");
+                ds.writeInt(eventCards.getRemainingDraws());
             }
             ds.flush();
             sendMessage(ms);
@@ -1756,8 +1813,8 @@ public class Service extends AbsService {
             Message ms = new Message(CMD.OPEN_UI);
             DataOutputStream ds = ms.writer();
             ds.writeByte(typeUI);
-            ds.writeUTF(title);
-            ds.writeUTF(action);
+            ds.writeUTF(moneyLabel(title));
+            ds.writeUTF(moneyLabel(action));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();
@@ -1772,7 +1829,7 @@ public class Service extends AbsService {
             if (input != null) {
                 Message ms = new Message(CMD.OPEN_TEXT_BOX_ID);
                 DataOutputStream ds = ms.writer();
-                ds.writeUTF(input.getTitle());
+                ds.writeUTF(moneyLabel(input.getTitle()));
                 ds.writeShort(input.getId());
                 ds.flush();
                 sendMessage(ms);
@@ -1878,7 +1935,7 @@ public class Service extends AbsService {
                 ds.write(ab);
             } else {
                 for (int i = 0; i < mob.numberImage; i++) {
-                    byte[] ab = GameData.getInstance().loadFile("Data/Img/Mob/" + zoomLevel + "/" + mobTemplateID + "_" + i + ".png");
+                    byte[] ab = GameData.getInstance().loadFile("Data/Img/Mob/" + zoomLevel + "/" + com.tea.model.MapleQuest.mobModel(mobTemplateID) + "_" + i + ".png");
                     ds.writeInt(ab.length);
                     ds.write(ab);
                 }
@@ -2144,7 +2201,7 @@ public class Service extends AbsService {
         try {
             Message ms = new Message(CMD.OPEN_UI_SAY);
             ms.writer().writeShort(npcId);
-            ms.writer().writeUTF(text);
+            ms.writer().writeUTF(moneyLabel(text));
             ms.writer().flush();
             sendMessage(ms);
             ms.cleanup();
@@ -2570,10 +2627,10 @@ public class Service extends AbsService {
             ArrayList<Menu> menus = player.getMenus();
             Message ms = new Message(CMD.OPEN_MENU_ID);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(text));
             ds.writeByte(menus.size());
             for (Menu menu : menus) {
-                ds.writeUTF(menu.getName());
+                ds.writeUTF(moneyLabel(menu.getName()));
                 ds.writeShort(menu.getId());
             }
             ds.flush();
@@ -2626,7 +2683,7 @@ public class Service extends AbsService {
             Message ms = new Message(CMD.OPEN_UI_NEWMENU);
             DataOutputStream ds = ms.writer();
             for (Menu menu : menus) {
-                ds.writeUTF(menu.getName());
+                ds.writeUTF(moneyLabel(menu.getName()));
             }
             ds.flush();
             sendMessage(ms);
@@ -2725,7 +2782,7 @@ public class Service extends AbsService {
             Message mss = new Message(CMD.OPEN_UI_CONFIRM);
             DataOutputStream ds = mss.writer();
             ds.writeShort(npcId);
-            ds.writeUTF(title);
+            ds.writeUTF(moneyLabel(title));
             ArrayList<Menu> menus = player.getMenus();
             ds.writeByte(menus.size());
             for (Menu m : menus) {
@@ -2744,7 +2801,7 @@ public class Service extends AbsService {
             Message ms = new Message(CMD.OPEN_UI_MENU);
             DataOutputStream ds = ms.writer();
             for (byte i = 0; i < menu.length; i++) {
-                ms.writer().writeUTF(menu[i]);// menu
+                ms.writer().writeUTF(moneyLabel(menu[i]));// menu
             }
             ds.flush();
             sendMessage(ms);
@@ -3153,7 +3210,7 @@ public class Service extends AbsService {
         try {
             Message ms = messageSubCommand(CMD.END_WAIT);
             DataOutputStream ds = ms.writer();
-            ds.writeUTF(text);
+            ds.writeUTF(moneyLabel(text));
             ds.flush();
             sendMessage(ms);
             ms.cleanup();

@@ -39,7 +39,7 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
 
     private ArrayList<Bot> bots;
     private ArrayList<Room> rooms;
-    private boolean finished;
+    private volatile boolean finished;
     private Char player;
     private int step;
 
@@ -55,6 +55,17 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
     }
 
     public void initMap() {
+        if (Boolean.getBoolean("nso.worldV2")) {
+            // WorldV2 map 168 has one continuous floor. Leave the rope and entry clear.
+            // Each opponent guards a separate stretch, entered by walking along the floor.
+            for (int i = 0; i < 6; i++) {
+                int left = 192 + i * 180;
+                rooms.add(Room.builder().x(left).y(240).w(180).h(168)
+                        .minX(left + 12).maxX(left + 84).minY(384).maxY(408)
+                        .tx((short) (left + 48)).ty((short) 408).build());
+            }
+            return;
+        }
         Room room1 = Room.builder()
                 .x(24)
                 .y(0)
@@ -135,17 +146,15 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
         rooms.add(room6);
     }
 
-    public void nextStep() {
+    public synchronized void nextStep() {
+        if (finished || isClosed() || countDown <= 0 || player.zone != this) return;
         boolean flag = false;
         for (Bot bot : bots) {
             if (bot.isDead) {
                 if (bot.getRoom() != null) {
                     out(bot);
                     bot.setRoom(null);
-                    Item item = ItemFactory.getInstance().newItem(ItemName.RUONG_HAC_AM);
-                    item.setQuantity(1);
-                    item.isLock = true;
-                    player.themItemToBag(item);
+                    player.journey.fujukaReward(player, 1, 0);
                 }
             } else {
                 flag = true;
@@ -170,27 +179,14 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
         }
     }
 
-    public void finish() {
+    public synchronized void finish() {
+        if (finished || isClosed() || countDown <= 0 || player.zone != this
+                || !com.tea.model.MapleJourney.player(player) || step != 1 || bots.stream().anyMatch(b -> !b.isDead)) return;
+        this.finished = true;
+        player.journey.clear(6, Math.max(1, 1800 - countDown));
         int chestQuantity = getChestQuantity();
         player.addClanPoint(20);
-        for (int i = 0; i < chestQuantity; i++) {
-            if (player.getSlotNull() > 0) {
-                Item item = ItemFactory.getInstance().newItem(ItemName.RUONG_HAC_AM);
-                item.setQuantity(1);
-                item.isLock = true;
-                player.themItemToBag(item);
-            }
-        }
-        int keyQuantity = NinjaUtils.nextInt(1, chestQuantity);
-        for (int i = 0; i < keyQuantity; i++) {
-            if (player.getSlotNull() > 0) {
-                Item item = ItemFactory.getInstance().newItem(ItemName.KHOA_HAC_AM);
-                item.setQuantity(1);
-                item.isLock = false;
-                player.themItemToBag(item);
-            }
-        }
-        this.finished = true;
+        player.journey.fujukaReward(player, chestQuantity, NinjaUtils.nextInt(1, chestQuantity));
         setTimeMap(60);
         getService().serverMessage("Đã tiêu diệt hết dị bản, chúc mừng ngươi");
     }
@@ -203,6 +199,9 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
     public void join(Char p) {
         if (p.isNhanBan) {
             return;
+        }
+        if (Boolean.getBoolean("nso.worldV2") && p == player) {
+            p.setXY((short) 96, (short) 408);
         }
         super.join(p);
         if (!(p instanceof Bot) && p.isHuman) {
@@ -237,7 +236,7 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
     public void move(@NotNull Char p, short x, short y) {
         Room room = p.getRoom();
         if (room == null) {
-            room = getRoom(p.x, p.y);
+            room = Boolean.getBoolean("nso.worldV2") ? (p == player ? getRoom(x, y) : null) : getRoom(p.x, p.y);
             if (room != null && !room.isHavePlayer() && room.getBot() != null && !room.getBot().isDead) {
                 p.setRoom(room);
                 room.setHavePlayer(true);
@@ -249,7 +248,7 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
                 getService().teleport(p);
                 return;
             }
-            if (!(x >= 24 && x <= 1896 && y >= 264 && y <= 696)) {
+            if (!Boolean.getBoolean("nso.worldV2") && !(x >= 24 && x <= 1896 && y >= 264 && y <= 696)) {
                 return;
             }
         } else {
@@ -349,14 +348,20 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
             }
             attackAround.addSkill(skill);
         }
+        // Low-level entrants can be below the first class attack requirement.
+        if (skills.stream().noneMatch(skill -> skill.template.type == Skill.SKILL_CLICK_USE_ATTACK)) {
+            Skill basic = com.tea.skill.SkillFactory.getInstance().newSkill(0, 0);
+            if (basic != null) attackAround.addSkill(basic);
+        }
         bot.setAttack(attackAround);
         bot.setMove(new MoveToTarget(player));
-        bot.options = player.options;
+        bot.options = player.options.clone();
         bot.setEm(player.getEm().clone(bot));
         bot.options[99] += 300;
         bot.setFashion();
         bot.recovery();
-        bot.setXY(r.getTx(), r.getTy());
+        short startX = Boolean.getBoolean("nso.worldV2") ? (short) (r.getTx() + 72) : r.getTx();
+        bot.setXY(startX, r.getTy());
         join(bot);
         bots.add(bot);
         r.setBot(bot);
@@ -371,7 +376,7 @@ public class FujukaSanctuary extends AreaWithCountdownTime {
             for (Room r : rooms) {
                 if (r.isHavePlayer()) {
                     Char p = r.getPlayer();
-                    if (r.getBot().isDead) {
+                    if (r.getBot() != null && r.getBot().isDead) {
                         p.setRoom(null);
                         r.setHavePlayer(false);
                         p.setXY((short) ((r.getMinX() + r.getMaxX()) / 2), (short) r.getMaxY());

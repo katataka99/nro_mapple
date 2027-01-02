@@ -1,0 +1,25 @@
+[Unit]
+Description=Van Tien Ky v95 game server
+After=network.target mysql.service
+Wants=mysql.service
+StartLimitIntervalSec=180
+StartLimitBurst=3
+
+[Service]
+Type=simple
+User=vantienky
+Group=vantienky
+WorkingDirectory=/opt/van-tien-ky
+ExecStart=/opt/van-tien-ky/deploy/linux/start.sh
+Environment=NSO_HEAP=1800m
+UMask=0077
+Restart=always
+RestartSec=10
+TimeoutStopSec=60
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=full
+
+[Install]
+WantedBy=multi-user.target

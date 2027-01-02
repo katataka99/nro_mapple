@@ -1137,5 +1137,7 @@ public class ItemName {
     public static final int goipet = 1266;
     public static final int AKATSUKI_NU = 1303;
     public static final int AKATSUKI_NAM = 1304;
+    public static final int QUYEN_TAN_THU = 1462;
+    public static final int SUNG_TAN_THU = 1463;
     
 }

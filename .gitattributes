@@ -1,0 +1,6 @@
+/Data/Map/* binary
+*.sh text eol=lf
+/mvnw text eol=lf
+/deploy/linux/*.service text eol=lf
+/db/nso.sql text eol=lf
+/config.properties.example text eol=lf

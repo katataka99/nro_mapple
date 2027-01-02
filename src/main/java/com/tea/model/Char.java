@@ -49,6 +49,7 @@ import com.tea.fashion.FashionStrategy;
 import com.tea.item.Equip;
 import com.tea.item.Item;
 import com.tea.item.ItemManager;
+import com.tea.item.MapleItems;
 import com.tea.item.ItemFactory;
 import com.tea.item.ItemTemplate;
 import com.tea.item.Mount;
@@ -287,6 +288,7 @@ public class Char {
     public long levelUpTime;
     public short taskId = 1;
     public Task taskMain;
+    public MapleJourney journey = new MapleJourney();
     public byte nAnswer = 0;
     public long lastTimeChatGlobal;
     public long lastTimeTeleport;
@@ -307,6 +309,29 @@ public class Char {
     public boolean receivedRewardPB;
     public int mapBeforeEnterPB;
     public int rewardPB;
+    // A world id is process-local. Keep the reward calculation available after a restart.
+    private int savedParkLevel = -1, savedParkTeam, savedParkTime;
+
+    public int parkLevel() {
+        Dungeon d = (Dungeon) findWorld(World.DUNGEON);
+        return d == null ? savedParkLevel : d.level;
+    }
+
+    public int parkTeam() {
+        Dungeon d = (Dungeon) findWorld(World.DUNGEON);
+        return d == null ? savedParkTeam : d.listCharId.size();
+    }
+
+    public int parkTime() {
+        Dungeon d = (Dungeon) findWorld(World.DUNGEON);
+        return d == null ? savedParkTime : d.timeFinish;
+    }
+
+    public int parkReward() {
+        int level = parkLevel();
+        if (countPB != 0 || receivedRewardPB || level < 0 || level >= Dungeon.POINT.length) return 0;
+        return Dungeon.chestCount(level, pointPB, parkTime(), parkTeam());
+    }
     public String message = "";
     public long lastEffect = 0L;
     public int haoQuang = -1;
@@ -364,6 +389,8 @@ public class Char {
     public boolean isReductionDame = false;
     public int stoneItemId = -1;
     public long lastTimeOutClan = 0;
+    /** Hệ phái layered on the base class: 0 none, 1 Archmage Băng-Sét (base Ninja quạt). Stored in players.data JSON. */
+    public byte heroClass = 0;
     private byte typeVXMM;
     @Setter
     private byte viewAuctionTab;
@@ -509,6 +536,8 @@ public class Char {
     public void initListCanEnterMap() {
         listCanEnterMap.clear();
         listCanEnterMap.add(MapName.LANG_TONE);
+        // The mine route runs through Mount Ontake and Anzen before the old level-47 gate.
+        if (taskId >= 28) { listCanEnterMap.add(MapName.NUI_ONTAKE); listCanEnterMap.add(MapName.NUI_ANZEN); }
         if (taskId >= TaskName.NV_DIET_SEN_TRU_COC) {
             listCanEnterMap.add(MapName.DOI_FUMIMEN);
             listCanEnterMap.add(MapName.VACH_ICHIDAI);
@@ -657,6 +686,9 @@ public class Char {
     }
 
     public void updateEverySecond() {
+        expireHeroBuffs();
+        heroTick();
+        if (user != null && zone != null && MapleJourney.player(this)) journey.remind(this);
         if (mob != null) {
             mob.update();
         }
@@ -723,6 +755,7 @@ public class Char {
         }
         int hp = 0;
         int mp = 0;
+        int heroHeal = 0;
         updateItemQuantity();
         if (em != null) {
             em.update();
@@ -753,7 +786,11 @@ public class Char {
                                     break;
                                 case 4:
                                 case 17:
-                                    hp += eff.param;
+                                    if (eff.template.id == 8 && com.tea.skill.HeroSkills.isHero(eff.param2)) {
+                                        heroHeal += eff.param;
+                                    } else {
+                                        hp += eff.param;
+                                    }
                                     break;
                                 default:
                                     break;
@@ -786,6 +823,8 @@ public class Char {
                 hp /= 2;
                 mp /= 2;
             }
+            // A missing warmth effect by itself is not an active cold event.
+            if (heroHeal > 0) hp += isCool() ? heroHeal / 2 : heroHeal;
             if (hp != 0 || mp != 0) {
                 int preHP = this.hp;
                 int preMP = this.mp;
@@ -1194,13 +1233,19 @@ public class Char {
                 if (rand < percentage) {
                     List<Mob> mobs = getMonsterByDistance(200);
                     for (Mob mob : mobs) {
-                        int dameHit = mob.hp * 30 / 100;
-                        mob.addHp(-dameHit);
-                        if (mob.hp <= 0) {
-                            mob.die();
+                        // Avoid blocking another combatant while processing the defeat effect.
+                        if (!mob.lock.tryLock()) continue;
+                        try {
+                            if (mob.isDead || mob.zone != zone || mob.hp <= 0) continue;
+                            int before = mob.hp;
+                            int dameHit = (int) (before * 30L / 100);
+                            mob.addHp(-dameHit);
+                            mob.recordBossHit(getOriginChar(), before);
+                            zone.getService().attackMonster(dameHit, false, mob);
+                            zone.getService().addEffect(mob, 65, 5, 5, 0);
+                        } finally {
+                            mob.lock.unlock();
                         }
-                        zone.getService().attackMonster(dameHit, false, mob);
-                        zone.getService().addEffect(mob, 65, 5, 5, 0);
                     }
                 }
                 if (this.options[155] > 0) {
@@ -1288,7 +1333,7 @@ public class Char {
             }
             int templateId = ms.reader().readUnsignedShort();
             int point = ms.reader().readUnsignedByte();
-            if (point > this.skillPoint || point < 0) {
+            if (point > this.skillPoint || point == 0) {
                 return;
             }
             int size = vSkill.size();
@@ -1306,7 +1351,7 @@ public class Char {
                     }
                     Skill skill = GameData.getInstance().getSkill(this.classId, templateId,
                             vSkill.get(i).point + point);
-                    if (skill.level > this.level) {
+                    if (skill == null || skill.level > this.level) {
                         serverDialog("Trình độ không đủ yêu cầu.");
                         return;
                     }
@@ -1319,6 +1364,24 @@ public class Char {
                         } else {
                             serverDialog("Hãy triệu hồi phân thân.");
                             return;
+                        }
+                    }
+                    // A learned rank is a new Skill object. Keep the cast clock and the selected command together.
+                    if (com.tea.skill.HeroSkills.isHero(templateId)) {
+                        skill.lastTimeUseThisSkill = check.lastTimeUseThisSkill;
+                        if (selectedSkill != null && selectedSkill.template.id == templateId) {
+                            selectedSkill = skill;
+                        }
+                        Object[] active = heroBuffs.get(templateId);
+                        if (active != null && active[0] == check && (long) active[1] > System.currentTimeMillis()) {
+                            // Keep the original deadline. Do not replace another caster's party effect.
+                            heroBuffs.replace(templateId, active, new Object[]{skill, active[1]});
+                        }
+                        Effect healing = em.findByID(8);
+                        if (healing != null && healing.param2 == templateId && !healing.isExpired()) {
+                            for (SkillOption option : skill.options) {
+                                if (option.optionTemplate.id == 27) healing.param = option.param;
+                            }
                         }
                     }
                     vSkill.set(i, skill);
@@ -1341,32 +1404,31 @@ public class Char {
                         }
                     }
                     for (int j = 0; j < this.onOSkill.length; j++) {
-                        if (onOSkill[j] == templateId) {
-                            onOSkill[j] = (byte) skill.template.id;
+                        if (onOSkill[j] == com.tea.skill.HeroSkills.shortcutCode(templateId)) {
+                            onOSkill[j] = com.tea.skill.HeroSkills.shortcutCode(skill.template.id);
                         }
                     }
                     for (int j = 0; j < this.onKSkill.length; j++) {
-                        if (onKSkill[j] == templateId) {
-                            onKSkill[j] = (byte) skill.template.id;
+                        if (onKSkill[j] == com.tea.skill.HeroSkills.shortcutCode(templateId)) {
+                            onKSkill[j] = com.tea.skill.HeroSkills.shortcutCode(skill.template.id);
                         }
                     }
                     if (onCSkill != null) {
                         for (int j = 0; j < this.onCSkill.length; j++) {
-                            if (onCSkill[j] == templateId) {
-                                onCSkill[j] = (byte) skill.template.id;
+                            if (onCSkill[j] == com.tea.skill.HeroSkills.shortcutCode(templateId)) {
+                                onCSkill[j] = com.tea.skill.HeroSkills.shortcutCode(skill.template.id);
                             }
                         }
                     }
                     this.skillPoint -= point;
                     setAbility();
-                    // this.hp = this.maxHP;
-                    // this.mp = this.maxMP;
-                    getService().updateHp();
-                    getService().updateMp();
                     if (taskId == TaskName.NV_GIA_TANG_SUC_MANH && taskMain != null && taskMain.index == 1) {
                         taskNext();
                     }
+                    // The skill-list packet also resets displayed resources in older clients.
                     getService().loadSkill();
+                    getService().updateHp();
+                    getService().updateMp();
                     byte type = 0;
                     if (!isHuman) {
                         type = 1;
@@ -1712,7 +1774,7 @@ public class Char {
                 equip.randomOption();
             }
         } else {
-            if (item.template.isTypeWeapon()) {
+            if (item.template.isTypeWeapon() && !item.template.isStarterArm()) {
                 if (((this.classId == 0 || this.classId == 1) && !item.template.isKiem())
                         || ((this.classId == 2) && !item.template.isTieu())
                         || ((this.classId == 3) && !item.template.isKunai())
@@ -1761,6 +1823,7 @@ public class Char {
             Equip equip = Converter.getInstance().toEquip(item);
             equip.isLock = true;
             equipment[index] = equip;
+            if(index==1 && equip!=null)MapleQuest.equipped(this);
             if (equip != null && equip.id == ItemName.PET_UNG_LONG && equip.options.size() == 2) { // random chỉ số
                 equip.randomOption();
             }
@@ -2457,6 +2520,7 @@ public class Char {
                             this.y, false, template.isBoss(), zone);
                     monster.addCharId(this.id);
                     this.mob = monster;
+                    if (Boolean.getBoolean("nso.worldV2")) zone.placeMonster(monster);
                     getService().addMonster(monster);
                     removeItem(item.index, 1, true);
                     getService().endWait();
@@ -3623,7 +3687,13 @@ public class Char {
                     serverMessage("Hang động hiện tại vẫn chưa kết thúc.");
                     return;
                 }
+                if (parkReward() > 0) {
+                    serverMessage("Hãy nhận rương tại Kanata trước khi dùng vé mới.");
+                    return;
+                }
                 removeWorld(World.DUNGEON);
+                savedParkLevel = -1;
+                savedParkTeam = savedParkTime = 0;
                 this.countPB = 1;
                 this.pointPB = 0;
                 this.receivedRewardPB = false;
@@ -4394,6 +4464,7 @@ public class Char {
                         return;
                     }
                     this.classId = 0;
+                    this.heroClass = 0;
                     int[] newItemIds = {222, 223, 224, 225, 226, 227, 228};
                     for (int newItemId : newItemIds) {
                         Item newItem99 = ItemFactory.getInstance().newItem9X(newItemId);
@@ -4531,10 +4602,11 @@ public class Char {
                 return;
             }
             byte indexUI = ms.reader().readByte();
-            if (indexUI >= 0 && indexUI <= numberCellBag) {
+            if (indexUI >= 0 && indexUI < numberCellBag) {
                 Item item = bag[indexUI];
                 if (item != null && item.has()) {
-                    if (this.level < item.template.level) {
+                    if (MapleQuest.consumeQuestItem(this,item)) return;
+                    if (this.level < item.template.level && !CharacterCreation.isStarter(heroClass, item)) {
                         return;
                     }
                     if (item.isExpired()) {
@@ -4633,81 +4705,8 @@ public class Char {
                             }
                         }
                         isCatchItem = false;
-                    } else if (item.template.type == ItemTemplate.TYPE_HP) {
-                        if (this.hieuChien >= 10) {
-                            serverDialog("Điểm hiếu chiến quá cao.");
-                            return;
-                        }
-                        if (this.hp >= this.maxHP) {
-                            serverMessage("HP đã đầy.");
-                            return;
-                        }
-
-                        int time = 3000;
-                        short param = 0;
-                        if (item.id == 13) {
-                            param = 25;
-                        } else if (item.id == 14) {
-                            param = 90;
-                        } else if (item.id == 15) {
-                            param = 230;
-                        } else if (item.id == 16) {
-                            param = 400;
-                        } else if (item.id == 17) {
-                            param = 650;
-                        } else if (item.id == 565) {
-                            param = 1500;
-                        }
-                        byte template = 21;
-                        Effect effect = new Effect(template, time, param);
-                        em.setEffect(effect);
-                        removeItem(item.index, 1, true);
-                        if (this.zone.tilemap.isFujukaSanctuary()) {
-                            ((FujukaSanctuary) this.zone).copyRecoveryEffect(this, effect);
-                        }
-                        return;
-                    } else if (item.template.type == ItemTemplate.TYPE_MP) {
-                        if (this.hieuChien >= 10) {
-                            serverDialog("Điểm hiếu chiến quá cao.");
-                            return;
-                        }
-                        if (this.mp >= this.maxMP) {
-                            serverMessage("MP đã đầy.");
-                        }
-
-                        int mp = 0;
-                        switch (item.id) {
-
-                            case 18:
-                                mp = 150;
-                                break;
-
-                            case 19:
-                                mp = 500;
-                                break;
-
-                            case 20:
-                                mp = 1000;
-                                break;
-
-                            case 21:
-                                mp = 2000;
-                                break;
-
-                            case 22:
-                                mp = 3500;
-                                break;
-
-                            case 566:
-                                mp = 5000;
-                                break;
-                        }
-                        this.mp += mp;
-                        if (this.mp > this.maxMP) {
-                            this.mp = this.maxMP;
-                        }
-                        getService().updateMp();
-                        removeItem(item.index, 1, true);
+                    } else if (item.template.isTypeStack()) {
+                        MapleItems.drink(this, item);
                         return;
                     } else if (item.template.type == ItemTemplate.TYPE_EAT) {
                         if (this.hieuChien >= 10) {
@@ -5714,7 +5713,18 @@ public class Char {
         }
     }
 
+    // Presentation only. The zone still validates all coordinates before publishing movement.
+    public transient boolean ropePose;
+    public transient boolean requestedRopePose;
+    public transient boolean facingLeft;
+    public transient boolean requestedLeft;
+
+    public byte movementPose() {
+        return (byte) (0x50 | (ropePose && !isDead ? 2 : 0) | (facingLeft ? 1 : 0));
+    }
+
     public void setXY(short... xy) {
+        ropePose = false;
         this.x = xy[0];
         this.y = xy[1];
     }
@@ -5728,7 +5738,16 @@ public class Char {
             short x = ms.reader().readShort();
             short y = ms.reader().readShort();
             if (zone != null) {
-                zone.move(this, x, y);
+                int pose = ms.reader().available() == 1 ? ms.reader().readUnsignedByte() : 0;
+                boolean hasPose = (pose & 0xfc) == 0x50 && Boolean.getBoolean("nso.worldV2");
+                requestedRopePose = hasPose && (pose & 2) != 0 && !isDead && hp > 0;
+                requestedLeft = hasPose ? (pose & 1) != 0 : (x == this.x ? facingLeft : x < this.x);
+                try {
+                    zone.move(this, x, y);
+                } finally {
+                    requestedRopePose = false;
+                    requestedLeft = facingLeft;
+                }
             }
         } catch (Exception ex) {
             Log.error("err: " + ex.getMessage(), ex);
@@ -5869,7 +5888,7 @@ public class Char {
             byte index = ms.reader().readByte();
 
             if (selectCard != null) {
-                if (index < 0 || index > 9) {
+                if (index < 0 || index >= 9) {
                     return;
                 }
                 if (selectCard.select(this, index)) {
@@ -6107,6 +6126,7 @@ public class Char {
     }
 
     private boolean canHitSpecialMob(Mob mob) {
+        if (MapleQuest.monster(mob.template.id)) return MapleQuest.canHunt(getOriginChar(),mob);
         if (mob.template.id == MobName.BOSS_TUAN_LOC || mob.template.id == MobName.QUAI_VAT) {
             if (mob.chars.isEmpty() || mob.chars.get(0) != this.id) {
                 return false;
@@ -6141,6 +6161,11 @@ public class Char {
     }
 
     private void finishMonsterHit(Mob mob, int preHP, int dameHit, boolean isFatal) {
+        finishMonsterHit(mob, preHP, dameHit, isFatal, 0, false);
+    }
+
+    private void finishMonsterHit(Mob mob, int preHP, int dameHit, boolean isFatal, int periodicSkill, boolean first) {
+        mob.recordBossHit(getOriginChar(), preHP);
         int nextHP = mob.hp;
         int hp = Math.abs(nextHP - preHP);
 
@@ -6167,7 +6192,11 @@ public class Char {
                     (short) 1);
         }
 
-        zone.getService().attackMonster(dameHit, isFatal, mob);
+        if (periodicSkill > 0) {
+            zone.getService().attackMonster(dameHit, isFatal, mob, id, periodicSkill, first);
+        } else {
+            zone.getService().attackMonster(dameHit, isFatal, mob);
+        }
 
         if (zone.tilemap.isDungeoClan()) {
             Territory.checkEveryAttack(this);
@@ -6263,11 +6292,12 @@ public class Char {
             if (this.isDead) {
                 return;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            if (selectedSkill != null && !selectedSkill.isCooldown()) {
-                selectedSkill.lastTimeUseThisSkill = currentTimeMillis;
-            } else {
+            if (selectedSkill == null || selectedSkill.isCooldown()) {
                 return;
+            }
+            // For hero skills the validated attack handler starts the cooldown after target and MP checks.
+            if (!com.tea.skill.HeroSkills.isHero(selectedSkill.template.id)) {
+                selectedSkill.lastTimeUseThisSkill = System.currentTimeMillis();
             }
             if ((this.faction == 0 && mapId == 99) || (this.faction == 1 && mapId == 103)) {
                 return;
@@ -6276,9 +6306,6 @@ public class Char {
                 return;
             }
             if (this.equipment[1] == null) {
-                return;
-            }
-            if (selectedSkill == null) {
                 return;
             }
             if (clone != null && !clone.isDead && clone.isNhanBan) {
@@ -6293,7 +6320,8 @@ public class Char {
             }
             //System.out.println("TRUOC KHI FIX " + selectedSkill.template.id);
             ArrayList<Mob> mobs = new ArrayList<>();
-            int dx = selectedSkill.dx;
+            // Equipment determines the reach of basic PvE attacks only. Never mutate the shared skill.
+            int dx = equipment[1].template.monsterRangeX(selectedSkill.template.id, selectedSkill.dx);
             int dy = selectedSkill.dy;
             int left = this.x - dx;
             int right = this.x + dx;
@@ -6365,7 +6393,7 @@ public class Char {
                     mobss.add(mob2);
                     zone.getService().attackMonster(-1, false, mob2);
                 }
-                zone.getService().setSkillPaint_1(mobss, this, (byte) selectedSkill.template.id);
+                zone.getService().setSkillPaint_1(mobss, this, selectedSkill.template.id);
             }
             if (mobs.isEmpty()) {
                 return;
@@ -6391,6 +6419,15 @@ public class Char {
                 skill.lastTimeUseThisSkill = now;
                 addMp(-skill.manaUse);
                 getService().updateMp();
+                if (com.tea.skill.HeroSkills.isHero(skill.template.id)) {
+                    heroFill(skill.template.id);
+                    if (com.tea.skill.HeroSkills.toggle(skill.template.id) != null) {
+                        heroToggle(skill);
+                    } else {
+                        heroBuff(skill);
+                    }
+                    return;
+                }
                 if (skill.template.id == 67 || skill.template.id == 68 || skill.template.id == 69
                         || skill.template.id == 70 || skill.template.id == 71 || skill.template.id == 72) {
 
@@ -6570,7 +6607,7 @@ public class Char {
                                 chars.add(_char);
                                 addMp(-my.manaUse);
                                 getService().updateMp();
-                                zone.getService().setSkillPaint_2(chars, this, (byte) selectedSkill.template.id);
+                                zone.getService().setSkillPaint_2(chars, this, selectedSkill.template.id);
                                 int d = NinjaUtils.getDistance(my.dx, my.dy, 0, 0);
                                 int distance = NinjaUtils.getDistance(this.x, this.y, _char.x, _char.y);
                                 if (distance > d) {
@@ -6600,6 +6637,804 @@ public class Char {
         } catch (Exception e) {
             Log.error("err: " + e.getMessage(), e);
         }
+    }
+
+    /** The selected class owns its skill catalogue independently of legacy weapon type. */
+    public int skillClass() {
+        return HeroClass.valid(heroClass) ? HeroClass.jobId(heroClass) : classId;
+    }
+
+    private void restoreClass(int hero, int jobId, int equipmentKey) {
+        heroClass = HeroClass.resolve(hero, jobId, equipmentKey);
+        classId = (byte) (HeroClass.valid(heroClass) ? HeroClass.baseClass(heroClass) : 0);
+        school = HeroClass.valid(heroClass) ? HeroClass.name(heroClass) : GameData.getInstance().findClass(classId).getName();
+    }
+
+    /**
+     * Removes learned skills that belong to another skill class (base ninja skills of a hệ phái character, or
+     * another hệ phái's), refunding their points and clearing the shortcuts.
+     */
+    private void dropForeignSkills() {
+        if (vSkill == null) {
+            return;
+        }
+        int sc = skillClass();
+        boolean removed = false;
+        for (int i = vSkill.size() - 1; i >= 0; i--) {
+            Skill my = vSkill.get(i);
+            if (my == null || my.template == null || my.template.id == 0) {
+                continue;
+            }
+            int owner = com.tea.skill.HeroSkills.isHero(my.template.id) ? 6 + com.tea.skill.HeroSkills.heroOf(my.template.id) : this.classId;
+            if (owner != sc) {
+                vSkill.remove(i);
+                vSkillFight.remove(my);
+                vSupportSkill.remove(my);
+                if (selectedSkill == my) {
+                    selectedSkill = null;
+                }
+                removed = true;
+            }
+        }
+        if (removed) {
+            this.skillPoint = (short) (HeroClass.skillBudget(this.level) + this.limitKyNangSo + this.limitPhongLoi + 150 * this.chuyensinh);
+            this.onCSkill = new byte[]{};
+            this.onKSkill = new byte[]{-1, -1, -1};
+            this.onOSkill = new byte[]{-1, -1, -1, -1, -1};
+            this.heroBuffs.clear();
+            this.heroSummons.clear();
+            this.heroCombo = 0;
+            this.heroGauge = 0;
+            this.heroStacks.clear();
+        }
+    }
+
+    // ===== Hệ phái buffs: timed options added to the support skill options while active =====
+    public final java.util.concurrent.ConcurrentHashMap<Integer, Object[]> heroBuffs = new java.util.concurrent.ConcurrentHashMap<>();
+
+    private void heroBuff(Skill skill) {
+        int[] b = com.tea.skill.HeroSkills.buff(skill.template.id);
+        int dur = b != null ? b[0] : 60;
+        boolean party = b != null && b[1] == 1, heal = b != null && b[2] == 1;
+        java.util.List<Char> targets = new java.util.ArrayList<>();
+        targets.add(this);
+        if (party && this.group != null) {
+            int d = NinjaUtils.getDistance(skill.dx, skill.dy, 0, 0);
+            for (Char c : this.group.getCharsInZone(mapId, zone.id)) {
+                if (c != null && c != this && NinjaUtils.getDistance(this.x, this.y, c.x, c.y) <= d) {
+                    targets.add(c);
+                }
+            }
+        }
+        long until = System.currentTimeMillis() + dur * 1000L;
+        int selfHeal = 0, allyHeal = 0;
+        boolean timed = !heal || com.tea.skill.HeroSkills.guard(skill.template.id) != null;
+        for (SkillOption option : skill.options) {
+            switch (option.optionTemplate.id) {
+                case 27: selfHeal = option.param; break;
+                case 43: allyHeal = option.param; break;
+                default: timed = true;
+            }
+        }
+        for (Char c : targets) {
+            if (heal) {
+                int amount = c == this ? selfHeal : allyHeal;
+                if (amount > 0) {
+                    Effect tick = new Effect(8, 5000, amount);
+                    tick.param2 = skill.template.id;
+                    c.em.setEffect(tick);
+                }
+            }
+            if (timed && (!heal || c == this)) {
+                c.heroBuffs.put(skill.template.id, new Object[]{skill, until});
+                c.setAbility();
+                c.getService().loadSkill();
+                c.getService().updateHp();
+                c.getService().updateMp();
+                if (!heal) c.serverMessage(skill.template.name.trim() + ": hiệu lực " + dur + " giây");
+            }
+        }
+    }
+
+    // ===== Hệ phái mechanics: summons, toggles (transforms) and combo. Data in com.tea.skill.HeroSkills. =====
+    /** Active summons: {template id, until ms, next attack ms}. */
+    public final java.util.List<long[]> heroSummons = new java.util.concurrent.CopyOnWriteArrayList<>();
+    public int heroCombo;
+    private long heroComboAt;
+
+    /** Best learned combo passive: {max, charge %, damage per stack in 1/100 %, idle reset s, stacks per hit} or null. */
+    private int[] heroComboParams() {
+        int[] best = null;
+        for (int i = 0; i < vSkill.size(); i++) {
+            Skill sk = vSkill.get(i);
+            if (sk == null || sk.template == null) {
+                continue;
+            }
+            int[] c = com.tea.skill.HeroSkills.combo(sk.template.id);
+            if (c != null && (best == null || c[0] > best[0] || (c[0] == best[0] && c[2] > best[2]))) {
+                best = c;
+            }
+        }
+        return best;
+    }
+
+    /** Damage bonus % from active toggles and the combo count. */
+    private int heroPassivePct() {
+        int pct = heroGaugePct();
+        for (Integer tid : heroBuffs.keySet()) {
+            int[] t = com.tea.skill.HeroSkills.toggle(tid);
+            if (t != null) {
+                pct += t[0];
+            }
+        }
+        if (heroCombo > 0) {
+            int[] c = heroComboParams();
+            if (c != null) {
+                pct += (int) ((long) Math.min(heroCombo, c[0]) * c[2] / 100);
+            }
+        }
+        return pct;
+    }
+
+    /** Called once per attack: spawns summons, applies combo fills and finishers; returns the damage bonus %. */
+    private int heroAttackStart(Skill skill) {
+        if (skill == null || skill.template == null || !com.tea.skill.HeroSkills.isHero(skill.template.id)) {
+            return 0;
+        }
+        int tid = skill.template.id;
+        heroFill(tid);
+        int pct = heroPassivePct() + heroSpend(tid);
+        int[] fin = com.tea.skill.HeroSkills.finisher(tid);
+        if (fin != null && heroCombo > 0) {
+            int used = Math.min(heroCombo, fin[0]);
+            heroCombo -= used;
+            pct += used / 5;
+            sendHeroCombo();
+        }
+        int[] sm = com.tea.skill.HeroSkills.summon(tid);
+        if (sm != null) {
+            long now = System.currentTimeMillis();
+            heroSummons.removeIf(a -> a[0] == tid);
+            long summons = heroSummons.stream().filter(a -> com.tea.skill.HeroSkills.summon((int) a[0]) != null).count();
+            for (long[] a : heroSummons) {
+                if (summons < 3) {
+                    break;
+                }
+                if (com.tea.skill.HeroSkills.summon((int) a[0]) != null) {
+                    if (heroSummons.remove(a)) {
+                        sendHeroState(true, 2, (int) a[0], 0);
+                        summons--;
+                    }
+                }
+            }
+            heroSummons.add(new long[]{tid, now + sm[0] * 1000L, now + sm[1] * 1000L});
+            sendHeroState(true, 2, tid, sm[0]);
+        }
+        return pct;
+    }
+
+    private void heroFill(int tid) {
+        int[] f = com.tea.skill.HeroSkills.fill(tid);
+        if (f == null) {
+            return;
+        }
+        int[] c = heroComboParams();
+        if (c == null) {
+            return;
+        }
+        heroCombo = f[0] < 0 ? c[0] : Math.min(c[0], f[0]);
+        heroComboAt = System.currentTimeMillis();
+        sendHeroCombo();
+    }
+
+    private void heroChargeCombo() {
+        int[] c = heroComboParams();
+        if (c == null) {
+            return;
+        }
+        heroComboAt = System.currentTimeMillis();
+        if (heroCombo < c[0] && NinjaUtils.nextInt(100) < c[1]) {
+            heroCombo = Math.min(c[0], heroCombo + c[4]);
+            sendHeroCombo();
+        }
+    }
+
+    private void heroToggle(Skill skill) {
+        int tid = skill.template.id;
+        Object[] prior = heroBuffs.remove(tid);
+        boolean on = prior == null || prior.length > 2; // receiving another player's aura does not own the switch
+        int[] tg = com.tea.skill.HeroSkills.toggle(tid);
+        if (on && tg != null && tg.length > 1 && tg[1] > 0) {
+            for (Integer other : new ArrayList<>(heroBuffs.keySet())) {
+                int[] o = com.tea.skill.HeroSkills.toggle(other);
+                if (other != tid && o != null && o.length > 1 && o[1] == tg[1]) {
+                    heroBuffs.remove(other);
+                    sendHeroState(true, 3, other, 0);
+                }
+            }
+        }
+        if (on) {
+            heroBuffs.put(tid, new Object[]{skill, Long.MAX_VALUE / 2});
+        }
+        setAbility();
+        getService().loadSkill();
+        getService().updateHp();
+        getService().updateMp();
+        serverMessage(skill.template.name.trim() + (on ? ": biến hình (dùng lại để tắt)" : ": đã tắt"));
+        sendHeroState(true, 3, tid, on ? 1 : 0);
+        int[] meta = com.tea.skill.HeroSkills.buff(tid);
+        if (meta != null && meta[1] == 1 && group != null) {
+            if (on) {
+                expireHeroBuffs();
+            } else {
+                for (Char ally : group.getChars()) {
+                    if (ally == null || ally == this || ally.isCleaned || ally.zone == null) continue;
+                    Object[] shared = ally.heroBuffs.get(tid);
+                    if (shared != null && shared.length > 2 && shared[2] == this && ally.heroBuffs.remove(tid, shared)) {
+                        ally.setAbility();
+                        ally.getService().loadSkill();
+                        ally.getService().updateHp();
+                        ally.getService().updateMp();
+                    }
+                }
+            }
+        }
+    }
+
+    /** Every second: summons attack, idle combo resets. */
+    private void heroTick() {
+        long now = System.currentTimeMillis();
+        try {
+            heroMechTick(now);
+        } catch (Exception e) {
+            Log.error("hero mech err: " + e.getMessage(), e);
+        }
+        if (heroCombo > 0) {
+            int[] c = heroComboParams();
+            if (c == null || (c[3] > 0 && now - heroComboAt > c[3] * 1000L)) {
+                heroCombo = 0;
+                sendHeroCombo();
+            }
+        }
+        if (heroSummons.isEmpty()) {
+            return;
+        }
+        if (zone == null || isDead) {
+            heroSummons.clear();
+            return;
+        }
+        for (long[] a : heroSummons) {
+            if (now >= a[1]) {
+                heroSummons.remove(a);
+                continue;
+            }
+            if (now < a[2]) {
+                continue;
+            }
+            int tid = (int) a[0];
+            int[] sm = com.tea.skill.HeroSkills.summon(tid);
+            if (sm == null) {
+                int[] cp = com.tea.skill.HeroSkills.companion(tid);
+                sm = cp == null ? null : new int[]{60, cp[0], cp[1], cp[2]};
+            }
+            if (sm == null) {
+                heroSummons.remove(a);
+                continue;
+            }
+            a[2] = now + sm[1] * 1000L;
+            try {
+                heroSummonAttack(tid, sm[2], sm[3], true);
+            } catch (Exception e) {
+                Log.error("hero summon err: " + e.getMessage(), e);
+            }
+        }
+    }
+
+    private void heroSummonAttack(int tid, int targets, int pct, boolean periodic) {
+        if (isDontAttack()) {
+            return;
+        }
+        List<Mob> near = zone.searchMonster(this.x, this.y, 260);
+        near.removeIf(m -> m.isDead || !isMeCanAttackNpc(m));
+        near.sort((p, q) -> Integer.compare(Math.abs(p.x - this.x) + Math.abs(p.y - this.y), Math.abs(q.x - this.x) + Math.abs(q.y - this.y)));
+        if (near.size() > targets) {
+            near = new ArrayList<>(near.subList(0, targets));
+        }
+        if (near.isEmpty()) {
+            return;
+        }
+        int bonus = heroPassivePct();
+        List<Mob> hit = new ArrayList<>();
+        for (Mob mob : near) {
+            mob.lock.lock();
+            try {
+                if (heroHitMob(mob, pct, bonus, periodic ? tid : 0, hit.isEmpty())) {
+                    hit.add(mob);
+                }
+            } finally {
+                mob.lock.unlock();
+            }
+        }
+        sendHeroHits(tid, hit, periodic);
+    }
+
+    /** One hệ phái bonus hit (summon, companion, proc, DoT) on a mob; the caller holds the mob lock. */
+    private boolean heroHitMob(Mob mob, int pct, int bonus, int periodicSkill, boolean first) {
+        if (mob.isDead || !canHitSpecialMob(mob)) {
+            return false;
+        }
+        int base = NinjaUtils.nextInt(this.damage2, this.damage);
+        int dmg = (int) ((long) base * pct / 100);
+        dmg += dmg * (bonus + heroStackTaken(mob)) / 100;
+        if (mob.template.id == MobName.NGUOI_TUYET) {
+            dmg = 1;
+        }
+        if (dmg <= 0) {
+            return false;
+        }
+        int preHP = mob.hp;
+        if (mob.template.id == MobName.BU_NHIN) {
+            mob.addHp(-(mob.maxHP / 5));
+        } else {
+            mob.addHp(-dmg);
+        }
+        if (mob.hp < 0) {
+            mob.hp = 0;
+        }
+        finishMonsterHit(mob, preHP, dmg, false, periodicSkill, first);
+        return true;
+    }
+
+    private void sendHeroHits(int tid, List<Mob> hit, boolean periodic) {
+        if (!hit.isEmpty()) {
+            try {
+                java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                java.io.DataOutputStream d = new java.io.DataOutputStream(bo);
+                d.writeByte(4);
+                d.writeInt(this.id);
+                d.writeShort(tid);
+                d.writeByte(hit.size());
+                for (Mob m : hit) {
+                    d.writeByte(m.id);
+                }
+                // The preceding HP messages already carry these specific impacts.
+                // Older clients still consume the unchanged list of targets.
+                if (periodic) d.writeByte(0x71);
+                sendHeroPayload(true, bo.toByteArray());
+            } catch (Exception e) {
+                Log.error("hero summon msg err: " + e.getMessage(), e);
+            }
+        }
+    }
+
+    // ===== Moonlight-style blocks: class gauge, mob debuff stacks, bonus hits, guards, companions =====
+    public int heroGauge;
+    private long heroGaugeAt, heroBurstUntil;
+    /** Debuffed mobs: {stacks, until ms, stack template id}. */
+    private final java.util.Map<Mob, long[]> heroStacks = new java.util.concurrent.ConcurrentHashMap<>();
+    /** Guard template id → ready at ms. */
+    private final java.util.Map<Integer, Long> heroGuardReady = new java.util.concurrent.ConcurrentHashMap<>();
+
+    /** Learned hệ phái skill with data in the given table that ranks highest by {@code rank}: {template id, params...}. */
+    private int[] heroLearned(java.util.function.IntFunction<int[]> table, java.util.function.ToIntFunction<int[]> rank) {
+        int[] best = null;
+        int bestRank = Integer.MIN_VALUE;
+        // Arena and dungeon bots can use an attack strategy without a learned skill list.
+        Vector<Skill> learned = vSkill;
+        if (learned == null) return null;
+        for (int i = 0; i < learned.size(); i++) {
+            Skill sk = learned.get(i);
+            if (sk == null || sk.template == null || !com.tea.skill.HeroSkills.isHero(sk.template.id)) {
+                continue;
+            }
+            int[] v = table.apply(sk.template.id);
+            if (v != null && rank.applyAsInt(v) > bestRank) {
+                bestRank = rank.applyAsInt(v);
+                best = new int[v.length + 1];
+                best[0] = sk.template.id;
+                System.arraycopy(v, 0, best, 1, v.length);
+            }
+        }
+        return best;
+    }
+
+    /** Gauge: {tid, max, gain, decay, full %, burst s, burst %} or null. */
+    private int[] heroGaugeParams() {
+        return heroLearned(com.tea.skill.HeroSkills::gauge, v -> v[0]);
+    }
+
+    private int heroGaugePct() {
+        int[] g = heroGaugeParams();
+        if (g == null) {
+            return 0;
+        }
+        int pct = g[4] > 0 ? g[4] * Math.min(heroGauge, g[1]) / Math.max(1, g[1]) : 0;
+        if (heroBurstUntil > System.currentTimeMillis()) {
+            pct += g[6];
+        }
+        return pct;
+    }
+
+    /** At attack start: a gauge spender consumes its cost for its bonus. */
+    private int heroSpend(int tid) {
+        int[] sp = com.tea.skill.HeroSkills.spend(tid);
+        if (sp == null || heroGaugeParams() == null || heroGauge < sp[0]) {
+            return 0;
+        }
+        heroGauge -= sp[0];
+        heroGaugeAt = System.currentTimeMillis();
+        sendHeroGauge();
+        return sp[1];
+    }
+
+    private void heroGainGauge() {
+        int[] g = heroGaugeParams();
+        if (g == null) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        heroGaugeAt = now;
+        if (heroBurstUntil > now) {
+            return;
+        }
+        heroGauge = Math.min(g[1], heroGauge + g[2]);
+        if (g[5] > 0 && heroGauge >= g[1]) {
+            heroGauge = 0;
+            heroBurstUntil = now + g[5] * 1000L;
+            serverMessage("Bùng nổ: +" + g[6] + "% sát thương trong " + g[5] + " giây");
+        }
+        sendHeroGauge();
+    }
+
+    /** kind 5 gauge {gauge tid, value, max, burst seconds left}; own client only. */
+    private void sendHeroGauge() {
+        int[] g = heroGaugeParams();
+        try {
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.DataOutputStream d = new java.io.DataOutputStream(bo);
+            d.writeByte(5);
+            d.writeShort(g == null ? 0 : g[0]);
+            d.writeShort(heroGauge);
+            d.writeShort(g == null ? 0 : g[1]);
+            d.writeShort((int) Math.max(0, (heroBurstUntil - System.currentTimeMillis() + 999) / 1000));
+            sendHeroPayload(false, bo.toByteArray());
+        } catch (Exception e) {
+            Log.error("hero gauge msg err: " + e.getMessage(), e);
+        }
+    }
+
+    /** Extra damage % this character deals to a debuffed mob. */
+    private int heroStackTaken(Mob mob) {
+        long[] st = heroStacks.get(mob);
+        if (st == null || st[1] < System.currentTimeMillis()) {
+            return 0;
+        }
+        int[] v = com.tea.skill.HeroSkills.stack((int) st[2]);
+        return v == null ? 0 : (int) st[0] * v[2];
+    }
+
+    /** After a landed hit on a mob: maybe add a debuff stack; freezes the mob at max stacks when the skill says so. */
+    private void heroStackOnHit(Mob mob) {
+        int[] v = heroLearned(com.tea.skill.HeroSkills::stack, x -> x[2] + x[3]);
+        if (v == null || mob.isDead || NinjaUtils.nextInt(100) >= v[2]) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        long[] st = heroStacks.get(mob);
+        if (st == null || st[1] < now) {
+            st = new long[]{0, 0, v[0], now + 1000};
+            heroStacks.put(mob, st);
+        }
+        st[2] = v[0];
+        st[1] = now + v[5] * 1000L;
+        if (st[0] < v[1]) {
+            st[0]++;
+            if (st[0] >= v[1] && v[6] > 0) {
+                Effect eff = new Effect(6, v[6] * 1000, 0);
+                mob.effects.put(eff.template.type, eff);
+                zone.setIce(mob, true);
+                st[0] = 0;
+            }
+        }
+        sendHeroStack(mob, st);
+    }
+
+    /** kind 6 debuff {mob id, stacks, seconds left, stack tid}; own client only. */
+    private void sendHeroStack(Mob mob, long[] st) {
+        try {
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.DataOutputStream d = new java.io.DataOutputStream(bo);
+            d.writeByte(6);
+            d.writeByte(mob.id);
+            d.writeByte((int) st[0]);
+            d.writeShort((int) Math.max(0, (st[1] - System.currentTimeMillis()) / 1000));
+            d.writeShort((int) st[2]);
+            sendHeroPayload(false, bo.toByteArray());
+        } catch (Exception e) {
+            Log.error("hero stack msg err: " + e.getMessage(), e);
+        }
+    }
+
+    /** After a landed attack: the best learned bonus-hit passive may fire. */
+    private void heroProc() {
+        int[] v = heroLearned(com.tea.skill.HeroSkills::proc, x -> x[0] * x[1]);
+        if (v == null || zone == null || NinjaUtils.nextInt(100) >= v[1]) {
+            return;
+        }
+        heroSummonAttack(v[0], v[3], v[2], false);
+    }
+
+    /** A mob's hit on this character: a ready block guard cancels it. */
+    public boolean heroBlock() {
+        return heroGuard(1);
+    }
+
+    /** A lethal hit: a ready survive guard keeps the character alive. */
+    public boolean heroSurvive() {
+        return heroGuard(0);
+    }
+
+    private boolean heroGuard(int mode) {
+        if (vSkill == null || heroClass <= 0) {
+            return false;
+        }
+        long now = System.currentTimeMillis();
+        for (int i = 0; i < vSkill.size(); i++) {
+            Skill sk = vSkill.get(i);
+            if (sk == null || sk.template == null) {
+                continue;
+            }
+            int tid = sk.template.id;
+            int[] g = com.tea.skill.HeroSkills.guard(tid);
+            if (g == null || g[0] != mode || heroGuardReady.getOrDefault(tid, 0L) > now) {
+                continue;
+            }
+            // Divine Shield, Steel Resolve and the passive part of Final Pact are always learned.
+            if (sk.template.type == Skill.SKILL_CLICK_USE_BUFF && tid != 3525) {
+                Object[] active = heroBuffs.get(tid);
+                if (active == null || (long) active[1] <= now) continue;
+            }
+            heroGuardReady.put(tid, now + g[1] * 1000L);
+            if (mode == 0) {
+                this.hp = Math.max(1, (int) ((long) this.maxHP * g[2] / 100));
+                getService().updateHp();
+                if (zone != null) {
+                    zone.getService().refreshHP(this);
+                }
+                serverMessage(sk.template.name.trim() + ": thoát chết!");
+            }
+            sendHeroState(true, 7, tid, mode);
+            return true;
+        }
+        return false;
+    }
+
+    /** Every second: DoT on debuffed mobs, gauge decay, companions kept summoned. */
+    private void heroMechTick(long now) {
+        if (!heroStacks.isEmpty()) {
+            for (java.util.Map.Entry<Mob, long[]> e : heroStacks.entrySet()) {
+                Mob mob = e.getKey();
+                long[] st = e.getValue();
+                if (mob.isDead || st[1] < now || zone == null || mob.zone != zone) {
+                    heroStacks.remove(mob);
+                    continue;
+                }
+                int[] v = com.tea.skill.HeroSkills.stack((int) st[2]);
+                if (v == null || v[3] <= 0 || st[0] <= 0 || now < st[3]) {
+                    continue;
+                }
+                st[3] = now + 1000;
+                mob.lock.lock();
+                try {
+                    heroHitMob(mob, (int) (v[3] * st[0]), 0, (int) st[2], true);
+                } finally {
+                    mob.lock.unlock();
+                }
+            }
+        }
+        int[] g = heroGaugeParams();
+        if (g == null) {
+            if (heroGauge != 0) {
+                heroGauge = 0;
+            }
+        } else if (g[3] > 0 && heroGauge > 0 && now - heroGaugeAt > 3000) {
+            heroGauge = Math.max(0, heroGauge - g[3]);
+            sendHeroGauge();
+        }
+        if (heroBurstUntil != 0 && heroBurstUntil <= now) {
+            heroBurstUntil = 0;
+            sendHeroGauge();
+        }
+        int[] c = heroLearned(com.tea.skill.HeroSkills::companion, x -> x[2] * x[1]);
+        if (c != null && zone != null && !isDead) {
+            int tid = c[0];
+            boolean present = false;
+            for (long[] a : heroSummons) {
+                if (a[0] == tid) {
+                    present = true;
+                    break;
+                }
+            }
+            if (!present) {
+                heroSummons.add(0, new long[]{tid, now + 60000L, now + c[1] * 1000L});
+                sendHeroState(true, 2, tid, 60);
+            }
+        }
+    }
+
+    private void sendHeroCombo() {
+        int[] c = heroComboParams();
+        try {
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.DataOutputStream d = new java.io.DataOutputStream(bo);
+            d.writeByte(1);
+            d.writeShort(heroCombo);
+            d.writeShort(c == null ? 0 : c[0]);
+            sendHeroPayload(false, bo.toByteArray());
+        } catch (Exception e) {
+            Log.error("hero combo msg err: " + e.getMessage(), e);
+        }
+    }
+
+    /** kind 2 summon {charId, tid, duration s}; kind 3 toggle {charId, tid, on}. */
+    private void sendHeroState(boolean all, int kind, int tid, int value) {
+        try {
+            java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+            java.io.DataOutputStream d = new java.io.DataOutputStream(bo);
+            d.writeByte(kind);
+            d.writeInt(this.id);
+            d.writeShort(tid);
+            d.writeShort(value);
+            sendHeroPayload(all, bo.toByteArray());
+        } catch (Exception e) {
+            Log.error("hero state msg err: " + e.getMessage(), e);
+        }
+    }
+
+    /** Server command -47: hệ phái state for the client (combo, summons, toggles, summon hits). */
+    private void sendHeroPayload(boolean all, byte[] payload) throws java.io.IOException {
+        if (isBot() || (all && zone == null)) {
+            return;
+        }
+        Message ms = new Message((byte) -47);
+        ms.writer().write(payload);
+        ms.writer().flush();
+        if (all) {
+            zone.getService().sendMessage(ms);
+        } else if (getService() != null) {
+            getService().sendMessage(ms);
+        }
+        ms.cleanup();
+    }
+
+    private void expireHeroBuffs() {
+        if (heroBuffs.isEmpty()) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        boolean changed = heroBuffs.entrySet().removeIf(e -> (Long) e.getValue()[1] <= now);
+        for (java.util.Map.Entry<Integer, Object[]> entry : heroBuffs.entrySet()) {
+            int tid = entry.getKey();
+            Object[] data = entry.getValue();
+            Skill aura = (Skill) data[0];
+            if (data.length > 2) {
+                Char source = (Char) data[2];
+                Object[] own = source.heroBuffs.get(tid);
+                if (source.isDead || source.isCleaned || source.zone != zone || group == null || group != source.group
+                        || own == null || own.length > 2 || NinjaUtils.getDistance(x, y, source.x, source.y) > NinjaUtils.getDistance(aura.dx, aura.dy, 0, 0)) {
+                    changed |= heroBuffs.remove(tid, data);
+                }
+                continue;
+            }
+            int[] meta = com.tea.skill.HeroSkills.buff(tid);
+            if (meta == null || meta[1] != 1 || com.tea.skill.HeroSkills.toggle(tid) == null
+                    || group == null || zone == null || isDead || isCleaned) continue;
+            int range = NinjaUtils.getDistance(aura.dx, aura.dy, 0, 0);
+            for (Char ally : group.getChars()) {
+                if (ally == null || ally == this || ally.isDead || ally.isCleaned || ally.zone != zone || ally.group != group
+                        || NinjaUtils.getDistance(x, y, ally.x, ally.y) > range) continue;
+                // A single slot per template prevents multiple casters from stacking an aura.
+                Object[] shared = new Object[]{aura, now + 3000L, this};
+                Object[] previous = ally.heroBuffs.putIfAbsent(tid, shared);
+                if (previous == null) {
+                    ally.setAbility();
+                    ally.getService().loadSkill();
+                    ally.getService().updateHp();
+                    ally.getService().updateMp();
+                } else if (previous.length > 2 && previous[2] == this) {
+                    if (ally.heroBuffs.replace(tid, previous, shared) && previous[0] != aura) {
+                        ally.setAbility();
+                        ally.getService().loadSkill();
+                        ally.getService().updateHp();
+                        ally.getService().updateMp();
+                    }
+                }
+            }
+        }
+        if (changed) {
+            setAbility();
+            getService().loadSkill();
+            getService().updateHp();
+            getService().updateMp();
+        }
+    }
+
+    public int unlockSkillsByLevel(boolean notify) {
+        if (this.isNhanBan || this.classId <= 0) {
+            return 0;
+        }
+        dropForeignSkills();
+        com.tea.model.Clazz clazz;
+        try {
+            clazz = GameData.getInstance().findClass((byte) skillClass());
+        } catch (Exception e) {
+            return 0;
+        }
+        if (clazz == null) {
+            return 0;
+        }
+        int added = 0;
+        StringBuilder names = new StringBuilder();
+        for (com.tea.skill.SkillTemplate tem : clazz.getSkillTemplates()) {
+            if (tem == null || tem.id == 0) {
+                continue;
+            }
+            if (tem.id >= 67 && tem.id <= 72 && !isHuman) {
+                continue; // Kage Bunshin: main body only, same rule as book 547.
+            }
+            boolean has = false;
+            for (Skill my : vSkill) {
+                if (my.template.id == tem.id) {
+                    has = true;
+                    break;
+                }
+            }
+            if (has) {
+                continue;
+            }
+            Skill skill = GameData.getInstance().getSkill(skillClass(), tem.id, 1);
+            if (skill == null || (skill.level > this.level && tem.id != HeroClass.starterAttack(heroClass))) {
+                continue;
+            }
+            vSkill.add(skill);
+            if (skill.template.type == Skill.SKILL_AUTO_USE) {
+                vSupportSkill.add(skill);
+            } else if (skill.template.type == Skill.SKILL_CLICK_USE_ATTACK
+                    || skill.template.type == Skill.SKILL_CLICK_LIVE
+                    || skill.template.type == Skill.SKILL_CLICK_USE_BUFF
+                    || skill.template.type == Skill.SKILL_CLICK_NPC) {
+                vSkillFight.add(skill);
+            }
+            if (selectedSkill == null && skill.template.type == Skill.SKILL_CLICK_USE_ATTACK) {
+                selectedSkill = skill;
+            }
+            if (names.length() > 0) {
+                names.append(", ");
+            }
+            names.append(skill.template.name.trim());
+            added++;
+        }
+        if (selectedSkill == null && HeroClass.valid(heroClass)) {
+            for (Skill known : vSkillFight) {
+                if (known.template.id == HeroClass.starterAttack(heroClass)) {
+                    selectedSkill = known;
+                    break;
+                }
+            }
+        }
+        if (added > 0) {
+            setAbility();
+            if (notify) {
+                getService().loadSkill();
+                serverMessage("Mở khóa kỹ năng: " + names);
+                // The first school task used to wait for reading the starter skill book.
+                if (taskId == TaskName.NV_GIA_TANG_SUC_MANH && taskMain != null && taskMain.index == 0) {
+                    taskNext();
+                    taskNext();
+                }
+            }
+        }
+        return added;
     }
 
     public void learnSkill(Item item) {
@@ -6743,6 +7578,20 @@ public class Char {
                 serverDialog("Sách nay không phù hợp!");
             }
         }
+    }
+
+    /** Hệ phái attacks deal the TMS damage % times the TMS hit count for the skill's point (HeroSkills.TMSDMG). */
+    private static int heroTmsDamage(Skill skill, int damageBasic) {
+        if (skill == null || skill.template == null) {
+            return damageBasic;
+        }
+        int[] tms = com.tea.skill.HeroSkills.tmsdmg(skill.template.id);
+        if (tms == null || tms.length < 2) {
+            return damageBasic;
+        }
+        int i = Math.max(0, Math.min(tms.length / 2 - 1, skill.point - 1)) * 2;
+        long v = (long) damageBasic * tms[i] / 100L * Math.max(1, tms[i + 1]);
+        return (int) Math.max(1L, Math.min(Integer.MAX_VALUE / 4, v));
     }
 
     private void attackMonster(ArrayList<Mob> mobs) {
@@ -6906,8 +7755,10 @@ public class Char {
             }
             // zone.lockChar.lock();
             // try {
-            zone.getService().setSkillPaint_1(mobs, this, (byte) selectedSkill.template.id);
+            zone.getService().setSkillPaint_1(mobs, this, selectedSkill.template.id);
             // getService().updateMp();
+            int heroPct = heroAttackStart(selectedSkill);
+            boolean heroLanded = false;
             for (Mob mob : mobs) {
                 mob.lock.lock();
                 try {
@@ -6934,6 +7785,7 @@ public class Char {
                                 }
                             }
                             int damageBasic = NinjaUtils.nextInt(this.damage2, this.damage);
+                            damageBasic = heroTmsDamage(selectedSkill, damageBasic);
 
                             if (zone.tilemap.isDungeoClan()) {// test
                                 damageBasic = (int) ((long) mob.maxHP * 1 / 100);
@@ -6947,6 +7799,7 @@ public class Char {
                                 dameHit += damageBasic * (this.percentFatalDame + optionsSupportSkill[65] + add) / 100;
                                 dameHit += this.fatalDame;
                             }
+                            dameHit += dameHit * (heroPct + heroStackTaken(mob)) / 100;
                             dameHit += options[102];
                             if (mob.effects != null) {
                                 if (mob.effects.get((byte) 1) != null) {
@@ -6980,12 +7833,28 @@ public class Char {
                                 if (mob.hp < 0) {
                                     mob.hp = 0;
                                 }
+                                if (Boolean.getBoolean("nso.local") && equipment[1] != null && equipment[1].template.isStarterArm()) {
+                                    Log.debug("Base weapon hit item=" + equipment[1].id + " skill=" + skillTemplateId
+                                            + " map=" + mapId + " target=" + mob.id + " dx=" + Math.abs(x - mob.x)
+                                            + " hp=" + preHP + "->" + mob.hp);
+                                }
                                 finishMonsterHit(mob, preHP, dameHit, isFatal);
+                                heroLanded = true;
+                                if (heroClass > 0) {
+                                    heroStackOnHit(mob);
+                                }
                             }
                         }
                     }
                 } finally {
                     mob.lock.unlock();
+                }
+            }
+            if (heroLanded) {
+                heroChargeCombo();
+                if (heroClass > 0) {
+                    heroGainGauge();
+                    heroProc();
                 }
             }
         } catch (Exception e) {
@@ -7206,7 +8075,7 @@ public class Char {
                 em.removeEffect(eff);
             }
         }
-        zone.getService().setSkillPaint_2(chars, this, (byte) selectedSkill.template.id);
+        zone.getService().setSkillPaint_2(chars, this, selectedSkill.template.id);
         for (Char pl : chars) {
             if (mapId != 138 && !pl.isTest && (isVillage() || isSchool())) {
                 continue;
@@ -7290,7 +8159,8 @@ public class Char {
                             dameHit -= pl.options[49];
                             dameHit += options[52];
                             dameHit += dameBasic * options[56] / 100;
-                            if (isFatal) {
+                            // Hero crit damage already contributed to dameFatal above.
+                            if (isFatal && heroClass <= 0) {
                                 dameFatal += dameHit * optionsSupportSkill[65] / 100;
                             }
                             break;
@@ -7322,6 +8192,9 @@ public class Char {
                             }
                         }
 
+                        if (heroClass > 0 && reactDame > 0) {
+                            reactDame = Math.max(0, reactDame - optionsSupportSkill[23]);
+                        }
                         if (reactDame > 0) {
                             if (this.hp - reactDame > 1) {
                                 addHp(-reactDame);
@@ -7451,19 +8324,17 @@ public class Char {
             if (this.isDead) {
                 return;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            if (!selectedSkill.isCooldown()) {
-                selectedSkill.lastTimeUseThisSkill = currentTimeMillis;
-            } else {
+            if (selectedSkill == null || selectedSkill.isCooldown()) {
                 return;
+            }
+            // For hero skills the validated attack handler starts the cooldown after target and MP checks.
+            if (!com.tea.skill.HeroSkills.isHero(selectedSkill.template.id)) {
+                selectedSkill.lastTimeUseThisSkill = System.currentTimeMillis();
             }
             if (isDontAttack()) {
                 return;
             }
             if (this.equipment[1] == null) {
-                return;
-            }
-            if (selectedSkill == null) {
                 return;
             }
             if (clone != null && !clone.isDead && clone.isNhanBan) {
@@ -7559,20 +8430,18 @@ public class Char {
                     mobss.add(mob);
                     zone.getService().attackMonster(-1, false, mob);
                 }
-                zone.getService().setSkillPaint_1(mobss, this, (byte) selectedSkill.template.id);
+                zone.getService().setSkillPaint_1(mobss, this, selectedSkill.template.id);
                 ArrayList<Char> chars2 = new ArrayList<>();
                 for (Char _char : m2) {
                     chars2.add(_char);
                     zone.getService().attackCharacter(0, 0, _char);
                 }
-                zone.getService().setSkillPaint_2(chars2, this, (byte) selectedSkill.template.id);
+                zone.getService().setSkillPaint_2(chars2, this, selectedSkill.template.id);
             } else {
+                // The primary player or mob is already counted. Share the cap across both lists.
                 int lent = m.size();
-                if (lent > maxFight) {
-                    lent = maxFight;
-                }
                 if (lent > 0) {
-                    for (int i = 0; i < lent; i++) {
+                    for (int i = 0; i < lent && mobs.size() + chars.size() < maxFight; i++) {
                         Mob mob2 = m.get(i);
                         if (mob2.status != 1 && mob2.status != 0 && mob2 != mobFocus && focusX - 100 <= mob2.x
                                 && mob2.x <= focusX + 100 && focusY - 50 <= mob2.y && mob2.y <= focusY + 50) {
@@ -7583,11 +8452,8 @@ public class Char {
                     }
                 }
                 int lent2 = m2.size();
-                if (lent2 > maxFight - lent) {
-                    lent2 = maxFight - lent;
-                }
                 if (lent2 > 0) {
-                    for (int i = 0; i < lent2; i++) {
+                    for (int i = 0; i < lent2 && mobs.size() + chars.size() < maxFight; i++) {
                         Char _char2 = m2.get(i);
                         if (_char2 != charFocus && focusX - 100 <= _char2.x && _char2.x <= focusX + 100
                                 && focusY - 50 <= _char2.y && _char2.y <= focusY + 50) {
@@ -7606,8 +8472,8 @@ public class Char {
                 return;
             }
             addMp(-manaUse);
-            attackMonster(mobs);
-            attackCharacter(chars);
+            if (!mobs.isEmpty()) attackMonster(mobs);
+            if (!chars.isEmpty()) attackCharacter(chars);
         } catch (Exception ex) {
             Log.error("err: " + ex.getMessage(), ex);
         }
@@ -7705,19 +8571,17 @@ public class Char {
             if (this.isDead) {
                 return;
             }
-            long currentTimeMillis = System.currentTimeMillis();
-            if (selectedSkill != null && !selectedSkill.isCooldown()) {
-                selectedSkill.lastTimeUseThisSkill = currentTimeMillis;
-            } else {
+            if (selectedSkill == null || selectedSkill.isCooldown()) {
                 return;
+            }
+            // For hero skills the validated attack handler starts the cooldown after target and MP checks.
+            if (!com.tea.skill.HeroSkills.isHero(selectedSkill.template.id)) {
+                selectedSkill.lastTimeUseThisSkill = System.currentTimeMillis();
             }
             if (isDontAttack()) {
                 return;
             }
             if (this.equipment[1] == null) {
-                return;
-            }
-            if (selectedSkill == null) {
                 return;
             }
             if (clone != null && !clone.isDead && clone.isNhanBan) {
@@ -7796,7 +8660,7 @@ public class Char {
                     charAttackNoDame.add(_char);
                     zone.getService().attackCharacter(0, 0, _char);
                 }
-                zone.getService().setSkillPaint_2(charAttackNoDame, this, (byte) selectedSkill.template.id);
+                zone.getService().setSkillPaint_2(charAttackNoDame, this, selectedSkill.template.id);
             }
             if (chars.isEmpty()) {
                 return;
@@ -7959,7 +8823,11 @@ public class Char {
         if (!isHuman) {
             return;
         }
-        if (zone.tilemap.isNotReturnTown()) {
+        // A plain legacy arena has no match controller to return a defeated player.
+        boolean unhostedArena = Boolean.getBoolean("nso.worldV2")
+                && (mapId == MapName.LOI_DAI_2 || mapId == MapName.LOI_DAI_3)
+                && zone.getClass() == Zone.class && arenaT == null && findWorld(World.ARENA) == null;
+        if (zone.tilemap.isNotReturnTown() && !unhostedArena) {
             serverMessage("Không thể sử dụng tính năng này.");
             return;
         }
@@ -7986,6 +8854,8 @@ public class Char {
             }
             addLuong(-1);
             wakeUpFromDead();
+            // An in-place revival has no zone re-entry to refresh observers.
+            if (zone != null && !isDead) zone.getService().returnPointMap(this);
         } catch (Exception ex) {
             Log.error("err: " + ex.getMessage(), ex);
         }
@@ -8066,7 +8936,7 @@ public class Char {
     }
 
     public boolean isCheckSkillPoint() {
-        int skillPoint = (short) (this.level - 9);
+        int skillPoint = (short) HeroClass.skillBudget(this.level);
         if (classId == 0) {
             skillPoint = 0;
         }
@@ -8116,7 +8986,7 @@ public class Char {
     public void tayKyNang(short npcId) {
         if ((npcId == 9 && getSys() == 1) || (npcId == 10 && getSys() == 2) || (npcId == 11 && getSys() == 3)) {
             if (this.tayKyNang > 0) {
-                this.skillPoint = (short) (this.level - 9);
+                this.skillPoint = (short) HeroClass.skillBudget(this.level);
                 this.skillPoint += this.limitKyNangSo + this.limitPhongLoi;
                 this.skillPoint += 150 * (this.chuyensinh);
                 Vector<Skill> vSkillTemp = (Vector<Skill>) this.vSkill.clone();
@@ -8127,19 +8997,19 @@ public class Char {
                     Skill my = vSkillTemp.elementAt(i);
                     Skill skillNew = GameData.getInstance().getSkill(this.classId, my.template.id, 1);
                     for (int j = 0; j < this.onOSkill.length; j++) {
-                        if (onOSkill[j] == my.template.id) {
-                            onOSkill[j] = (byte) skillNew.template.id;
+                        if (onOSkill[j] == com.tea.skill.HeroSkills.shortcutCode(my.template.id)) {
+                            onOSkill[j] = com.tea.skill.HeroSkills.shortcutCode(skillNew.template.id);
                         }
                     }
                     for (int j = 0; j < this.onKSkill.length; j++) {
-                        if (onKSkill[j] == my.template.id) {
-                            onKSkill[j] = (byte) skillNew.template.id;
+                        if (onKSkill[j] == com.tea.skill.HeroSkills.shortcutCode(my.template.id)) {
+                            onKSkill[j] = com.tea.skill.HeroSkills.shortcutCode(skillNew.template.id);
                         }
                     }
                     if (onCSkill != null) {
                         for (int j = 0; j < this.onCSkill.length; j++) {
-                            if (onCSkill[j] == my.template.id) {
-                                onCSkill[j] = (byte) skillNew.template.id;
+                            if (onCSkill[j] == com.tea.skill.HeroSkills.shortcutCode(my.template.id)) {
+                                onCSkill[j] = com.tea.skill.HeroSkills.shortcutCode(skillNew.template.id);
                             }
                         }
                     }
@@ -8228,6 +9098,7 @@ public class Char {
     }
 
     public void startDie() {
+        ropePose = false;
         try {
             zone.startDie(this);
 
@@ -9651,9 +10522,25 @@ public class Char {
             if (invite.findCharInvite(Invite.GIA_TOC_CHIEN, charId) != null) {
                 Char _char = zone.findCharById(charId);
 
-                WarClan.initWarClan(this.clan, _char.clan);
-                joinBattleClan(0, _char);
-                joinBattleClan(1, this);
+                if (!Config.getInstance().isArena() || _char == null || _char == this || _char.isCleaned
+                        || clan == null || _char.clan == null || clan == _char.clan || _char.zone != zone
+                        || isDead || _char.isDead || zone.tilemap.isNotSave()) {
+                    serverDialog("Không thể bắt đầu gia tộc chiến tại đây.");
+                    return;
+                }
+                WarClan match = WarClan.initWarClan(_char.clan, clan);
+                if (match == null) {
+                    serverDialog("Đã có gia tộc đang giao chiến.");
+                    return;
+                }
+                // The receiver handles the invitation, but each participant must move independently.
+                try {
+                    _char.joinBattleClan(0, match);
+                    joinBattleClan(1, match);
+                } catch (RuntimeException e) {
+                    match.end();
+                    throw e;
+                }
             } else {
                 serverDialog("Đã hết thời gian để chấp nhận yêu cầu.");
             }
@@ -11027,64 +11914,13 @@ public class Char {
     }
 
     public void takingTask() {
-        if (taskMain == null) {
-            TaskTemplate template = Task.getTaskTemplate(taskId);
-            if (template == null) {
-                return;
-            }
-            short count = 0;
-            short[] counts = template.getCounts();
-            if (counts[0] < 0) {
-                count = counts[0];
-            }
-            taskMain = TaskFactory.getInstance().createTask(taskId, (byte) 0, count);
-
-            if (taskMain.taskId == TaskName.NV_TRUYEN_TAI_TIN_TUC) {
-                Item thu = ItemFactory.getInstance().newItem(ItemName.THU_LIEN_LAC);
-                thu.isLock = true;
-                thu.setQuantity(3);
-                themItemToBag(thu);
-            } else if (taskMain.taskId == TaskName.NV_LAY_NUOC_HANG_SAU) {
-                Item binhnuoc = ItemFactory.getInstance().newItem(ItemName.BINH_RONG);
-                binhnuoc.isLock = true;
-                binhnuoc.setQuantity(50);
-                themItemToBag(binhnuoc);
-            } else if (taskMain.taskId == TaskName.NV_TRUY_TIM_DIA_DO) {
-                Item chiaKhoa = ItemFactory.getInstance().newItem(ItemName.CHIA_KHOA_CO_QUAN2);
-                chiaKhoa.isLock = true;
-                chiaKhoa.setQuantity(1);
-                themItemToBag(chiaKhoa);
-            } else if (taskMain.taskId == TaskName.NV_TRUY_TIM_BAO_VAT) {
-                Item diaDo = ItemFactory.getInstance().newItem(
-                        (Integer) NinjaUtils.randomObject(ItemName.DIA_DO2, ItemName.DIA_DO3, ItemName.DIA_DO4));
-                diaDo.isLock = true;
-                diaDo.setQuantity(1);
-                themItemToBag(diaDo);
-            } else if (taskMain.taskId == TaskName.NV_THU_THAP_XAC_DOI_LUA) {
-                Item tinhTheBang = ItemFactory.getInstance().newItem(ItemName.TINH_THE_BANG2);
-                tinhTheBang.isLock = true;
-                tinhTheBang.setQuantity(100);
-                themItemToBag(tinhTheBang);
-            } else if (taskMain.taskId == TaskName.NV_REN_LUYEN_Y_CHI) {
-                Item canCau = ItemFactory.getInstance().newItem(ItemName.CAN_CAU);
-                canCau.isLock = true;
-                canCau.setQuantity(1);
-                themItemToBag(canCau);
-            } else if (taskMain.taskId == TaskName.NV_GIUP_DO_DAN_LANG) {
-                Item binhnuoc = ItemFactory.getInstance().newItem(ItemName.BINH_RONG);
-                binhnuoc.isLock = true;
-                binhnuoc.setQuantity(150);
-                themItemToBag(binhnuoc);
-            }
-            getService().sendTaskInfo();
-            if (taskId == TaskName.NV_LAN_DAU_DUNG_KIEM && equipment[1] != null) {
-                taskNext();
-            }
-            updateTaskLevelUp();
-        }
+        lockItem.lock();
+        try { synchronized (this) { MapleQuest.accept(this); } }
+        finally { lockItem.unlock(); }
     }
 
     private void menu(Menu menu, int npc) {
+        if (MapleQuest.npc(npc) && !MapleQuest.atNpc(this,npc)) return;
         switch (menu.getId()) {
 
             case CMDMenu.EXECUTE:
@@ -11188,118 +12024,33 @@ public class Char {
                 break;
 
             case CMDMenu.HOAN_THANH_NHIEM_VU:
+                if (getTaskNpcId()!=npc) return;
                 finishTask(false);
                 break;
 
             case CMDMenu.NHAN_NHIEM_VU:
+                if (taskMain != null || getTaskNpcId()!=npc || !MapleQuest.atNpc(this,npc)) return;
                 menus.clear();
                 menus.add(new Menu(CMDMenu.XAC_NHAN_NHAN_NHIEM_VU, "Nhận"));
                 menus.add(new Menu(CMDMenu.CANCEL, "Hủy"));
-                getService().openUIConfirm(npc, "Bạn có muốn nhận nhiệm vụ này.");
+                getService().openUIConfirm(npc, MapleStory.offer(taskId));
                 break;
 
             case CMDMenu.XAC_NHAN_NHAN_NHIEM_VU:
+                if (getTaskNpcId()!=npc) return;
                 takingTask();
                 break;
 
             case CMDMenu.LAM_NHIEM_VU:
-                if (taskMain != null) {
-                    if (npc == 14 || npc == 15 || npc == 16) {
-                        taskNext();
-                        int index = getIndexItemByIdInBag(214);
-                        if (index != -1) {
-                            this.removeItem(index, 1, true);
-                        }
-                    } else if (taskId == TaskName.NV_KIEN_THUC || taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                        questionAndAnswer();
-                    }
-                    break;
-                }
+                if (!MapleQuest.readyQuiz(this,npc)) return;
+                break;
 
             case CMDMenu.A:
-                if (taskId == TaskName.NV_KIEN_THUC) {
-                    if (nAnswer == 0 || nAnswer == 5) {
-//                        if (nAnswer == 0 || nAnswer == 1 || nAnswer == 2 || nAnswer == 3 || nAnswer == 4 || nAnswer == 5 || nAnswer == 6) {
-                        nAnswer++;
-                    }
-                }
-                if (taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                    if (taskMain.index == 1) {
-                        if (nAnswer == 1) {
-                            nAnswer++;
-                        }
-                    } else if (taskMain.index == 6) {
-                        if (nAnswer == 1) {
-                            nAnswer++;
-                        }
-                    } else if (taskMain.index == 11) {
-                        if (nAnswer == 0) {
-                            nAnswer++;
-                        }
-                    }
-                }
-                break;
-
             case CMDMenu.B:
-                if (taskId == TaskName.NV_KIEN_THUC) {
-                    if (nAnswer == 2) {
-                        nAnswer++;
-                    }
-                }
-                if (taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                    if (taskMain.index == 1) {
-                        if (nAnswer == 0 || nAnswer == 2 || nAnswer == 3) {
-                            nAnswer++;
-                        }
-                    } else if (taskMain.index == 6) {
-                        if (nAnswer == 4) {
-                            nAnswer++;
-                        }
-                    } else if (taskMain.index == 11) {
-                        if (nAnswer == 1 || nAnswer == 4) {
-                            nAnswer++;
-                        }
-                    }
-                }
-                break;
-
             case CMDMenu.C:
-                if (taskId == TaskName.NV_KIEN_THUC) {
-                    if (nAnswer == 1 || nAnswer == 6) {
-                        nAnswer++;
-                    }
-                }
-                if (taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                    if (taskMain.index == 1) {
-                        if (nAnswer == 4) {
-                            nAnswer++;
-                        }
-                    } else if (taskMain.index == 6) {
-                        if (nAnswer == 0 || nAnswer == 2 || nAnswer == 3) {
-                            nAnswer++;
-                        }
-                    } else if (taskMain.index == 11) {
-                        if (nAnswer == 2 || nAnswer == 3) {
-                            nAnswer++;
-                        }
-                    }
-                }
-                break;
-
             case CMDMenu.D:
-                if (taskId == TaskName.NV_KIEN_THUC) {
-                    if (nAnswer == 3 || nAnswer == 4) {
-                        nAnswer++;
-                    }
-                }
-                if (taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                    if (taskMain.index == 1) {
-
-                    } else if (taskMain.index == 6) {
-
-                    } else if (taskMain.index == 11) {
-
-                    }
+                if (MapleQuest.readyQuiz(this,npc) && MapleStory.correct(taskId, taskMain.index, nAnswer, menu.getId())) {
+                    nAnswer++;
                 }
                 break;
 
@@ -11337,36 +12088,25 @@ public class Char {
                 break;
 
         }
-        if (taskMain != null) {
-            if (taskId == TaskName.NV_KIEN_THUC && taskMain.index == 0) {
-                if (nAnswer < 7) {
-                    questionAndAnswer();
-                } else {
-                    taskNext();
-                    taskNext();
-                    taskNext();
-                    taskNext();
-                    taskNext();
-                    nAnswer = 0;
-                }
-            }
-            if (taskId == TaskName.NV_BAI_HOC_VAO_TRUONG
-                    && (taskMain.index == 1 || taskMain.index == 6 || taskMain.index == 11)) {
-                if (nAnswer < 5) {
-                    questionAndAnswer();
-                } else {
-                    taskNext();
-                    taskNext();
-                    taskNext();
-                    taskNext();
-                    taskNext();
-                    nAnswer = 0;
-                }
+        if ((menu.getId()==CMDMenu.LAM_NHIEM_VU || (menu.getId()>=CMDMenu.A && menu.getId()<=CMDMenu.D))
+                && MapleQuest.readyQuiz(this,npc)) {
+            int limit=taskId==1?7:5;
+            if(nAnswer<limit) questionAndAnswer();
+            else {
+                nAnswer=0;
+                for(int step=0;step<5;step++) advanceMapleTask();
             }
         }
     }
 
     public void finishTask(boolean quick) {
+        lockItem.lock();
+        try { synchronized (this) { finishStory(quick); } }
+        finally { lockItem.unlock(); }
+    }
+
+    private void finishStory(boolean quick) {
+        if (!quick && !MapleQuest.mayFinish(this)) return;
         if (taskMain != null && taskMain.index == taskMain.template.getSubNames().length - 1 || quick) {
             int num = this.getSlotNull();
             switch (taskId) {
@@ -11623,11 +12363,12 @@ public class Char {
                     break;
 
             }
-            for (int i = 0; i < this.bag.length; i++) {
-                if (this.bag[i] != null && ((int) this.bag[i].template.type == 25
-                        || (int) this.bag[i].template.type == 23 || (int) this.bag[i].template.type == 24)) {
-                    this.bag[i] = null;
-                }
+            // Only the material for this hand-in can be consumed. Older quest and event items survive.
+            if (!quick) MapleQuest.complete(this);
+            if (!quick && taskMain != null) {
+                journey.questDone();
+                var page = MapleStory.page(taskId);
+                if (page != null) serverMessage(page.end());
             }
             updateTask();
             return;
@@ -11777,187 +12518,11 @@ public class Char {
     }
 
     public void questionAndAnswer() {
-        try {
-            String question = "";
-            int npc = 4;
-            if (taskId == TaskName.NV_KIEN_THUC) {
-                npc = 4;
-                switch (nAnswer) {
-                    case 0:
-                        question = "Trình độ tối đa có thể đạt được là bao nhiêu?";//b
-                        menus.add(new Menu(CMDMenu.A, "Cấp 150"));
-                        menus.add(new Menu(CMDMenu.B, "Cấp 130"));
-                        menus.add(new Menu(CMDMenu.C, "Cấp 99"));
-                        break;
-
-                    case 1:
-                        question = "Trình độ bao nhiêu mới có thể khám phá Vùng đất ma quỷ??";//a
-                        menus.add(new Menu(CMDMenu.A, "Cấp 50"));
-                        menus.add(new Menu(CMDMenu.B, "Cấp 100"));
-                        menus.add(new Menu(CMDMenu.C, "Cấp 60"));
-                        break;
-
-                    case 2:
-                        question = "Thức ăn dùng để làm gì?";
-                        menus.add(new Menu(CMDMenu.A, "Ăn cho ngon"));//b
-                        menus.add(new Menu(CMDMenu.B, "Hồi phục thể lực"));
-                        menus.add(new Menu(CMDMenu.C, "Để phí tiền"));
-                        break;
-
-                    case 3:
-                        question = "Khám phá làng cổ cần những điều kiện gì?";
-                        menus.add(new Menu(CMDMenu.A, "Cấp 70"));
-                        menus.add(new Menu(CMDMenu.B, "Có cổ lệnh"));
-                        menus.add(new Menu(CMDMenu.C, "Không có điểm hiếu chiến"));//c
-                        menus.add(new Menu(CMDMenu.D, "Tất cả"));
-                        break;
-
-                    case 4:
-                        question = "Muốn tinh luyện trang bị cần phải chuẩn bị gì?";//a
-                        menus.add(new Menu(CMDMenu.A, "Trang bị cấp 12"));
-                        menus.add(new Menu(CMDMenu.B, "Tinh thạch"));
-                        menus.add(new Menu(CMDMenu.C, "Xu hoặc yên"));
-                        menus.add(new Menu(CMDMenu.D, "Tất cả"));
-                        break;
-
-                    case 5:
-                        question = "Hashimoto hiện giờ đang ở đâu?";
-                        menus.add(new Menu(CMDMenu.A, "Bờ biển Oura"));
-                        menus.add(new Menu(CMDMenu.B, "Nghĩa địa Izuko"));
-                        menus.add(new Menu(CMDMenu.C, "Hang Kugyou"));
-                        break;
-
-                    case 6:
-                        question = "Nao đang cô độc ở đâu trong thế giới Ninja?";
-                        menus.add(new Menu(CMDMenu.A, "Hang Ha"));
-                        menus.add(new Menu(CMDMenu.B, "Rừng Toge"));
-                        menus.add(new Menu(CMDMenu.C, "Mũi Nuranura"));
-                        break;
-                }
-            } else if (taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                if (taskMain.index == 1) {
-                    npc = 4;
-                    switch (nAnswer) {
-                        case 0:
-                            question = "Con có thể trao đổi buôn bán những loại vật phẩm nào?";
-                            menus.add(new Menu(CMDMenu.A, "Tiền yên và vật phẩm khoá"));
-                            menus.add(new Menu(CMDMenu.B, "Tiền xu và vật phẩm không khoá"));
-                            menus.add(new Menu(CMDMenu.C, "Tiền yên, xu và vật phẩm không khoá"));
-                            break;
-
-                        case 1:
-                            question = "Có bao nhiều trường học quanh đây?";
-                            menus.add(new Menu(CMDMenu.A, "3 trường"));
-                            menus.add(new Menu(CMDMenu.B, "2 trường"));
-                            menus.add(new Menu(CMDMenu.C, "4 trường"));
-                            break;
-
-                        case 2:
-                            question = "Tổng cộng có bao nhiêu lớp học?";
-                            menus.add(new Menu(CMDMenu.A, "3 lớp"));
-                            menus.add(new Menu(CMDMenu.B, "6 lớp"));
-                            menus.add(new Menu(CMDMenu.C, "12 lớp"));
-                            break;
-
-                        case 3:
-                            question = "Nội công bao gồm những lớp nào?";
-                            menus.add(new Menu(CMDMenu.A, "Kiếm, phi tiêu, quạt"));
-                            menus.add(new Menu(CMDMenu.B, "Phi tiêu, quạt, cung"));
-                            menus.add(new Menu(CMDMenu.C, "Kunai, cung, đao"));
-                            break;
-
-                        case 4:
-                            question = "Ngoại công bao gồm những lớp nào?";
-                            menus.add(new Menu(CMDMenu.A, "Phi tiêu, đao, cung"));
-                            menus.add(new Menu(CMDMenu.B, "Quạt, kiếm, kunai"));
-                            menus.add(new Menu(CMDMenu.C, "Kiếm, kunai, đao"));
-                            break;
-                    }
-                } else if (taskMain.index == 6) {
-                    npc = 5;
-                    switch (nAnswer) {
-                        case 0:
-                            question = "Hiện tại con đang có bao nhiêu ô trong hành trang?";
-                            menus.add(new Menu(CMDMenu.A, "10 ô"));
-                            menus.add(new Menu(CMDMenu.B, "20 ô"));
-                            menus.add(new Menu(CMDMenu.C, "30 ô"));
-                            break;
-
-                        case 1:
-                            question = "Lưu toạ độ mặc định nhằm mục đích gì?";
-                            menus.add(new Menu(CMDMenu.A, "Là nơi về khi bị thương"));
-                            menus.add(new Menu(CMDMenu.B, "Nơi xuất hiện khi đăng nhập"));
-                            menus.add(new Menu(CMDMenu.C, "Nơi đứng của người giữ rương"));
-                            break;
-
-                        case 2:
-                            question = "Có mấy loại tiền tệ ở thế giới Ninja này?";
-                            menus.add(new Menu(CMDMenu.A, "1 loại"));
-                            menus.add(new Menu(CMDMenu.B, "2 loại"));
-                            menus.add(new Menu(CMDMenu.C, "3 loại"));
-                            break;
-
-                        case 3:
-                            question = "Tiền yên kiếm được bằng cách nào?";
-                            menus.add(new Menu(CMDMenu.A, "Làm nhiệm vụ, tham gia hoạt động"));
-                            menus.add(new Menu(CMDMenu.B, "Nhặt được khi đánh quái"));
-                            menus.add(new Menu(CMDMenu.C, "Cả 2 trường hợp"));
-                            break;
-
-                        case 4:
-                            question = "Loại tiền nào có thể trao đổi qua lại giữa các người chơi?";
-                            menus.add(new Menu(CMDMenu.A, "Tiền yên"));
-                            menus.add(new Menu(CMDMenu.B, "Tiền xu"));
-                            menus.add(new Menu(CMDMenu.C, "Tiền lượng"));
-                            break;
-                    }
-                } else if (taskMain.index == 11) {
-                    npc = 6;
-                    switch (nAnswer) {
-                        case 0:
-                            question = "Con có biết khi nâng cấp trang bị cần những gì không?";
-                            menus.add(new Menu(CMDMenu.A, "Đá + yên hoặc xu"));
-                            menus.add(new Menu(CMDMenu.B, "Đá"));
-                            menus.add(new Menu(CMDMenu.C, "Yên hoặc xu"));
-                            break;
-
-                        case 1:
-                            question = "Tách trang bị sau khi nâng cấp sẽ nhận được gì?";
-                            menus.add(new Menu(CMDMenu.A, "Xu + 100% Đá khi ép vào"));
-                            menus.add(new Menu(CMDMenu.B, "50% Đá đã ép vào"));
-                            menus.add(new Menu(CMDMenu.C, "Không được gì cả"));
-                            break;
-
-                        case 2:
-                            question = "Trang bị được nâng cấp tối đa lên cấp mấy?";
-                            menus.add(new Menu(CMDMenu.A, "Cấp 12"));
-                            menus.add(new Menu(CMDMenu.B, "Cấp 14"));
-                            menus.add(new Menu(CMDMenu.C, "Cấp 16"));
-                            break;
-
-                        case 3:
-                            question = "Trang bị căn bản có mấy loại?";
-                            menus.add(new Menu(CMDMenu.A, "1 loại"));
-                            menus.add(new Menu(CMDMenu.B, "2 loại"));
-                            menus.add(new Menu(CMDMenu.C, "3 loại"));
-                            break;
-
-                        case 4:
-                            question = "Sau khi nâng cấp trang bị sẽ như thế nào";
-                            menus.add(new Menu(CMDMenu.A, "Không thay đổi"));
-                            menus.add(new Menu(CMDMenu.B, "Lên cấp và chỉ số cao hơn"));
-                            menus.add(new Menu(CMDMenu.C, "Trông đẹp hơn"));
-                            break;
-                    }
-                }
-            }
-            getService().openUIConfirm(npc, question);
-        } catch (Exception ex) {
-            Log.error("err: " + ex.getMessage(), ex);
-        }
+        MapleStory.ask(this);
     }
 
     public int getIdItemTask(int mobId) {
+        if (MapleQuest.managed(this)) return -1;
         if (taskMain != null) {
             if (mobId == MobName.NHIM_DA) {
                 if (taskId == TaskName.NV_VAT_LIEU_TAO_GIAP && taskMain.index == 1) {
@@ -12021,6 +12586,7 @@ public class Char {
     }
 
     public void updateTaskLevelUp() {
+        if (MapleQuest.managed(this)) return;
         if (taskMain != null && taskMain.index == 0 && taskMain.template.getLeveRequire() > 0
                 && this.level >= taskMain.template.getLeveRequire()) {
             taskNext();
@@ -12028,12 +12594,13 @@ public class Char {
     }
 
     public void updateTaskPickItem(Item item) {
+        if (MapleQuest.managed(this)) return;
         if (taskMain != null) {
             short[] items = taskMain.template.getItems();
-            if (items.length > 0) {
+            if (items != null && taskMain.index >= 0 && taskMain.index < items.length) {
                 if (items[taskMain.index] == item.id) {
                     if (taskId == TaskName.NV_TRUY_TIM_DIA_DO) {
-                        ChikatoyaTunnels chikatoyaTunnels = (ChikatoyaTunnels) zone;
+                        if (!(zone instanceof ChikatoyaTunnels chikatoyaTunnels)) return;
                         chikatoyaTunnels.setTimeMap(3);
                     }
                     updateTaskCount(!item.has() ? 1 : item.getQuantity());
@@ -12042,10 +12609,16 @@ public class Char {
         }
     }
 
-    public void updateTaskKillMonster(Mob mob) {
+    public synchronized void updateTaskKillMonster(Mob mob) {
+        if (MapleQuest.managed(this)) return;
+        if (mob == null || mob.zone != zone || mob.template == null) return;
         if (taskMain != null && taskMain.template != null) {
             short[][] mobs = taskMain.template.getMobs();
-            if (mobs.length > 0) {
+            if (mobs != null && taskMain.index >= 0 && taskMain.index < mobs.length
+                    && mobs[taskMain.index] != null && mobs[taskMain.index].length >= 2) {
+                int map = getTaskMapId();
+                if (map < -3) map = Byte.toUnsignedInt((byte) map);
+                if (map >= 0 && mapId != map) return;
                 if ((mobs[taskMain.index][0] == mob.template.id)
                         && (mobs[taskMain.index][1] == 0 || mobs[taskMain.index][1] == mob.levelBoss)) {
                     updateTaskCount(1);
@@ -12180,6 +12753,34 @@ public class Char {
         }));
     }
 
+    /** Legacy trainees can select any of the same 23 classes at any school. */
+    private void addHeroMenus(short npc) {
+        for (byte hero = 1; HeroClass.valid(hero); hero++) {
+            final byte id = hero;
+            menus.add(new Menu(CMDMenu.EXECUTE, HeroClass.name(id), () -> admitHero(id, npc, HeroClass.flavor(id))));
+        }
+    }
+
+    public void admitHero(byte hero, short npc, String flavor) {
+        int base = HeroClass.baseClass(hero);
+        if (base <= 0) {
+            return;
+        }
+        int before = this.classId;
+        if (before == 0) {
+            this.heroClass = hero;
+        }
+        admission((byte) base, npc);
+        if (before == 0 && this.classId != base) {
+            this.heroClass = 0;
+        }
+        if (before == 0 && this.classId == base) {
+            this.school = HeroClass.name(hero);
+            getService().sendHeroClass();
+            getService().npcChat(npc, "Đã chọn lớp " + school + ".");
+        }
+    }
+
     public void admission(byte sys, short npc) {
         if (this.classId == 0) {
             if (taskId >= TaskName.NV_GIA_TANG_SUC_MANH && taskMain == null && this.level >= 10) {
@@ -12189,7 +12790,7 @@ public class Char {
                     return;
                 }
                 this.classId = sys;
-                this.skillPoint = (short) (this.level - 9);
+                this.skillPoint = (short) HeroClass.skillBudget(this.level);
                 this.potentialPoint = (short) (this.level * 10);
                 if (this.level >= 70) {
                     this.potentialPoint += (this.level - 70) * 10;
@@ -12228,17 +12829,17 @@ public class Char {
                 switch (npc) {
                     case 11:
                         getService().npcChat(npc,
-                                "Chào mừng con đến với trường Haruna. Con hãy sử dụng vũ khí và đọc sách võ công mà ta tặng (mở Menu/Bản thân/Hành trang) để bước đầu chuẩn bị cho việc học tập");
+                                "Chào mừng con đến với trường Haruna. Con hãy sử dụng vũ khí ta tặng (mở Menu/Bản thân/Hành trang). Chiêu thức sẽ tự mở khóa khi con đạt đủ cấp độ");
                         break;
 
                     case 9:
                         getService().npcChat(npc,
-                                "Chào mừng con đến với trường Hirosaki. Con hãy sử dụng vũ khí và đọc sách võ công mà ta tặng (mở Menu/Bản thân/Hành trang) để bước đầu chuẩn bị cho việc học tập");
+                                "Chào mừng con đến với trường Hirosaki. Con hãy sử dụng vũ khí ta tặng (mở Menu/Bản thân/Hành trang). Chiêu thức sẽ tự mở khóa khi con đạt đủ cấp độ");
                         break;
 
                     case 10:
                         getService().npcChat(npc,
-                                "Chào mừng con đến với trường Ookaza. Con hãy sử dụng vũ khí và đọc sách võ công mà ta tặng (mở Menu/Bản thân/Hành trang) để bước đầu chuẩn bị cho việc học tập");
+                                "Chào mừng con đến với trường Ookaza. Con hãy sử dụng vũ khí ta tặng (mở Menu/Bản thân/Hành trang). Chiêu thức sẽ tự mở khóa khi con đạt đủ cấp độ");
                         break;
                 }
                 Item item = null;
@@ -12335,13 +12936,14 @@ public class Char {
                         break;
                 }
                 getService().loadClass();
-                themItemToBag(item);
+                // Skills now unlock by level, so the starter skill book (item) is no longer given.
                 themItemToBag(item2);
                 selectedSkill = null;
                 if (isHuman) {
                     taskMain = TaskFactory.getInstance().createTask(taskId, (byte) 0, (short) -1);
                     getService().sendTaskInfo();
                 }
+                unlockSkillsByLevel(true);
             } else {
                 getService().npcChat(npc,
                         "Con vẫn chưa đủ điều kiện để vào lớp (trình độ từ cấp 10 và làm xong nhiệm vụ tìm hiểu trường");
@@ -12371,16 +12973,13 @@ public class Char {
             }));
             getService().openUIMenu();
         }));
-        menus.add(new Menu(CMDMenu.EXECUTE, "Nhập học", () -> {
-            menus.clear();
-            menus.add(new Menu(CMDMenu.EXECUTE, "Ninja Đao", () -> {
-                admission((byte) 5, (short) 11);
+        if (classId == 0) {
+            menus.add(new Menu(CMDMenu.EXECUTE, "Chọn lớp nhân vật", () -> {
+                menus.clear();
+                addHeroMenus((short) 11);
+                getService().openUIMenu();
             }));
-            menus.add(new Menu(CMDMenu.EXECUTE, "Ninja Quạt", () -> {
-                admission((byte) 6, (short) 11);
-            }));
-            getService().openUIMenu();
-        }));
+        }
         menus.add(new Menu(CMDMenu.EXECUTE, "Tẩy điểm", () -> {
             menus.clear();
             menus.add(new Menu(CMDMenu.EXECUTE, "Tiềm năng", () -> {
@@ -12433,16 +13032,13 @@ public class Char {
             }));
             getService().openUIMenu();
         }));
-        menus.add(new Menu(CMDMenu.EXECUTE, "Nhập học", () -> {
-            menus.clear();
-            menus.add(new Menu(CMDMenu.EXECUTE, "Ninja Kunai", () -> {
-                admission((byte) 3, (short) 10);
+        if (classId == 0) {
+            menus.add(new Menu(CMDMenu.EXECUTE, "Chọn lớp nhân vật", () -> {
+                menus.clear();
+                addHeroMenus((short) 10);
+                getService().openUIMenu();
             }));
-            menus.add(new Menu(CMDMenu.EXECUTE, "Ninja Cung", () -> {
-                admission((byte) 4, (short) 10);
-            }));
-            getService().openUIMenu();
-        }));
+        }
         menus.add(new Menu(CMDMenu.EXECUTE, "Tẩy điểm", () -> {
             menus.clear();
             menus.add(new Menu(CMDMenu.EXECUTE, "Tiềm năng", () -> {
@@ -12494,16 +13090,13 @@ public class Char {
             }));
             getService().openUIMenu();
         }));
-        menus.add(new Menu(CMDMenu.EXECUTE, "Nhập học", () -> {
-            menus.clear();
-            menus.add(new Menu(CMDMenu.EXECUTE, "Ninja Kiếm", () -> {
-                admission((byte) 1, (short) 9);
+        if (classId == 0) {
+            menus.add(new Menu(CMDMenu.EXECUTE, "Chọn lớp nhân vật", () -> {
+                menus.clear();
+                addHeroMenus((short) 9);
+                getService().openUIMenu();
             }));
-            menus.add(new Menu(CMDMenu.EXECUTE, "Ninja Phi Tiêu", () -> {
-                admission((byte) 2, (short) 9);
-            }));
-            getService().openUIMenu();
-        }));
+        }
         menus.add(new Menu(CMDMenu.EXECUTE, "Tẩy điểm", () -> {
             menus.clear();
             menus.add(new Menu(CMDMenu.EXECUTE, "Tiềm năng", () -> {
@@ -12538,102 +13131,11 @@ public class Char {
 
     private void initMenu(int npcTemplateId) {
         menus.clear();
-        short taskNpcId = getTaskNpcId();
-        if (taskNpcId == npcTemplateId) {
-            if (taskMain == null) {
-                menus.add(new Menu(CMDMenu.NHAN_NHIEM_VU, Task.getTaskTemplate(taskId).getName()));
-            } else if (taskMain.index == taskMain.template.getSubNames().length - 1) {
-                menus.add(new Menu(CMDMenu.HOAN_THANH_NHIEM_VU, "Hoàn thành nhiệm vụ"));
-            } else {
-                if ((npcTemplateId == 14 || npcTemplateId == 15 || npcTemplateId == 16)) {
-                    if (npcTemplateId == NpcName.FUJIWARA && taskId == TaskName.NV_TIM_LAI_CAY_RIU) {
-                        menus.add(new Menu(CMDMenu.EXECUTE, "Vào trong hang", () -> {
-                            Map map = MapManager.getInstance().find(MapName.HANG_INOSHISHI);
-                            InoshishiCave z = new InoshishiCave(0, map.tilemap, map);
-                            mapBeforeEnterPB = mapId;
-                            outZone();
-                            setXY((short) 35, (short) 0);
-                            z.join(this);
-                        }));
-                    } else {
-                        menus.add(new Menu(CMDMenu.LAM_NHIEM_VU, "Giao thư"));
-                    }
-                } else if (npcTemplateId == NpcName.THAY_OOKAMESAMA || npcTemplateId == NpcName.THAY_KAZETO
-                        || npcTemplateId == NpcName.CO_TOYOTOMI) {
-                    if (isSchool()) {
-                        if (taskId == TaskName.NV_THACH_DAU) {
-                            menus.add(new Menu(CMDMenu.EXECUTE, "Vào phòng thi đấu", () -> {
-                                Map map = null;
-                                Gymnasium z = null;
-                                if (npcTemplateId == NpcName.THAY_KAZETO) {
-                                    int mapID = MapName.NHA_THI_DAU_HARUNA;
-                                    map = MapManager.getInstance().find(mapID);
-                                    z = new HarunaGymnasium(0, map.tilemap, map);
-                                } else if (npcTemplateId == NpcName.CO_TOYOTOMI) {
-                                    int mapID = MapName.NHA_THI_DAU_HIROSAKI;
-                                    map = MapManager.getInstance().find(mapID);
-                                    z = new HirosakiGymnasium(0, map.tilemap, map);
-                                } else {
-                                    int mapID = MapName.NHA_THI_DAU_OOKAZA;
-                                    map = MapManager.getInstance().find(mapID);
-                                    z = new OokazaGymnasium(0, map.tilemap, map);
-                                }
-                                if (z != null) {
-                                    outZone();
-                                    z.setPlayer(this);
-                                    setXY((short) 55, (short) 264);
-                                    mapBeforeEnterPB = mapId;
-                                    z.join(this);
-                                }
-                            }));
-                        }
-                    }
-                } else if (npcTemplateId == NpcName.JAIAN) {
-                    if (!isLeading()) {
-                        getService().npcChat(npcTemplateId,
-                                "Xin chào, ta là người dân ở làng Chài, trên dường đi đã bị bọn quái thú tấn công, xin hãy giúp ta tìm đường quay trở về.");
-                        menus.add(new Menu(CMDMenu.EXECUTE, "Đi nào", () -> {
-                            Task task = taskMain;
-                            if (task != null && task.taskId == TaskName.NV_DUA_JAIAN_TRO_VE && task.index == 1) {
-                                Npc npc = zone.getNpc(NpcName.JAIAN);
-                                Bot bot = Bot.builder()
-                                        .id(-this.id)
-                                        .name(npc.template.name)
-                                        .level(30)
-                                        .typePk(PK_NORMAL)
-                                        .build();
-                                bot.setDefault();
-                                FashionCustom fashionCustom = FashionCustom.builder()
-                                        .head((short) npc.template.headId)
-                                        .body((short) npc.template.bodyId)
-                                        .leg((short) npc.template.legId)
-                                        .weapon((short) -1)
-                                        .build();
-                                bot.setFashionStrategy(fashionCustom);
-                                AbilityCustom abilityCustom = AbilityCustom.builder()
-                                        .hp(2000)
-                                        .build();
-                                bot.setAbilityStrategy(abilityCustom);
-                                bot.setMove(new JaianMove(this, (short) npc.cy));
-                                bot.setAbility();
-                                bot.setFashion();
-                                bot.recovery();
-                                bot.setXY((short) npc.cx, (short) npc.cy);
-                                setEscorted(bot);
-                                getService().npcUpdate(npc.id, 15);
-                                zone.join(bot);
-                                setLeading(true);
-                            }
-                        }));
-                    }
-                } else {
-                    if (taskId == TaskName.NV_KIEN_THUC || taskId == TaskName.NV_BAI_HOC_VAO_TRUONG) {
-                        menus.add(new Menu(CMDMenu.LAM_NHIEM_VU, taskMain.template.getName()));
-                    }
-                }
-            }
-        } else if (Events.event == Events.SUMMER
-                && (npcTemplateId == 14 || npcTemplateId == 15 || npcTemplateId == 16)) {
+        if (MapleQuest.npc(npcTemplateId)) {
+            MapleQuest.menu(this,npcTemplateId);
+            return;
+        }
+        if (Events.event == Events.SUMMER && (npcTemplateId==14||npcTemplateId==15||npcTemplateId==16)) {
             menus.add(new Menu(CMDMenu.TRAO_LINH_VAT, "Trao linh vật"));
         }
         if (zone.tilemap.isNhaThiDau()) {
@@ -17492,10 +17994,19 @@ public class Char {
         }));
     }
 
+    static final String DISPLAY_QUERY = "SELECT id, name, gender, `class`, last_logout_time, head, head2, body, weapon, leg, online, "
+            + "CAST(JSON_EXTRACT(data, '$.exp') AS SIGNED) AS exp, "
+            + "CAST(JSON_EXTRACT(data, '$.heroClass') AS SIGNED) AS heroClass, "
+            + "CAST(JSON_EXTRACT(data, '$.jobId') AS SIGNED) AS jobId, "
+            + "CAST(JSON_EXTRACT(data, '$.damage') AS SIGNED) AS damage, "
+            + "CAST(JSON_EXTRACT(data, '$.maxHP') AS SIGNED) AS maxHP, "
+            + "CAST(JSON_EXTRACT(data, '$.maxMP') AS SIGNED) AS maxMP, "
+            + "CAST(JSON_EXTRACT(`map`, '$[0]') AS SIGNED) AS mapId FROM players";
+
     public void loadDisplay() {
         try {
             PreparedStatement ps = DbManager.getInstance().getConnection(DbManager.LOAD_CHAR).prepareStatement(
-                    "SELECT `players`.`name`, `players`.`gender`, `players`.`class`, `players`.`last_logout_time`, `players`.`head`, `players`.`head2`, `players`.`body`, `players`.`weapon`, `players`.`leg`, `players`.`online`, CAST(JSON_EXTRACT(data, \"$.exp\") AS SIGNED) AS `exp` FROM `players` WHERE `players`.`id` = ?");
+                    DISPLAY_QUERY + " WHERE id = ?");
             ps.setInt(1, this.id);
             ResultSet rs = ps.executeQuery();
             try {
@@ -17515,11 +18026,13 @@ public class Char {
         try {
             this.name = rs.getString("name");
             this.gender = rs.getByte("gender");
-            this.classId = rs.getByte("class");
+            restoreClass(rs.getInt("heroClass"), rs.getInt("jobId"), rs.getInt("class"));
+            this.damage = rs.getInt("damage");
+            this.maxHP = rs.getInt("maxHP");
+            this.maxMP = rs.getInt("maxMP");
+            this.mapId = rs.getShort("mapId");
             this.online = rs.getBoolean("online");
             this.lastLogoutTime = rs.getLong("last_logout_time");
-            Clazz clazz = GameData.getInstance().findClass(classId);
-            this.school = clazz.getName();
             this.original_head = this.head = rs.getShort("head");
             this.weapon = -1;
             this.body = -1;
@@ -17552,6 +18065,11 @@ public class Char {
                 if (!rs.first()) {
                     return false;
                 }
+                JSONObject json = (JSONObject) JSONValue.parse(rs.getString("data"));
+                this.journey = MapleJourney.load(json.get(MapleJourney.KEY));
+                ParseData parse = new ParseData(json);
+                restoreClass(parse.containsKey("heroClass") ? parse.getInt("heroClass") : 0,
+                        parse.containsKey("jobId") ? parse.getInt("jobId") : 0, rs.getInt("class"));
                 this.coin = rs.getLong("xu");
                 this.coinInBox = rs.getLong("xuInBox");
                 this.yen = rs.getLong("yen");
@@ -17666,6 +18184,8 @@ public class Char {
                         if (equip.isExpired() || equip.isRemoveItem()) {
                             continue;
                         }
+                        // Equip.load omits the lock flag. Equipped items return to the bag bound.
+                        if (equip.id == HeroClass.starterWeapon(heroClass)) equip.isLock = true;
                         this.equipment[equip.template.type] = equip;
                     }
                 }
@@ -17694,8 +18214,6 @@ public class Char {
                 }
                 this.numberCellBag = rs.getByte("numberCellBag");
                 this.numberCellBox = rs.getByte("numberCellBox");
-                JSONObject json = (JSONObject) JSONValue.parse(rs.getString("data"));
-                ParseData parse = new ParseData(json);
                 this.expDown = parse.getLong("expDown");
                 this.hieuChien = parse.getByte("hieuChien");
                 this.countFinishDay = parse.getByte("countFinishDay");
@@ -17846,6 +18364,7 @@ public class Char {
                     this.typeSevenBeasts = -1;
                     this.countEnterFujukaSanctuary = 1;
                 }
+                this.rewardPB = rs.getInt("rewardPB");
                 this.countPB = parse.getByte("countPB");
                 if (this.countPB == 0) {
                     if (isNewDay) {
@@ -17853,19 +18372,16 @@ public class Char {
                         this.pointPB = 0;
                         this.receivedRewardPB = false;
                     } else {
-                        int dungeonId = -1;
-                        if (parse.containsKey("dungeonId")) {
-                            dungeonId = parse.getInt("dungeonId");
-                        }
+                        this.pointPB = parse.containsKey("pointPB") ? parse.getInt("pointPB") : 0;
+                        this.receivedRewardPB = parse.containsKey("receivedRewardPB") && parse.getBoolean("receivedRewardPB");
+                        int dungeonId = parse.containsKey("dungeonId") ? parse.getInt("dungeonId") : -1;
                         Dungeon dungeon = Dungeon.findDungeonById(dungeonId);
-                        if (dungeon != null) {
+                        if (parse.containsKey("parkLevel")) savedParkLevel = parse.getInt("parkLevel");
+                        if (parse.containsKey("parkTeam")) savedParkTeam = parse.getInt("parkTeam");
+                        if (parse.containsKey("parkTime")) savedParkTime = parse.getInt("parkTime");
+                        if (dungeon != null && dungeon.listCharId.contains(id)
+                                && (!parse.containsKey("parkCreated") || dungeon.timeCreate == parse.getLong("parkCreated"))) {
                             this.addWorld(dungeon);
-                            this.pointPB = parse.getInt("pointPB");
-                            this.receivedRewardPB = parse.getBoolean("receivedRewardPB");
-                        } else {
-                            this.countPB = 1;
-                            this.pointPB = 0;
-                            this.receivedRewardPB = false;
                         }
                     }
                 }
@@ -18133,6 +18649,7 @@ public class Char {
                     TaskTemplate task = Task.getTaskTemplate(taskID);
                     if (task != null) {
                         this.taskMain = TaskFactory.getInstance().createTask(taskID, taskIndex, taskCount);
+                        MapleQuest.resume(taskMain,pd.containsKey("ten") ? pd.getBoolean("ten") : taskCount>0);
                     }
                 }
                 this.setLoadFinish(true);
@@ -18227,6 +18744,7 @@ public class Char {
                                 return;
                             }
                             CandyBattlefield candy = new CandyBattlefield(1800);
+                            candy.setMaxPlayer(n);
                             addWorld(candy);
                             candy.join(this);
                             MapManager.getInstance().setCandyBattlefield(candy);
@@ -18242,7 +18760,7 @@ public class Char {
                         serverDialog("Chiến trường đã bắt đầu! Vui lòng quay lại sau.");
                         return;
                     }
-                    if (candyBattlefield.getNumberPlayer() > +candyBattlefield.getMaxPlayer()) {
+                    if (candyBattlefield.getNumberPlayer() >= candyBattlefield.getMaxPlayer()) {
                         serverDialog("Chiến trường đã đạt tối đa! Vui lòng quay lại sau.");
                         return;
                     }
@@ -18647,7 +19165,7 @@ public class Char {
         getService().npcChat(NpcName.RIKUDOU, "Hiện tại con không có nhiệm vụ để hủy.");
     }
 
-    public void finishTaskDay() {
+    public synchronized void finishTaskDay() {
         for (TaskOrder task : this.taskOrders) {
             if (task.taskId == TaskOrder.TASK_DAY) {
                 if (task.isComplete()) {
@@ -18664,6 +19182,7 @@ public class Char {
                         this.addClanPoint(10);
                     }
                     getService().clearTaskOrder(task);
+                    journey.questDone();
                     taskOrders.remove(task);
                     if (taskId == TaskName.NV_TUAN_HOAN) {
                         if (taskMain != null && taskMain.index == 1) {
@@ -18761,17 +19280,32 @@ public class Char {
     }
 
     public void finishTaskBoss() {
+        lockItem.lock();
+        try {
+            synchronized (this) {
+                finishBossOrder();
+            }
+        } finally {
+            lockItem.unlock();
+        }
+    }
+
+    private void finishBossOrder() {
         for (TaskOrder task : this.taskOrders) {
             if (task.taskId == TaskOrder.TASK_BOSS) {
                 if (task.isComplete()) {
-                    getService().npcChat(NpcName.RIKUDOU, "Tốt lắm! Ta có phần thưởng dành cho con.");
                     Item item = ItemFactory.getInstance().newItem(251);
                     item.setQuantity(50);
-                    themItemToBag(item);
+                    if (!themItemToBag(item)) {
+                        warningBagFull();
+                        return;
+                    }
+                    getService().npcChat(NpcName.RIKUDOU, "Tốt lắm! Ta có phần thưởng dành cho con.");
                     if (this.clan != null) {
                         this.addClanPoint(10);
                     }
                     getService().clearTaskOrder(task);
+                    journey.questDone();
                     taskOrders.remove(task);
                     if (taskId == TaskName.NV_TUAN_HOAN) {
                         if (taskMain != null && taskMain.index == 2) {
@@ -19048,60 +19582,26 @@ public class Char {
         }
     }
 
-    private void joinBattleClan(int optionId, Char _char) {
-        WarClan warDaily = MapManager.getInstance().warClan;
-
-        if (warDaily == null || warDaily.status == 2) {
-            getService().npcChat(NpcName.KAGAI, "Gia tộc chiến chưa mở để tham gia.");
-            return;
-        }
-        if (warDaily.status == 0 || warDaily.status == 1) {
-
-            if (warDaily.status == 0 && (_char.faction == -1 || _char.time != warDaily.time)) {
-                _char.faction = (byte) optionId;
-                _char.warPoint = 0;
-                if (optionId == 0) {
-                    warDaily.numberJoinedWhite++;
-                }
-                if (optionId == 1) {
-                    warDaily.numberJoinedBlack++;
-                }
-                _char.time = warDaily.time;
-                _char.member = null;
-                _char.isRewarded = false;
-            }
-            short x = -1;
-            short y = -1;
-            int mapID = -1;
-//            arrMapId = new short[]{117, 118, 119, 120, 121, 122, 123, 124};
-            _char.faction = (byte) optionId;
-            if (_char.faction == 0) {
-                mapID = 117;
-                x = 290;
-                y = 456;
-            }
-            if (_char.faction == 1) {
-                mapID = 124;
-                x = 104;
-                y = 240;
-            }
-            if (mapID != -1) {
-                _char.mapBeforeEnterPB = this.mapId;
-                _char.member = getMemberNormalWar();
-                if (_char.member == null) {
-                    _char.member = new WarMember();
-                    _char.member.id = _char.id;
-                    _char.member.name = _char.name;
-                    _char.member.point = 0;
-                    _char.member.faction = _char.faction;
-//                    _char.member.type = (byte) warDaily.type;
-                    warDaily.addMember(_char.member);
-                }
-                setXY(x, y);
-                changeMap(mapID);
-                warDaily.addMember(_char);
-                _char.warClan = warDaily;
-            }
+    private void joinBattleClan(int side, WarClan match) {
+        int target = side == 0 ? MapName.KHU_BAO_DANH_2 : MapName.SANH_2;
+        mapBeforeEnterPB = mapId;
+        faction = (byte) side;
+        time = match.time;
+        warPoint = 0;
+        isRewarded = false;
+        member = new WarMember();
+        member.id = id;
+        member.name = name;
+        member.faction = faction;
+        match.addMember(member);
+        if (side == 0) match.numberJoinedWhite++;
+        else match.numberJoinedBlack++;
+        warClan = match;
+        match.addMember(this);
+        setXY((short) (side == 0 ? 290 : 104), (short) (side == 0 ? 456 : 240));
+        changeMap(target);
+        if (zone == null || zone.tilemap.id != target) {
+            throw new IllegalStateException("Clan battle entry failed");
         }
     }
 
@@ -19492,7 +19992,7 @@ public class Char {
                 getService().npcChat(NpcName.TAJIMA, talk);
             }
         }));
-        menus.add(new Menu(CMDMenu.EXECUTE, "Hủy vật phẩm và nhiệm vụ", () -> {
+        menus.add(new Menu(CMDMenu.EXECUTE, "Xem tiến trình nhiệm vụ", () -> {
             if (isHuman) {
                 clearTask();
             }
@@ -19849,7 +20349,7 @@ public class Char {
                 getService().openUIMenu();
 
             }));
-            menus.add(new Menu(CMDMenu.EXECUTE, "Hang động sau trường", () -> {
+            menus.add(new Menu(CMDMenu.EXECUTE, "Monster Park", () -> {
                 menus.clear();
                 menus.add(new Menu(CMDMenu.EXECUTE, "Nhận thưởng", () -> {
                     getService().reviewDungeon();
@@ -19959,7 +20459,13 @@ public class Char {
     private void openDungeon(int optionId) {
         int[] pb = Dungeon.INFO[optionId - 1];
         Dungeon dungeon = (Dungeon) findWorld(World.DUNGEON);
-        if (countPB == 0 && dungeon != null) {
+        if (countPB == 0) {
+            if (dungeon == null) {
+                serverDialog("Lượt Monster Park đã kết thúc. Hãy xem thưởng tại Kanata.");
+                return;
+            }
+            // Always resume the existing route before leaving the caller's current zone.
+            pb = Dungeon.INFO[dungeon.level];
             if (!dungeon.isClosed()) {
                 this.mapBeforeEnterPB = mapId;
                 setXY((short) pb[1], (short) pb[2]);
@@ -19967,7 +20473,7 @@ public class Char {
                 joinZone(pb[0], -1, -1);
                 getService().updatePointPB();
             } else {
-                serverDialog("Hình trình khám phá hang động đã kết thúc.");
+                serverDialog("Lượt Monster Park đã kết thúc.");
             }
         } else {
             if ((this.level / 10 == pb[4] / 10) || (optionId == 5 && this.level >= 70 && this.level <= 89)
@@ -19997,8 +20503,12 @@ public class Char {
                             serverDialog("Không thể vào hang động.");
                             return;
                         }
+                        if (dun.level != pb[3]) {
+                            serverDialog("Nhóm đang ở tuyến " + Dungeon.INFO[dun.level][4] + ".");
+                            return;
+                        }
                         if (dun.isClosed()) {
-                            serverDialog("Hình trình khám phá hang động đã kết thúc.");
+                            serverDialog("Hành trình khám phá hang động đã kết thúc.");
                             return;
                         }
                         this.mapBeforeEnterPB = mapId;
@@ -20061,9 +20571,7 @@ public class Char {
         menus.add(new Menu(CMDMenu.EXECUTE, "Cửa hàng", () -> {
             getService().openUI((byte) StoreManager.TYPE_MISCELLANEOUS);
         }));
-        menus.add(new Menu(CMDMenu.EXECUTE, "Quầy sách", () -> {
-            getService().openUI((byte) StoreManager.TYPE_BOOK);
-        }));
+        // "Quầy sách" was removed: skills now unlock by level instead of from books.
         menus.add(new Menu(CMDMenu.EXECUTE, "Thời trang", () -> {
             getService().openUI((byte) StoreManager.TYPE_FASHION);
         }));
@@ -20170,6 +20678,7 @@ public class Char {
                         if (item == null) {
                             return;
                         }
+                        if (MapleQuest.pickup(this,itemMap)) return;
                         if (item.id == ItemName.CAY_NAM) {
                             if (taskMain == null || taskMain.taskId != TaskName.NV_HAI_NAM || taskMain.index != 1 || !isHuman) {
                                 serverMessage("Không thể hái nấm");
@@ -21579,17 +22088,17 @@ public class Char {
         try {
             byte typeUI = ms.reader().readByte();
             byte indexUI = ms.reader().readByte();
-            if (indexUI < 0) {
-                return;
-            }
-            if (typeUI == 2 || (typeUI >= 14 && typeUI <= 29) || typeUI == 32 || typeUI == 34 || typeUI == 8 || typeUI == 9 || typeUI == 7 || typeUI == 8) {
+            if (typeUI == 2 || (typeUI >= 14 && typeUI <= 29) || typeUI == 32 || typeUI == 34 || typeUI == 8 || typeUI == 9 || typeUI == StoreManager.TYPE_POTION_LOCK || typeUI == StoreManager.TYPE_POTION) {
+                // Store indexes are unsigned: the fashion store holds more than 127 items.
                 Store store = StoreManager.getInstance().find(typeUI);
                 if (store != null) {
-                    ItemStore item = store.get(indexUI);
+                    ItemStore item = store.get(indexUI & 0xFF);
                     if (item != null) {
                         getService().itemStoreInfo(item, typeUI, indexUI);
                     }
                 }
+            } else if (indexUI < 0) {
+                return;
             } else if (typeUI == 3) {
                 if (indexUI >= bag.length) {
                     return;
@@ -21784,7 +22293,8 @@ public class Char {
                 return;
             }
             byte typeUI = mss.reader().readByte();
-            byte indexUI = mss.reader().readByte();
+            // Unsigned: the fashion store holds more than 127 items.
+            int indexUI = mss.reader().readUnsignedByte();
             int quantity = 1;
             if (mss.reader().available() > 0) {
                 quantity = mss.reader().readUnsignedShort();
@@ -21797,7 +22307,12 @@ public class Char {
             }
             Store store = StoreManager.getInstance().find(typeUI);
             if (store != null) {
-                store.buy(this, indexUI, quantity);
+                lockItem.lock();
+                try {
+                    if (trade == null && !isDead) store.buy(this, indexUI, quantity);
+                } finally {
+                    lockItem.unlock();
+                }
             }
         } catch (Exception ex) {
             Log.error("err: " + ex.getMessage(), ex);
@@ -21830,29 +22345,36 @@ public class Char {
     }
 
     public void rewardDungeon() {
-        Dungeon dungeon = (Dungeon) findWorld(World.DUNGEON);
-        if (dungeon != null && !receivedRewardPB) {
-            int team = dungeon.listCharId.size();
-            int reward = pointPB / Dungeon.POINT[dungeon.level];
-            if (dungeon.timeFinish > 0) {
-                reward += team;
-            }
-            Item item = ItemFactory.getInstance().newItem(Dungeon.REWARD[dungeon.level]);
-            item.setQuantity(reward);
-            item.isLock = true;
-            themItemToBag(item);
-            this.receivedRewardPB = true;
-            if (reward > rewardPB) {
-                rewardPB = reward;
-            }
-            if (Event.isEvent()) {
-                int itemID = Event.getEvent().randomItemID();
-                if (itemID != -1) {
-                    Item itemE = ItemFactory.getInstance().newItem(itemID);
-                    itemE.setQuantity(NinjaUtils.nextInt(1, 5));
-                    themItemToBag(itemE);
+        lockItem.lock();
+        try {
+            synchronized (this) {
+                if (receivedRewardPB || trade != null || isDead || !MapleJourney.player(this)) return;
+                int level = parkLevel();
+                int reward = parkReward();
+                if (reward <= 0) {
+                    serverMessage("Chưa đủ điểm để nhận rương.");
+                    return;
+                }
+                Item item = ItemFactory.getInstance().newItem(Dungeon.REWARD[level]);
+                item.setQuantity(reward);
+                item.isLock = true;
+                if (!themItemToBag(item)) {
+                    warningBagFull();
+                    return;
+                }
+                receivedRewardPB = true;
+                rewardPB = Math.max(rewardPB, reward);
+                if (Event.isEvent()) {
+                    int itemID = Event.getEvent().randomItemID();
+                    if (itemID != -1) {
+                        Item itemE = ItemFactory.getInstance().newItem(itemID);
+                        itemE.setQuantity(NinjaUtils.nextInt(1, 5));
+                        themItemToBag(itemE);
+                    }
                 }
             }
+        } finally {
+            lockItem.unlock();
         }
     }
 
@@ -22005,7 +22527,7 @@ public class Char {
                     this.potential[3] += num;
                 } else {
                     for (int i = preLevel; i < nextLevel; i++) {
-                        if (i >= 10 && i <= 69) {
+                        if (i <= 69) {
                             this.potentialPoint += 10;
                         } else if (i <= 79) {
                             this.potentialPoint += 20;
@@ -22021,21 +22543,24 @@ public class Char {
                             this.potentialPoint += 70;
                         }
                     }
-                    this.skillPoint += num;
+                    this.skillPoint += HeroClass.skillBudget(nextLevel) - HeroClass.skillBudget(preLevel);
                 }
                 setAbility();
                 updateTaskLevelUp();
                 getService().levelUp();
                 zone.getService().loadLevel(this);
+                unlockSkillsByLevel(true);
             }
         }
     }
 
-    public void updateTaskCount(int count) {
+    public synchronized void updateTaskCount(int count) {
+        if (MapleQuest.managed(this)) return;
         if (taskMain != null) {
             try {
-                taskMain.count += count;
                 short[] counts = taskMain.template.getCounts();
+                if (taskMain.index < 0 || taskMain.index >= counts.length || counts[taskMain.index] <= 0) return;
+                taskMain.count = (short) Math.max(0, Math.min((long) counts[taskMain.index], (long) taskMain.count + count));
                 getService().updateTaskCount(taskMain.count);
                 if (taskMain.count >= counts[taskMain.index]) {
                     taskNext();
@@ -22046,8 +22571,13 @@ public class Char {
         }
     }
 
-    public void taskNext() {
+    public synchronized void taskNext() {
+        if (!MapleQuest.managed(this)) advanceMapleTask();
+    }
+
+    synchronized void advanceMapleTask() {
         if (taskMain != null) {
+            if (taskMain.template == null || taskMain.isComplete()) return;
             taskMain.index++;
             TaskTemplate template = taskMain.template;
             taskMain.count = 0;
@@ -22056,6 +22586,7 @@ public class Char {
                 taskMain.index = counts.length - 1;
             }
             getService().taskNext();
+            if (taskMain.isComplete()) serverMessage("Maple Guide · Đã xong mục tiêu, hãy trả nhiệm vụ.");
         }
     }
 
@@ -22236,16 +22767,14 @@ public class Char {
                         "Trình độ của con không đạt cấp 10 nên không được sử dụng chức năng này");
                 return;
             }
-            this.taskMain = null;
-            for (int i = 0; i < this.bag.length; i++) {
-                if (this.bag[i] != null && ((int) this.bag[i].template.type == 25
-                        || (int) this.bag[i].template.type == 23 || (int) this.bag[i].template.type == 24)) {
-                    this.bag[i] = null;
-                }
+            if (MapleQuest.managed(this)) {
+                serverMessage("Tiến trình được giữ lại. Mở Hoạt động > Hành trình để xem mục tiêu.");
+                return;
             }
+            this.taskMain = null;
             getService().clearTask();
             getService().npcChat(NpcName.TAJIMA,
-                    "Tất cả vật phẩm nhiệm vụ và nhiệm vụ hiện tại trên người con đã được hủy.");
+                    "Mở Hoạt động để xem nhiệm vụ kế tiếp.");
         } catch (Exception e) {
         }
     }
@@ -22293,7 +22822,7 @@ public class Char {
             switch (key) {
                 case "KSkill":
                     this.onKSkill = new byte[]{-1, -1, -1};
-                    for (int i = 0; i < ab.length; i++) {
+                    for (int i = 0; i < ab.length && i < this.onKSkill.length; i++) {
                         if (ab[i] != -1) {
                             for (Skill skill : this.vSkill) {
                                 if (skill.template.id == ab[i]) {
@@ -22307,7 +22836,7 @@ public class Char {
 
                 case "OSkill":
                     this.onOSkill = new byte[]{-1, -1, -1, -1, -1};
-                    for (int i = 0; i < ab.length; i++) {
+                    for (int i = 0; i < ab.length && i < this.onOSkill.length; i++) {
                         if (ab[i] != -1) {
                             for (Skill skill : this.vSkill) {
                                 if (skill.template.id == ab[i]) {
@@ -22360,16 +22889,9 @@ public class Char {
     public JSONArray getDefaultMap() {
         JSONArray jArr = new JSONArray();
         int mapId = this.saveCoordinate;
-        if (zone != null) {
-            if (zone.tilemap.isNotSave()) {
-                mapId = this.mapBeforeEnterPB;
-
-            }
-            if (zone.tilemap.isChienTruong()) {
-                if (war != null) {
-                    war.removeMember(this);
-                }
-            }
+        // Saving a return location must not remove a live participant from the battlefield.
+        if (zone != null && zone.tilemap.isNotSave()) {
+            mapId = this.mapBeforeEnterPB;
         }
         short[] xy = NinjaUtils.getXY(mapId);
         jArr.add(mapId);
@@ -22478,7 +23000,11 @@ public class Char {
                 data.put("countPB", this.countPB);
                 if (this.countPB == 0) {
                     Dungeon dungeon = (Dungeon) findWorld(World.DUNGEON);
-                    data.put("dungeonId", dungeon.getId());
+                    data.put("dungeonId", dungeon == null ? -1 : dungeon.getId());
+                    if (dungeon != null) data.put("parkCreated", dungeon.timeCreate);
+                    data.put("parkLevel", parkLevel());
+                    data.put("parkTeam", parkTeam());
+                    data.put("parkTime", parkTime());
                     data.put("receivedRewardPB", this.receivedRewardPB);
                 }
                 data.put("pointPB", this.pointPB);
@@ -22490,6 +23016,10 @@ public class Char {
                 data.put("limitBangHoa", this.limitBangHoa);
                 data.put("limitPhongLoi", this.limitPhongLoi);
                 data.put("lastTimeOutClan", this.lastTimeOutClan);
+                data.put("heroClass", this.heroClass);
+                data.put("jobId", HeroClass.jobId(this.heroClass));
+                data.put("maxHP", this.maxHP);
+                data.put("maxMP", this.maxMP);
                 data.put("maskId", this.getMaskId());
                 data.put("coinMax", this.coinMax);
                 data.put("tayTiemNang", this.tayTiemNang);
@@ -22544,6 +23074,7 @@ public class Char {
                 data.put("clan_war", clanwarObj);
 
                 data.put("taskOrder", taskOrders.toJSONString());
+                data.put(MapleJourney.KEY, journey.save());
                 data.put("countUseItemGlory", this.countUseItemGlory);
                 data.put("timeCountDown", this.timeCountDown);
                 data.put("countUseItemDungeo", this.countUseItemDungeo);
@@ -22604,6 +23135,7 @@ public class Char {
                     t.put("id", this.taskMain.taskId);
                     t.put("index", this.taskMain.index);
                     t.put("count", this.taskMain.count);
+                    if (taskMain.taskId==2 && taskMain.index==1) t.put("ten",MapleQuest.ten(taskMain));
                     task = t.toJSONString();
                 }
                 JSONArray effects = em.toJSONArray();
@@ -22708,7 +23240,7 @@ public class Char {
                     stmt.setString(21, jMounts);
                     stmt.setString(22, task);
                     stmt.setString(23, jFashion);
-                    stmt.setByte(24, this.classId);
+                    stmt.setByte(24, HeroClass.valid(heroClass) ? (byte) HeroClass.baseClass(heroClass) : this.classId);
                     stmt.setString(25, jEffects);
                     stmt.setString(26, jFriends);
                     stmt.setInt(27, this.head);
@@ -23095,6 +23627,8 @@ public class Char {
                     }
                 }
                 if (zone != null) {
+                    if (war != null && zone.tilemap.isChienTruong()) war.removeMember(this);
+                    if (warClan != null) warClan.removeMember(this);
                     if (zone.tilemap.isDauTruong()) {
                         TalentShow tls = MapManager.getInstance().talentShow;
                         tls.removePlayer(this);
@@ -23236,6 +23770,7 @@ public class Char {
         monster.damageOnPlayer2 = monster.damageOnPlayer - monster.damageOnPlayer / 10;
         monster.addCharId(this.id);
         this.mob = monster;
+        if (Boolean.getBoolean("nso.worldV2")) zone.placeMonster(this.mob);
         getService().addMonster(this.mob);
     }
 

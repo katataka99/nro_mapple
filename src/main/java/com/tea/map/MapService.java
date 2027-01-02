@@ -43,6 +43,7 @@ public class MapService extends AbsService {
             ds.writeInt(p.id);
             ds.writeShort(p.x);
             ds.writeShort(p.y);
+            if (Boolean.getBoolean("nso.worldV2")) ds.writeByte(p.movementPose());
             ds.flush();
             sendMessage(mss);
             mss.cleanup();
@@ -137,40 +138,58 @@ public class MapService extends AbsService {
     }
 
     public void addMob(Mob mob) {
+        // Dynamic spawns use the same template width as the initial map packet.
+        Message legacy = null, current = null;
         try {
-            int levelBoss = mob.levelBoss;
-            int hp = mob.hp;
-            int maxHp = mob.maxHP;
-            if (levelBoss == 1 || levelBoss == 2) {
-                levelBoss = 0;
-                maxHp = mob.template.hp;
-                hp = maxHp;
+            for (Char viewer : zone.getChars()) {
+                if (viewer.isVersionAbove(211)) {
+                    if (current == null) current = spawnPacket(mob, true);
+                    viewer.getService().sendMessage(current);
+                } else if (mob.template.id >= 0 && mob.template.id <= 255) {
+                    if (legacy == null) legacy = spawnPacket(mob, false);
+                    viewer.getService().sendMessage(legacy);
+                }
             }
-            Message mss = new Message(CMD.SERVER_ADD_MOB);
-            DataOutputStream ds = mss.writer();
-            ds.writeByte(0);
-            ds.writeByte(1);
-            ds.writeByte(mob.id);
-            ds.writeBoolean(mob.isDisable);
-            ds.writeBoolean(mob.isDontMove);
-            ds.writeBoolean(mob.isFire);
-            ds.writeBoolean(mob.isIce);
-            ds.writeBoolean(mob.isWind);
-            ds.writeByte(mob.template.id);
-            ds.writeByte(mob.sys);
-            ds.writeInt(hp);
-            ds.writeByte(mob.level);
-            ds.writeInt(maxHp);
-            ds.writeShort(mob.x);
-            ds.writeShort(mob.y);
-            ds.writeByte(mob.status);
-            ds.writeByte(levelBoss);
-            ds.writeBoolean(mob.isBoss);
-            ds.flush();
-            sendMessage(mss);
-        } catch (Exception ex) {
-            Log.error("add mob err: " + ex.getMessage(), ex);
+        } catch (IOException e) {
+            Log.error("add mob err: " + e.getMessage(), e);
+        } finally {
+            if (current != null) current.cleanup();
+            if (legacy != null) legacy.cleanup();
         }
+    }
+
+    private static Message spawnPacket(Mob mob, boolean wide) throws IOException {
+        int levelBoss = mob.levelBoss;
+        int hp = mob.hp;
+        int maxHp = mob.maxHP;
+        if (levelBoss == 1 || levelBoss == 2) {
+            levelBoss = 0;
+            maxHp = mob.template.hp;
+            hp = maxHp;
+        }
+        Message mss = new Message(CMD.SERVER_ADD_MOB);
+        DataOutputStream ds = mss.writer();
+        ds.writeByte(0);
+        ds.writeByte(1);
+        ds.writeByte(mob.id);
+        ds.writeBoolean(mob.isDisable);
+        ds.writeBoolean(mob.isDontMove);
+        ds.writeBoolean(mob.isFire);
+        ds.writeBoolean(mob.isIce);
+        ds.writeBoolean(mob.isWind);
+        if (wide) ds.writeShort(mob.template.id);
+        else ds.writeByte(mob.template.id);
+        ds.writeByte(mob.sys);
+        ds.writeInt(hp);
+        ds.writeByte(mob.level);
+        ds.writeInt(maxHp);
+        ds.writeShort(mob.x);
+        ds.writeShort(mob.y);
+        ds.writeByte(mob.status);
+        ds.writeByte(levelBoss);
+        ds.writeBoolean(mob.isBoss);
+        ds.flush();
+        return mss;
     }
 
     public void loadPet(Char _char) {
@@ -319,6 +338,19 @@ public class MapService extends AbsService {
     }
 
     public void attackMonster(int damage, boolean flag, Mob mob) {
+        attackMonster(damage, flag, mob, 0, 0, false);
+    }
+
+    // Optional 7-byte suffix, shorter than the 8-byte death drop record. Keep
+    // the existing HP and loot prefixes readable by clients without this feature.
+    private static void periodicSource(DataOutputStream out, int owner, int skill, boolean first) throws IOException {
+        if (skill <= 0) return;
+        out.writeByte(first ? 0x71 : 0x72);
+        out.writeInt(owner);
+        out.writeShort(skill);
+    }
+
+    public void attackMonster(int damage, boolean flag, Mob mob, int owner, int skill, boolean first) {
         try {
             if (mob.isDead) {
                 Message msg = new Message(CMD.NPC_DIE);
@@ -333,6 +365,7 @@ public class MapService extends AbsService {
                     ds.writeShort(item.getX());
                     ds.writeShort(item.getY());
                 }
+                periodicSource(ds, owner, skill, first);
                 ds.flush();
                 sendMessage(msg);
             } else if (damage == -1) {
@@ -351,6 +384,7 @@ public class MapService extends AbsService {
                 ds.writeBoolean(flag);
                 ds.writeByte(mob.levelBoss);
                 ds.writeInt(mob.maxHP);
+                periodicSource(ds, owner, skill, first);
                 ds.flush();
                 sendMessage(mss);
             }
@@ -375,12 +409,18 @@ public class MapService extends AbsService {
         }
     }
 
-    public void setSkillPaint_1(ArrayList<Mob> mobs, Char _char, byte skillId) {
+    public void setSkillPaint_1(ArrayList<Mob> mobs, Char _char, int skillId) {
         try {
             Message mss = new Message(CMD.PLAYER_ATTACK_NPC);
             DataOutputStream ds = mss.writer();
             ds.writeInt(_char.id);
-            ds.writeByte(skillId);
+            // Hệ phái template ids do not fit a byte: -128 then the short id.
+            if (skillId > 127) {
+                ds.writeByte(-128);
+                ds.writeShort(skillId);
+            } else {
+                ds.writeByte(skillId);
+            }
             if (mobs != null) {
                 for (Mob mob : mobs) {
                     ds.writeByte(mob.id);
@@ -394,12 +434,18 @@ public class MapService extends AbsService {
         }
     }
 
-    public void setSkillPaint_2(ArrayList<Char> chars, Char _char, byte skillId) {
+    public void setSkillPaint_2(ArrayList<Char> chars, Char _char, int skillId) {
         try {
             Message mss = new Message(CMD.PLAYER_ATTACK_PLAYER);
             DataOutputStream ds = mss.writer();
             ds.writeInt(_char.id);
-            ds.writeByte(skillId);
+            // Hệ phái template ids do not fit a byte: -128 then the short id.
+            if (skillId > 127) {
+                ds.writeByte(-128);
+                ds.writeShort(skillId);
+            } else {
+                ds.writeByte(skillId);
+            }
             if (chars != null) {
                 for (Char pl : chars) {
                     ds.writeInt(pl.id);

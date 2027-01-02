@@ -107,12 +107,19 @@ public class TileMap {
     }
 
     public Waypoint findWaypoint(short x, short y) {
+        Waypoint nearest = null;
+        int best = Integer.MAX_VALUE;
         for (Waypoint way : waypoints) {
-            if (x >= (way.minX - 100) && x <= (way.maxX + 100) && y >= (way.minY - 100) && y <= (way.maxY + 100)) {
-                return way;
+            int dx = Math.max(0, Math.max(way.minX - x, x - way.maxX));
+            int dy = Math.max(0, Math.max(way.minY - y, y - way.maxY));
+            if (dx > 100 || dy > 100) continue;
+            int distance = dx * dx + dy * dy;
+            if (distance < best) {
+                nearest = way;
+                best = distance;
             }
         }
-        return null;
+        return nearest;
     }
 
     public boolean isNotChangeZone() {
@@ -204,6 +211,7 @@ public class TileMap {
     }
 
     public boolean isNotSave() {
+        if (id >= MapName.KHU_BAO_DANH_2 && id <= MapName.SANH_2) return true;
         return isDungeo() || isDungeoClan() || isChienTruong() || isDauTruong() || isLoiDai() || isFujukaSanctuary()
                 || isNhaThiDau() || isThatThuAi() || id == MapName.KHU_BAO_DANH || id == MapName.HANG_INOSHISHI
                 || id == MapName.DIA_DAO_CHIKATOYA || isDauTruong() || isCandyBattlefield() || id == MapName.HANG_NYMOZ;

@@ -28,6 +28,8 @@ public class InoshishiCave extends AreaWithCountdownTime {
     @Override
     public void update() {
         super.update();
+        // The countdown closes the zone and releases its monster list on the last tick.
+        if (isClosed()) return;
         if (!isWin) {
             List<Mob> mobs = getLivingMonsters();
             if (mobs.isEmpty()) {

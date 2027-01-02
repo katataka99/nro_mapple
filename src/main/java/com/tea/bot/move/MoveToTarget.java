@@ -41,6 +41,14 @@ public class MoveToTarget implements IMove {
             return;
         }
         Zone zone = owner.zone;
+        if (Boolean.getBoolean("nso.worldV2") && zone.tilemap.isFujukaSanctuary() && owner.getRoom() != null) {
+            var room = owner.getRoom();
+            if (target.getRoom() != room || !room.isHavePlayer()) return;
+            int step = Math.max(-48, Math.min(48, target.x - owner.x));
+            int x = Math.max(room.getX() + 6, Math.min(room.getX() + room.getW() - 6, owner.x + step));
+            zone.move(owner, (short) x, room.getTy());
+            return;
+        }
         owner.preX = owner.x;
         owner.preY = owner.y;
         int dir = target.x > owner.x ? 1 : -1;

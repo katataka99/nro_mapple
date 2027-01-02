@@ -312,36 +312,44 @@ public class War {
     }
 
     public void end() {
-        this.status = 2;
+        List<Char> participants;
         lock.writeLock().lock();
         try {
-            for (Char _char : whiteMembers) {
-                try {
-                    _char.member.save();
-                    short[] xy = NinjaUtils.getXY(_char.mapBeforeEnterPB);
-                    _char.setXY(xy);
-                    _char.changeMap(_char.mapBeforeEnterPB);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-            for (Char _char : blackMembers) {
-                try {
-                    _char.member.save();
-                    short[] xy = NinjaUtils.getXY(_char.mapBeforeEnterPB);
-                    _char.setXY(xy);
-                    _char.changeMap(_char.mapBeforeEnterPB);
-                } catch (Exception e) {
-                    e.printStackTrace();
-                }
-            }
-
-        } catch (Exception e) {
-            e.printStackTrace();
+            if (status == 2) return;
+            status = 2;
+            participants = new ArrayList<>(whiteMembers);
+            participants.addAll(blackMembers);
         } finally {
             lock.writeLock().unlock();
         }
 
+        // Return everyone before saving rankings. The local server runs without MongoDB.
+        List<WarMember> scores = new ArrayList<>();
+        for (Char participant : participants) {
+            if (participant.member != null) scores.add(participant.member);
+            if (participant.isCleaned || participant.war != this || participant.zone == null
+                    || !participant.zone.tilemap.isChienTruong()) continue;
+            try {
+                int destination = participant.mapBeforeEnterPB;
+                Map origin = MapManager.getInstance().find(destination);
+                if (origin == null || origin.tilemap.isNotSave() || origin.getZones().isEmpty()) {
+                    destination = participant.saveCoordinate;
+                }
+                participant.setXY(NinjaUtils.getXY(destination));
+                participant.changeMap(destination);
+            } catch (Exception e) {
+                Log.error("Failed to return a battlefield participant to town", e);
+            }
+        }
+        if (!Boolean.getBoolean("nso.local")) {
+            for (WarMember score : scores) {
+                try {
+                    score.save();
+                } catch (Exception e) {
+                    Log.error("Failed to save a battlefield score", e);
+                }
+            }
+        }
     }
 
     public byte getWinner() {

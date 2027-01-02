@@ -47,7 +47,7 @@ public class AttackAround implements IAttack {
 
     @Override
     public void attack(Bot owner) {
-        if (owner.isDead) {
+        if (owner.isDead || skills.isEmpty()) {
             return;
         }
         if (owner.isDontAttack()) {

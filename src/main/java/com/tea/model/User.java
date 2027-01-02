@@ -471,121 +471,68 @@ public class User {
     }
 
     public void initCharacterList() {
-        try {
-            PreparedStatement stmt = DbManager.getInstance().getConnection(DbManager.LOAD_CHAR).prepareStatement("SELECT `players`.`id`, `players`.`name`, `players`.`gender`, `players`.`class`, `players`.`last_logout_time`, `players`.`head`, `players`.`head2`, `players`.`body`, `players`.`weapon`, `players`.`leg`, `players`.`online`, CAST(JSON_EXTRACT(data, \"$.exp\") AS SIGNED) AS `exp` FROM `players` WHERE `players`.`user_id` = ? AND `players`.`server_id` = ? ORDER BY `players`.`last_logout_time` DESC LIMIT 3;");
-            stmt.setInt(1, this.id);
-            stmt.setInt(2, Config.getInstance().getServerID());
-            ResultSet data = stmt.executeQuery();
-            try {
-                this.chars = new Vector<>();
-                while (data.next()) {
-                    int id = data.getInt("id");
-                    Char _char = new Char(id);
-                    _char.loadDisplay(data);
-                    this.chars.add(_char);
-                }
-            } finally {
-                data.close();
-                stmt.close();
-            }
-        } catch (Exception ex) {
-            Logger.getLogger(User.class.getName()).log(Level.SEVERE, null, ex);
+        try (Connection conn = DbManager.getInstance().getConnection()) {
+            this.chars = readRoster(conn);
+        } catch (SQLException ex) {
+            this.chars = null;
+            Log.error("Could not load character list", ex);
         }
     }
 
-    public void createCharacter(Message ms) {
+    private Vector<Char> readRoster(Connection conn) throws SQLException {
+        Vector<Char> list = new Vector<>();
+        String sql = Char.DISPLAY_QUERY + " WHERE user_id = ? AND server_id = ?"
+                + " ORDER BY last_logout_time DESC, id DESC LIMIT " + HeroClass.CHARACTER_SLOTS;
+        try (PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.setInt(2, Config.getInstance().getServerID());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    Char avatar = new Char(rs.getInt("id"));
+                    avatar.loadDisplay(rs);
+                    list.add(avatar);
+                }
+            }
+        }
+        return list;
+    }
+
+    private static final Object CREATE_LOCK = new Object();
+
+    public synchronized void createCharacter(Message ms) {
+        if (isEntered || chars == null || id <= 0 || isCleaned) return;
         try {
-            if (this.chars.size() >= 1) {
-                service.serverDialog("Bạn chỉ được tạo tối đa 1 nhân vật.");
-                return;
-            }
-            String name = ms.reader().readUTF();
-            Pattern p = Pattern.compile("^[a-z0-9]+$");
-            Matcher m1 = p.matcher(name);
-            if (!m1.find()) {
-                service.serverDialog("Tên nhân vật không được chứa ký tự đặc biệt!");
-                return;
-            }
-            byte gender = ms.reader().readByte();
-            byte head = ms.reader().readByte();
-            byte[] h = null;
-            if (gender == 0) {
-                h = new byte[]{11, 26, 27, 28};
-                gender = 0;
-            } else {
-                h = new byte[]{2, 23, 24, 25};
-                gender = 1;
-            }
-            byte temp = h[0];
-            for (byte b : h) {
-                if (head == b) {
-                    temp = b;
-                    break;
-                }
-            }
-            head = temp;
-            if (name.length() < 6 || name.length() > 15) {
-                service.serverDialog("Tên tài khoản chỉ cho phép từ 6 đến 15 ký tự!");
-                return;
-            }
-            Connection conn = DbManager.getInstance().getConnection(DbManager.CREATE_CHAR);
-            PreparedStatement stmt = conn.prepareStatement("SELECT * FROM `players` WHERE `user_id` = ?;",
-                    ResultSet.TYPE_SCROLL_SENSITIVE, ResultSet.CONCUR_READ_ONLY);
-
-            try {
-                stmt.setInt(1, this.id);
-                ResultSet check = stmt.executeQuery();
-                if (check.last()) {
-                    if (check.getRow() >= 1) {
-                        service.serverDialog("Bạn đã tạo tối đa số nhân vât!");
-                        return;
+            CharacterCreation request = CharacterCreation.read(ms.reader());
+            // players.name has a non-unique index in legacy installations. Serialize the
+            // name check and insert across local sessions, then publish the committed roster.
+            String error;
+            synchronized (CREATE_LOCK) {
+                try (Connection conn = DbManager.getInstance().getConnection()) {
+                    conn.setAutoCommit(false);
+                    try {
+                        error = request.insert(conn, id, Config.getInstance().getServerID());
+                        if (error == null) {
+                            Vector<Char> next = readRoster(conn);
+                            if (next.stream().noneMatch(c -> request.name.equals(c.name))) {
+                                throw new SQLException("New character missing from roster");
+                            }
+                            conn.commit();
+                            chars = next;
+                        } else {
+                            conn.rollback();
+                        }
+                    } catch (SQLException | RuntimeException failure) {
+                        conn.rollback();
+                        throw failure;
                     }
                 }
-                check.close();
-            } finally {
-                stmt.close();
             }
-            stmt = conn.prepareStatement("SELECT * FROM `players` WHERE `name` = ?;", ResultSet.TYPE_SCROLL_SENSITIVE,
-                    ResultSet.CONCUR_READ_ONLY);
-
-            try {
-                stmt.setString(1, name);
-                ResultSet check = stmt.executeQuery();
-                if (check.last()) {
-                    if (check.getRow() > 0) {
-                        service.serverDialog("Tên nhân vật đã tồn tại!");
-                        return;
-                    }
-                }
-                check.close();
-            } finally {
-                stmt.close();
-            }
-            stmt = conn.prepareStatement(
-                    "INSERT INTO players(`user_id`, `server_id`, `name`, `gender`, `head`, `xu`, `yen`, `skill`, `equiped`, `bag`, `box`, `mount`, `effect`, `friends`) values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
-            try {
-                stmt.setInt(1, this.id);
-                stmt.setInt(2, Config.getInstance().getServerID());
-                stmt.setString(3, name);
-                stmt.setByte(4, gender);
-                stmt.setShort(5, head);
-                stmt.setInt(6, 0);
-                stmt.setInt(7, 0);
-                stmt.setString(8, "[]");
-                stmt.setString(9, "[]");
-                stmt.setString(10, "[]");
-                stmt.setString(11, "[]");
-                stmt.setString(12, "[]");
-                stmt.setString(13, "[]");
-                stmt.setString(14, "[]");
-                stmt.executeUpdate();
-            } finally {
-                stmt.close();
-            }
-            initCharacterList();
-            service.selectChar(chars);
-        } catch (IOException | SQLException e) {
-            Log.error("create char err", e);
+            if (error == null) service.selectChar(chars);
+            else service.serverDialog(error);
+        } catch (IllegalArgumentException badInput) {
+            service.serverDialog(badInput.getMessage());
+        } catch (IOException | SQLException | RuntimeException ex) {
+            Log.error("create char err", ex);
             service.serverDialog("Tạo nhân vật thất bại!");
         }
     }
@@ -599,7 +546,7 @@ public class User {
         return null;
     }
 
-    public void selectChar(Message ms) {
+    public synchronized void selectChar(Message ms) {
         try {
 
             if (NinjaSchool.isStop) {
@@ -632,15 +579,16 @@ public class User {
                 }
                 return;
             }
-            chars = null;
             if (sltChar != null) {
                 long now = System.currentTimeMillis();
                 long lastTime = sltChar.lastLogoutTime + 5000;
                 int num = (int) ((lastTime - now) / 1000);
                 if (num > 0) {//số giây đăng nhập
+                    sltChar = null;
                     service.serverDialog("Bạn chỉ có thể vào lại game sau " + num + " giây nữa");
                     return;
                 }
+                chars = null;
                 if (!sltChar.load()) {
                     session.disconnect();
                     return;
@@ -679,6 +627,8 @@ public class User {
                 }
                 this.sltChar.setFashionStrategy(new FashionFromEquip());
                 this.sltChar.setAbilityStrategy(new AbilityFromEquip());
+                // Backfill skills unlocked by level (replaces skill books).
+                this.sltChar.unlockSkillsByLevel(false);
                 this.sltChar.setAbility();
                 this.sltChar.hp = this.sltChar.maxHP;
                 this.sltChar.mp = this.sltChar.maxMP;

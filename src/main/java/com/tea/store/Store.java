@@ -48,6 +48,10 @@ public class Store {
 
 
     public boolean load() {
+        if (this.type == StoreManager.TYPE_BOOK) {
+            // Skills unlock by level (Char.unlockSkillsByLevel); the book counter is left empty so books can't be bought.
+            return true;
+        }
         try {
             Connection conn = DbManager.getInstance().getConnection(DbManager.GAME);
             PreparedStatement stmt = conn.prepareStatement(SQLStatement.GET_STORE_DATA,
@@ -128,12 +132,20 @@ public class Store {
 
     public void buy(Char p, int indexUI, int quantity) {
         ItemStore item = get(indexUI);
-        if (item == null) {
+        if (item == null || quantity < 1 || quantity > Config.getInstance().getMaxQuantity()) {
             return;
         }
         ItemTemplate template = item.getTemplate();
         int slotNull = p.getSlotNull();
-        if ((template.isUpToUp && slotNull == 0) || (!template.isUpToUp && slotNull < quantity)) {
+        // Match themItemToBag's locked/unlocked stack and capacity checks before charging.
+        boolean canStack = false;
+        if (template.isTypeStack() && template.isUpToUp && slotNull == 0 && item.getExpire() == -1) {
+            boolean locked = item.isLock() || item.getYen() > 0 || item.getGold() > 0;
+            int slot = p.getIndexItemByIdInBag(item.getItemID(), locked);
+            canStack = slot >= 0 && !p.bag[slot].hasExpire()
+                    && p.bag[slot].getQuantity() <= Config.getInstance().getMaxQuantity() - quantity;
+        }
+        if ((template.isUpToUp && slotNull == 0 && !canStack) || (!template.isUpToUp && slotNull < quantity)) {
             p.warningBagFull();
             return;
         }
@@ -193,7 +205,9 @@ public class Store {
         }
         else
             for (int i = 0; i < n; i++) {
-                Item newItem = Converter.getInstance().toItem(item, Converter.RANDOM_OPTION);
+                // The standard equipment counter sells exactly the stats shown in the preview.
+                byte quality = com.tea.item.MapleItems.gear(template) ? Converter.MAX_OPTION : Converter.RANDOM_OPTION;
+                Item newItem = Converter.getInstance().toItem(item, quality);
                 if (template.isUpToUp) {
                     newItem.setQuantity(quantity);
                 } else {

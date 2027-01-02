@@ -44,14 +44,42 @@ public class Dungeon extends World {
     }
 
     public ArrayList<Integer> listCharId;
-    public int timeFinish = 0;
+    public volatile int timeFinish = 0;
     public int level;
     public long timeCreate;
     public int index = 0;
     public int levelMonster = 0;
     public int time;
     public boolean bossAppeared = false;
-    private boolean finished;
+    private volatile boolean finished;
+    private final java.util.concurrent.atomic.AtomicInteger parkExp = new java.util.concurrent.atomic.AtomicInteger();
+    private final java.util.Set<Mob> defeated = java.util.concurrent.ConcurrentHashMap.newKeySet();
+
+    public String statusLine() {
+        return "Tuyến " + INFO[level][4] + " · " + defeated.size() + " quái · " + parkExp.get() + " EXP";
+    }
+
+    public static int chestCount(int level, int points, int elapsed, int members) {
+        return Math.max(0, points / POINT[level]) + (elapsed > 0 ? members : 0);
+    }
+
+    public int chestCount(int points) {
+        return chestCount(level, points, timeFinish, listCharId.size());
+    }
+
+    public void recordKill(Mob m, Char killer) {
+        if (!com.tea.model.MapleJourney.player(killer) || killer.zone != m.zone || !m.isDead
+                || !(m.zone instanceof Cave room) || room.getWorld() != this) return;
+        int total, count;
+        synchronized (defeated) {
+            if (finished || isClosed || !defeated.add(m)) return;
+            int unit = 55 * (level + 1);
+            total = parkExp.addAndGet(unit * (m.isBoss ? 5 : m.levelBoss > 0 ? 2 : 1));
+            count = defeated.size();
+        }
+        if (count == 1 || count % 10 == 0 || m.isBoss)
+            service.serverMessage("Monster Park · " + total + " EXP chờ phá đảo.");
+    }
 
     public Dungeon(int level, int time) {
         setType(World.DUNGEON);
@@ -67,11 +95,13 @@ public class Dungeon extends World {
     }
 
     @Override
-    public void update() {
+    public synchronized void update() {
+        if (isClosed) return;
         if (countDown <= 0) {
             close();
             return;
         }
+        if (finished && level != 3) { countDown--; return; }
         if (level == 5) {
             boolean isMonsterLive = false;
             for (Zone zone : zones) {
@@ -93,24 +123,14 @@ public class Dungeon extends World {
                     }
                 }
             }
-            if (!isMonsterLive) {
-                if (!finished) {
-                    int rand = NinjaUtils.nextInt(2);
-                    if (rand == 0) {
-                        finish();
-                    } else {
-                        int index = NinjaUtils.nextInt(MAP_DUNGEON_9X.length);
-                        Zone zone = zones.get(index);
-                        zone.recoveryAllMonsters(0);
-                    }
-                }
-            }
+            // All three wings must be clear. Do not randomly replay a cleared room.
+            if (!isMonsterLive && !finished) finish();
         } else {
             Zone zone = zones.get(index);
             if (zone != null) {
                 List<Mob> mobs = zone.getLivingMonsters();
                 if (mobs.isEmpty()) {
-                    if ((index == MAP_DUNGEON[level].length - 1) || (level == 2 && index == 4)) {
+                    if (level == 2 ? index == 4 : index == MAP_DUNGEON[level].length - 1) {
                         if (level == 4 && !bossAppeared) {
                             int size = zone.getMonsters().size();
                             Mob mob = new Mob(size, (short) 138, 120000000, (short) 75, (short) 756,
@@ -188,25 +208,38 @@ public class Dungeon extends World {
             cave.setWorld(this);
             addZone(cave);
             if (index > 0) {
-                service.serverMessage(map.tilemap.name + " đã mở.");
+                service.serverMessage("Monster Park · Đã mở " + map.tilemap.name + " · " + parkExp.get() + " EXP");
             }
         }
     }
 
-    public void finish() {
+    public synchronized void finish() {
+        if (isClosed || countDown <= 0) return;
         if (this.level == 3) {
             Zone zone = zones.get(index);
+            if (!zone.getLivingMonsters().isEmpty()) return;
             levelMonster++;
             zone.recoveryAllMonsters(levelMonster);
         }
-        if (finished) {
-            return;
+        int bonus;
+        synchronized (defeated) {
+            if (finished) return;
+            finished = true;
+            timeFinish = Math.max(1, time - countDown);
+            bonus = com.tea.model.MapleCalendar.parkBonus(parkExp.get(),java.time.LocalDate.now());
         }
-        service.serverMessage("Hành trình khám phá hang động đã kết thúc, hãy đến Kanata để đánh giá và nhận thưởng.");
+        service.serverMessage("Monster Park · Hoàn thành sau " + timeFinish + " giây. Đến Kanata nhận rương.");
         List<Char> members = getMembers();
         members.forEach(_char -> {
             try {
                 if (_char.isHuman) {
+                    if (com.tea.model.MapleJourney.player(_char) && _char.zone instanceof Cave room && room.getWorld()==this) {
+                        _char.journey.clear(level,timeFinish);
+                        if (bonus>0) {
+                            _char.addExp(bonus);
+                            _char.serverMessage("Monster Park · +"+bonus+" EXP");
+                        }
+                    }
                     if (_char.taskId == TaskName.NV_HOAT_DONG_HANG_NGAY) {
                         if (_char.taskMain != null && _char.taskMain.index == 2) {
                             _char.updateTaskCount(1);
@@ -220,8 +253,6 @@ public class Dungeon extends World {
                 e.printStackTrace();
             }
         });
-        finished = true;
-        timeFinish = time - countDown;
         if (this.level != 3) {
             countDown = 60;
             service.sendTimeInMap(countDown);
@@ -241,12 +272,9 @@ public class Dungeon extends World {
     @Override
     public void addMember(Char _char) {
         super.addMember(_char);
-        for (int id : this.listCharId) {
-            if (id == _char.id) {
-                return;
-            }
+        synchronized (listCharId) {
+            if (!listCharId.contains(_char.id)) listCharId.add(_char.id);
         }
-        this.listCharId.add(_char.id);
     }
 
     public void addPointPB(int point) {
@@ -275,7 +303,7 @@ public class Dungeon extends World {
 
     }
 
-    public void close() {
+    public synchronized void close() {
         if (this.isClosed) {
             return;
         }
@@ -292,6 +320,10 @@ public class Dungeon extends World {
             } catch (Exception e) {
                 e.printStackTrace();
             }
+        }
+        synchronized (defeated) {
+            finished = true;
+            defeated.clear();
         }
         super.close();
     }

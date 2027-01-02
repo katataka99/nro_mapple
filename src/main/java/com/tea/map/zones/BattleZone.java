@@ -22,6 +22,14 @@ public class BattleZone extends ZWorld {
     }
 
     public void join(Char p) {
+        if (Boolean.getBoolean("nso.worldV2")) {
+            Arena match = (Arena) getWorld();
+            if (match.isViewer(p)) {
+                p.setXY((short) 516, (short) 456);
+            } else {
+                p.setXY((short) Math.max(108, Math.min(924, p.x)), (short) 192);
+            }
+        }
         super.join(p);
         p.hp = p.maxHP;
         p.isDead = false;
@@ -39,6 +47,10 @@ public class BattleZone extends ZWorld {
     @Override
     public boolean isCanMove(@Nullable Char _char, short x, short y) {
         Arena arena = (Arena) getWorld();
+        if (Boolean.getBoolean("nso.worldV2")) {
+            if (arena.isViewer(_char)) return y > 192;
+            return x >= 96 && x < 936 && y >= 72 && y <= 192;
+        }
         if (!arena.isViewer(_char)) { // is player
             if (y > 288 || y < 191) {
                 return false;

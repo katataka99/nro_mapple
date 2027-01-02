@@ -156,6 +156,26 @@ public class NinjaUtils {
     }
 
     public static short[] getXY(int map) {
+        if (Boolean.getBoolean("nso.worldV2")) {
+            // Grounded spawns outside the portal activation rectangles.
+            switch (map) {
+                case 1: return new short[]{204,360};
+                case 10: return new short[]{132,576};
+                case 17: return new short[]{1476,168};
+                case 22: return new short[]{228,600};
+                case 27: return new short[]{636,288};
+                case 32: return new short[]{1668,696};
+                case 38: return new short[]{276,312};
+                case 43: return new short[]{2532,432};
+                case 48: return new short[]{396,528};
+                case 72: return new short[]{1620,360};
+                case 134: return new short[]{1308,576};
+                case 135: return new short[]{2484,504};
+                case 136: return new short[]{996,552};
+                case 137: return new short[]{156,432};
+                case 199: return new short[]{650,792};
+            }
+        }
         short[] xy = new short[2];
         if (map == 22) {
             xy[0] = 228;

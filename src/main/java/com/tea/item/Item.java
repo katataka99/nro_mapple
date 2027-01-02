@@ -28,6 +28,7 @@ public class Item {
     protected int quantity;
     public long expire;
     public byte upgrade;
+    public MapleForge.State forge = MapleForge.EMPTY;
     public byte sys;
     public boolean isLock;
     public int yen;
@@ -92,6 +93,7 @@ public class Item {
     public ArrayList<ItemOption> getOptions() {
         ArrayList<ItemOption> list = new ArrayList<>();
         list.addAll(this.options);
+        MapleForge.bonuses(this, list);
         if (this.gems != null && this.gems.size() > 0) {
             ItemOption optionYenThaoNgoc = new ItemOption(122, 0);
             list.add(optionYenThaoNgoc);
@@ -137,6 +139,7 @@ public class Item {
     public ArrayList<ItemOption> getDisplayOptions() {
         ArrayList<ItemOption> list = new ArrayList<>();
         list.addAll(this.options);
+        MapleForge.bonuses(this, list);
         if (this.gems != null && this.gems.size() > 0) {
             ItemOption optionYenThaoNgoc = new ItemOption(122, 0);
             list.add(optionYenThaoNgoc);
@@ -885,9 +888,11 @@ public class Item {
         obj.put("new", this.isNew);
         obj.put("updated_at", this.updatedAt);
         obj.put("created_at", this.createdAt);
+        if (forge != null && forge != MapleForge.EMPTY) obj.put("mapleForge", MapleForge.save(forge));
     }
 
     public void loadHeader(ParseData parse) {
+        this.forge = parse.containsKey("mapleForge") ? MapleForge.load(parse.getJSONArray("mapleForge")) : MapleForge.EMPTY;
         this.id = parse.getInt("id");
         this.expire = parse.getLong("expire");
         if (parse.containsKey("new")) {

@@ -30,3 +30,15 @@
 
 # Local archive exceeds GitHub single-file limit
 /PRjnso6_8.rar
+
+# Local builds, connection settings and operational exports
+/SRC_NSOZVIP.jar
+/config.properties.*
+!/config.properties.example
+/.env
+/.env.*
+*.sql.gz
+/db/*.sql
+!/db/nso.sql
+**/__pycache__/
+*.py[cod]

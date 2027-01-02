@@ -168,7 +168,8 @@ public class FashionFromEquip implements FashionStrategy {
         } else {
             owner.ID_MAT_NA = -1;
         }
-        if (owner.fashion[0] != null) {
+        // MapleStory cash fashion (fashion >= 1000) has no NSO part: the client avatar draws it.
+        if (owner.fashion[0] != null && owner.fashion[0].template.fashion < 1000) {
             short idFashion = owner.fashion[0].template.fashion;
             if (idFashion > -1) {
                 owner.ID_HAIR = idFashion;
@@ -286,7 +287,7 @@ public class FashionFromEquip implements FashionStrategy {
         } else {
             owner.glove = -1;
         }
-        if (owner.fashion[1] != null) {
+        if (owner.fashion[1] != null && owner.fashion[1].template.fashion < 1000) {
             short idFashion = owner.fashion[1].template.fashion;
             if (idFashion > -1) {
                 owner.ID_WEA_PONE = idFashion;
@@ -295,14 +296,8 @@ public class FashionFromEquip implements FashionStrategy {
             owner.ID_WEA_PONE = -1;
         }
         Mount mount = owner.mount[4];
-        if (mount != null) {
-            short idFashion = mount.template.fashion;
-            if (idFashion > -1) {
-                owner.ID_HORSE = idFashion;
-            }
-        } else {
-            owner.ID_HORSE = -1;
-        }
+        // A sprite-based mount has no fashion effect. Clear the previous effect on swaps.
+        owner.ID_HORSE = mount == null ? -1 : mount.template.fashion;
         ArrayList<Integer> listMax = new ArrayList<>();
         for (Equip equip : owner.equipment) {
             if (equip != null && (equip.template.isTypeClothe() || equip.template.isTypeAdorn()

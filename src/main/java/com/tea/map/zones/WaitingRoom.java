@@ -36,11 +36,11 @@ public class WaitingRoom extends Zone {
 
     public void out(Char p) {
         super.out(p);
-        if (getNumberChar() == 0 && !waitToClose) {
+        if (!((CandyBattlefield) world).isOpened() && getNumberChar() == 0 && !waitToClose) {
             waitToClose = true;
             NinjaUtils.setTimeout(() -> {
                 waitToClose = false;
-                if (getNumberChar() == 0) {
+                if (!((CandyBattlefield) world).isOpened() && getNumberChar() == 0) {
                     world.close();
                 }
             }, 300000);
@@ -50,10 +50,20 @@ public class WaitingRoom extends Zone {
     @Override
     public void update() {
         if (!world.isClosed()) {
-            if (getNumberChar() == 20) {
-                CandyBattlefield candyBattlefield = (CandyBattlefield) world;
-                candyBattlefield.removeZone(this);
-                candyBattlefield.open();
+            CandyBattlefield match = (CandyBattlefield) world;
+            if (!match.isOpened() && match.getMaxPlayer() > 0 && match.getNumberPlayer() >= match.getMaxPlayer()) {
+                match.open();
+                Zone white = match.find(com.tea.constants.MapName.KEO_TRANG);
+                Zone black = match.find(com.tea.constants.MapName.KEO_DEN);
+                int index = 0;
+                for (Char member : match.getMembers()) {
+                    if (member.zone != this || member.isNhanBan) continue;
+                    boolean first = index++ % 2 == 0;
+                    member.outZone();
+                    member.setXY((short) (first ? 1560 : 300), (short) (first ? 552 : 720));
+                    (first ? white : black).join(member);
+                }
+                match.removeZone(this);
                 close();
                 return;
             }

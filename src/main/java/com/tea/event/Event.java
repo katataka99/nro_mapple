@@ -331,6 +331,8 @@ public abstract class Event {
             return false;
         }
 
+        if (gold < 0 || coin < 0 || yen < 0 || gold > Integer.MAX_VALUE / number
+                || coin > Integer.MAX_VALUE / number || yen > Integer.MAX_VALUE / number) return false;
         int priceGold = number * gold;
         int priceCoin = number * coin;
         int priceYen = number * yen;
@@ -362,7 +364,7 @@ public abstract class Event {
         }
 
         if (priceYen > 0) {
-            p.addYen(-priceGold);
+            p.addYen(-priceYen);
         }
         if (priceGold > 0) {
             p.addLuong(-priceGold);
@@ -383,7 +385,7 @@ public abstract class Event {
             for (int i = 0; i < number; i++) {
                 int itemId = rc.next();
                 Item itm = ItemFactory.getInstance().newItem(itemId);
-                Item itmUsed = ItemFactory.getInstance().newItem(itemRequire[0][0]); // item used
+                String source = itemRequire.length == 0 ? "quà lễ hội" : ItemManager.getInstance().getItemName(itemRequire[0][0]);
                 itm.initExpire();
                 if (itm.id == ItemName.THONG_LINH_THAO) {
                     itm.setQuantity(NinjaUtils.nextInt(5, 10));
@@ -399,7 +401,7 @@ public abstract class Event {
                 }else if (randomValue == expPercentage1) {
                     p.addExp(20000000);
                     GlobalService.getInstance().chat("Hệ thống","Người chơi "+
-                            Char.setNameVip(p.name) + " sử dụng " + itmUsed.template.name + " nhận được 20tr Kinh nghiệm");
+                            Char.setNameVip(p.name) + " sử dụng " + source + " nhận được 20tr Kinh nghiệm");
                 }else {
                     p.themItemToBag(itm);
                 }
@@ -407,7 +409,7 @@ public abstract class Event {
                 if (itemId == ItemName.BAT_BAO || itemId == ItemName.RUONG_BACH_NGAN
                         || itemId == ItemName.RUONG_HUYEN_BI || itemId == ItemName.HARLEY_DAVIDSON) {
                     GlobalService.getInstance().chat("Hệ thống","Người chơi "+
-                            Char.setNameVip(p.name) + " sử dụng " + itmUsed.template.name + " nhận được " + itm.template.name);
+                            Char.setNameVip(p.name) + " sử dụng " + source + " nhận được " + itm.template.name);
                 }
             }
 
@@ -415,9 +417,15 @@ public abstract class Event {
             Item itm = ItemFactory.getInstance().newItem(itemIdReceive);
             itm.setQuantity(number);
             p.themItemToBag(itm);
-            if (priceGold > 0) {
+            if (priceGold > 0 && p.getEventPoint() != null) {
                 p.getEventPoint().addPoint(EventPoint.DIEM_TIEU_XAI, 1);
             }
+        }
+        // The daily mission and one successful seasonal craft share a Haste goal.
+        // No expired script, NPC preview or failed exchange can complete it.
+        if (this == getEvent() && isEvent() && itemIdReceive >= 0
+                && com.tea.model.MapleJourney.player(p)) {
+            p.journey.questDone();
         }
         return true;
     }

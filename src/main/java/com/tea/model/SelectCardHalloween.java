@@ -15,6 +15,10 @@ public class SelectCardHalloween extends AbsSelectCard {
         this.count = count;
     }
 
+    public int getRemainingDraws() {
+        return count;
+    }
+
     @Override
     protected void init() {
         add(Card.builder().id(ItemName.H).rate(20).quantity(100).build());
